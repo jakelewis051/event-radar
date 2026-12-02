@@ -37,8 +37,9 @@ jobs:
           cp feed.json /tmp/previous-feed.json
           python scan.py
           python ai_analyst.py
-          python personality.py
           python explorer.py
+          python investigator.py
+          python personality.py
 
           python - <<'PY'
           import json
@@ -53,9 +54,10 @@ jobs:
           assert new['events'] or not old.get('events'), 'Empty scan blocked'
           assert all('personality' in e for e in new['events'])
           assert 'explorer' in new
+          assert 'investigator' in new
 
           print(json.dumps(new['coverage'], indent=2))
-          print(json.dumps(new['explorer'], indent=2))
+          print(json.dumps(new['investigator'], indent=2))
           PY
 
           echo "publish=true" >> "$GITHUB_OUTPUT"
