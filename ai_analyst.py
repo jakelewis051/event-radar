@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from collections import Counter
 import scan
+from budget import Budget
 PILOT={'Reno News & Review','The Hometown Post','KUNR Community Calendar','Pioneer Center','Visit Truckee Tahoe'}
 MODEL='gpt-4.1-mini'
 class Visible(HTMLParser):
@@ -55,7 +56,9 @@ def main():
     existing={(e['name'].casefold(),e['date'],e['time']) for e in f['events']}; cache=f.get('ai_cache',{})
     prev=Path('/tmp/previous-feed.json')
     if prev.exists(): cache=json.loads(prev.read_text()).get('ai_cache',{})
-    newcache={}
+    previous=json.loads(prev.read_text()) if prev.exists() else f
+    budget=Budget(previous,now)
+    newcache=dict(cache)
     for s in f['coverage']:
         if not key or s['venue'] not in PILOT or not s['state'].startswith('no structured'): continue
         try:
@@ -63,8 +66,10 @@ def main():
             if len(content)<200: s['ai_state']='insufficient text'; continue
             if old.get('hash')==digest and old.get('day')==now.date().isoformat(): rows=old['rows']; s['ai_state']='cached'
             else:
-                if stats['requests']>=5: break
-                stats['requests']+=1; rows,usage=ask(key,content,now); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
+                if stats['requests']>=5: continue
+                if not budget.reserve():
+                    s['ai_state']='budget paused'; stats['status']='budget paused'; continue
+                stats['requests']+=1; rows,usage=ask(key,content,now); budget.settle(usage); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
             newcache[s['url']]={'hash':digest,'day':now.date().isoformat(),'rows':rows}
             count=0; rejected=Counter()
             for x in rows[:12]:
@@ -77,5 +82,5 @@ def main():
         except Exception as exc:
             s['ai_state']='failed: '+type(exc).__name__
             if getattr(exc,'code',0) in (401,403,429): break
-    f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.4.3.1'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
+    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.4.3.1'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
 if __name__=='__main__': main()
