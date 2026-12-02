@@ -1,70 +1,6 @@
 {
-  "generated_at": "2026-12-01T17:54:23.377730-08:00",
+  "generated_at": "2026-12-01T18:00:28.449223-08:00",
   "events": [
-    {
-      "id": "8c8f677524378b09c0d510bf",
-      "name": "Women's Basketball vs. Washington State",
-      "date": "2026-12-01",
-      "time": "18:00",
-      "venue": "Lawlor Events Center (LEC)",
-      "region": "Reno",
-      "category": "Other",
-      "rating": 1,
-      "side": false,
-      "description": "Nevada Wolf Pack Women's Basketball takes on Washington State in non-conference action at Lawlor Events Center.",
-      "url": "https://events.unr.edu/event/womens-basketball-vs-washington-state",
-      "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
-      "verification": "structured source; not independently confirmed",
-      "address": "",
-      "personality": {
-        "score": 38,
-        "tier": "Low priority",
-        "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
-          "adventure": 25,
-          "culture": 50
-        },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
-      }
-    },
-    {
-      "id": "25089ecef00f2812e8df65a6",
-      "name": "General and Pediatric Clinic",
-      "date": "2026-12-01",
-      "time": "18:00",
-      "venue": "University Health Building",
-      "region": "Reno",
-      "category": "Workshop",
-      "rating": 2,
-      "side": false,
-      "description": "Services for adults include screenings and diagnosis, lab services, x-rays, EKGs, blood pressure monitoring, some treatments, and referrals. Services for patients aged 18 and younger include Head Start physicals, sick child visits, well-child checks, and nutrition counseling. The General and Pediatric Clinic will take place in the University Health Building at 745 W Moana Lane Reno, NV 89509. Appo",
-      "url": "https://events.unr.edu/event/general_and_pediatric_clinc",
-      "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
-      "verification": "structured source; not independently confirmed",
-      "address": "745 W. Moana Ln., Reno, NV 89509",
-      "personality": {
-        "score": 67,
-        "tier": "Worth Considering",
-        "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 95,
-          "alignment": 90,
-          "adventure": 25,
-          "culture": 50
-        },
-        "interests": [
-          "Interactive workshops"
-        ],
-        "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
-      }
-    },
     {
       "id": "d51ac55bf085c7e455dad2f7",
       "name": "Piano Area Recital",
@@ -78,24 +14,26 @@
       "description": "Combined Piano Studios Recital (Students of Hyeyeon Park, James Winn, and Cicilia Yudha)",
       "url": "https://events.unr.edu/event/piano-area-recital",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 44,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 30,
+          "interactivity": 25,
           "alignment": 85,
-          "adventure": 25,
+          "adventure": 20,
           "culture": 90
         },
         "interests": [
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -111,15 +49,15 @@
       "description": "The Nevada Concert Winds welcomes the 8th Grade Advanced Band from Alder Creek Middle School to share the stage for an evening of music-making, inspiration and collaboration. *A $3.00 service fee is applied to each transaction to cover online processing and box office administrative costs.",
       "url": "https://events.unr.edu/event/nevada-concert-winds-4024",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -128,7 +66,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -144,7 +84,7 @@
       "description": "Join the University of Nevada, Reno at Lake Tahoe for an inspiring evening with Haydee Acebo, the first Latina to swim the length of Lake Tahoe! Haydee will share her remarkable journey of perseverance, resilience and the power of asking for help. The event will feature a screening of her documentary, a conversation about her experiences and her book, El Poder de Pedir Ayuda (The Power of Asking f",
       "url": "https://events.unr.edu/event/beyond-the-swim-an-evening-with-haydee-acebo",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "personality": {
@@ -159,7 +99,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -169,28 +111,32 @@
       "time": "19:00",
       "venue": "Lawlor Events Center (LEC)",
       "region": "Reno",
-      "category": "Other",
+      "category": "Sports",
       "rating": 1,
       "side": false,
       "description": "Nevada Wolf Pack Men's Basketball takes on Pacific in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-pacific",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 36,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 40,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Spectator sports"
+        ],
+        "why": "Matched: Spectator sports",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -206,15 +152,15 @@
       "description": "Our talented ensemble brings together swinging rhythms, soulful melodies and vibrant improvisation in a concert that celebrates the energy and artistry of jazz. *A $3.00 service fee is applied to each transaction to cover online processing and box office administrative costs.",
       "url": "https://events.unr.edu/event/jazz-ensemble-i-ii-6912",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -223,7 +169,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -239,24 +187,27 @@
       "description": "The University of Nevada, Reno Performing Arts Series welcomes Kala’e + Kalena, a Hawaiian music duo celebrated for their soulful vocals, heartfelt songwriting and deep connection to island traditions. Blending Hawaiian, folk and contemporary influences, Kala‘e Parish and Kalena Kukona create intimate performances that honor family, heritage and shared artistic identity. Through rich harmonies and",
       "url": "https://events.unr.edu/event/performing-arts-series-presents-kalae-kalena",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 48,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 80,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
           "culture": 90
         },
         "interests": [
-          "Cultural festivals"
+          "Cultural festivals",
+          "Independent theater"
         ],
-        "why": "Matched: Cultural festivals",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Cultural festivals, Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -272,15 +223,15 @@
       "description": "Join us for the annual tree lighting ceremony on the Capitol Grounds with the traditional caroling by the city\\'s 5th graders, sleigh rides down Carson Street, Santa and the Grinch, outdoor vendor market, live music and hot chocolate to kick-off the holidays in Carson City! Interested in being a vendor at this event? APPLY HERE! \\n",
       "url": "https://breweryarts.org/event/20261204-silver-snowflake/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "  ",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -290,7 +241,9 @@
           "Cultural festivals"
         ],
         "why": "Matched: Local live music, Cultural festivals",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -300,31 +253,35 @@
       "time": "18:00",
       "venue": "Brewery District",
       "region": "Reno",
-      "category": "Music",
-      "rating": 1,
+      "category": "Culture",
+      "rating": 2,
       "side": false,
       "description": "First Fridays on 4th Offbeat Music Society and Re:Up present First Fridays on 4th. Come down to Fourth and explore live music at venues along E 4th St in the Reno Brewery District. When: Friday, December 4, 2026 | 6pm to late Where: E 4th St, Reno, NV | Reno Brewery District Cost: Free. A […] \\n",
       "url": "https://renobrewerydistrict.com/event/first-fridays-on-4th-december/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
-        "tier": "Niche",
+        "score": 77,
+        "tier": "Worth Considering",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 85,
-          "adventure": 25,
-          "culture": 90
+          "uniqueness": 80,
+          "interactivity": 75,
+          "alignment": 90,
+          "adventure": 45,
+          "culture": 95
         },
         "interests": [
           "Local live music",
-          "Food & drink experiences"
+          "Food & drink experiences",
+          "Cultural festivals",
+          "Underground culture"
         ],
-        "why": "Matched: Local live music, Food & drink experiences",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Local live music, Food & drink experiences, Cultural festivals, Underground culture",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "neighborhood event"
       }
     },
     {
@@ -340,7 +297,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. \\n",
       "url": "https://breweryarts.org/event/20261204-ps-name-ornament/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
@@ -357,7 +314,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -373,22 +332,26 @@
       "description": "Buy Tickets! There is a timeless magic to the holiday season—a gentle pull toward memory, reflection, and the quiet hope that no heart is ever truly beyond the reach of redemption. For generations, Charles Dickens’ A Christmas Carol has stood as the testament to this truth, reminding us that even in the deepest midwinter chill, […] \\n",
       "url": "https://breweryarts.org/event/20261204-ppi-christmas-carol/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Independent theater"
+        ],
+        "why": "Matched: Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -404,25 +367,28 @@
       "description": "Since the early \\'90s, San Jose\\'s Exhumed have honed their brand of gore-obsessed death metal with a tongue-in-cheek flair and an overall musical approach often reminiscent of Carcass, a band […] \\n",
       "url": "https://hollandreno.org/events/exhumed/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
-        "score": 50,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 90,
           "adventure": 25,
           "culture": 90
         },
         "interests": [
           "Underground culture",
-          "Local live music"
+          "Local live music",
+          "Independent theater"
         ],
-        "why": "Matched: Underground culture, Local live music",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Underground culture, Local live music, Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -438,15 +404,15 @@
       "description": "Experience the beauty and emotion of live choral music with our Chamber Chorale and Concert Choir. *A $3.00 service fee is applied to each transaction to cover online processing and box office administrative costs.",
       "url": "https://events.unr.edu/event/choral-area-concert-7212",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -455,7 +421,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -471,7 +439,7 @@
       "description": "High school-age students will explore the science behind gliders as engineless marvels, and create their own glider to scale using principles of flight.",
       "url": "https://events.unr.edu/event/epic-lab-foam-fliers",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "1664 N Virginia St, Reno NV 89557",
       "personality": {
@@ -486,7 +454,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -502,7 +472,7 @@
       "description": "Since 2010, the annual holiday market at The Holland Project has been the go-to, one-stop shop for all things artist-made, DIY, vintage, and more, and always in time for the […] \\n",
       "url": "https://hollandreno.org/events/hi-dez-holiday-market/2026-12-05/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -517,7 +487,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -533,7 +505,7 @@
       "description": "Register Here! No experience needed for this fun, hands on workshop where you will create Christmas ornaments and personalized name tags from slabs of clay. Class fee includes instruction, materials and both firings. There will be additional ornaments and tag styles to create other than the examples shown. 12/5 Create 12/12 Glaze 12/19 Pick Up […] \\n",
       "url": "https://breweryarts.org/event/20261205-ornament-workshop/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "CARSON CITY NV 89703",
       "personality": {
@@ -550,7 +522,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -566,7 +540,7 @@
       "description": "Learn the full process of creating your own custom rug using a tufting gun! In this hands-on class, you’ll design, tuft, and glue a rug up to 2x2 feet in size. We’ll guide you through threading and using the tufting gun, controlling your lines, and applying adhesive for a clean finish. You’ll also get to practice shaving techniques on a sample rug before finishing your own piece later. Designs sho",
       "url": "https://events.unr.edu/event/intro-to-rug-tufting-6526",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
@@ -584,7 +558,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Unusual experiences, Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -600,22 +576,26 @@
       "description": "Buy Tickets! There is a timeless magic to the holiday season—a gentle pull toward memory, reflection, and the quiet hope that no heart is ever truly beyond the reach of redemption. For generations, Charles Dickens’ A Christmas Carol has stood as the testament to this truth, reminding us that even in the deepest midwinter chill, […] \\n",
       "url": "https://breweryarts.org/event/20261205-ppi-christmas-carol/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Independent theater"
+        ],
+        "why": "Matched: Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -631,15 +611,15 @@
       "description": "About the performance Apex Concerts welcomes the legendary Takács Quartet for an evening of music shaped by passion, struggle and the depths of human expression. From the grief-stricken intensity of Felix Mendelssohn’s final quartet to the haunting drama of Franz Schubert’s “Death and the Maiden,” this program explores works of profound emotional power alongside the vivid contemporary voice of Gab",
       "url": "https://events.unr.edu/event/apex-takacs-quartet",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -648,7 +628,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -664,7 +646,7 @@
       "description": "Since 2010, the annual holiday market at The Holland Project has been the go-to, one-stop shop for all things artist-made, DIY, vintage, and more, and always in time for the […] \\n",
       "url": "https://hollandreno.org/events/hi-dez-holiday-market/2026-12-06/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -679,7 +661,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -695,22 +679,26 @@
       "description": "Buy Tickets! There is a timeless magic to the holiday season—a gentle pull toward memory, reflection, and the quiet hope that no heart is ever truly beyond the reach of redemption. For generations, Charles Dickens’ A Christmas Carol has stood as the testament to this truth, reminding us that even in the deepest midwinter chill, […] \\n",
       "url": "https://breweryarts.org/event/20261206-ppi-christmas-carol/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Independent theater"
+        ],
+        "why": "Matched: Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -726,15 +714,15 @@
       "description": "Come experience the musical creations of composition students of Dr. Jean-Paul Perrotte.",
       "url": "https://events.unr.edu/event/composers-concert",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -744,7 +732,9 @@
           "Independent theater"
         ],
         "why": "Matched: Local live music, Independent theater",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -755,31 +745,31 @@
       "venue": "Lombardi Recreation Center (LRC)",
       "region": "Reno",
       "category": "Music",
-      "rating": 2,
+      "rating": 1,
       "side": true,
       "description": "Talia Smith presents her senior recital in collaboration with Aren Long. Featuring Zoe McCracken, PJ Fahey, and More! A student of Dr. Katherine Parker, she'll be presenting works by Weil, Herbert, Sondheim, Menken, Rodrigo and so many more surprises. This \"cabaret-cital is a celebration of accepting yourself and all the unique things that make up a performing artist. \"Find out who you are and do ",
       "url": "https://events.unr.edu/event/talia-smiths-senior-recital",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 74,
-        "tier": "Worth Considering",
+        "score": 44,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 95,
-          "interactivity": 35,
-          "alignment": 95,
-          "adventure": 60,
+          "uniqueness": 30,
+          "interactivity": 25,
+          "alignment": 85,
+          "adventure": 20,
           "culture": 90
         },
         "interests": [
-          "Unusual experiences",
-          "Local live music",
-          "Adult-oriented experiences"
+          "Local live music"
         ],
-        "why": "Matched: Unusual experiences, Local live music, Adult-oriented experiences",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -795,24 +785,26 @@
       "description": "Join the Nevada School of Music Saxophone Studio for an evening of solo, quartet, and saxophone ensemble performances!",
       "url": "https://events.unr.edu/event/saxophone-studio-recital",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 44,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 30,
+          "interactivity": 25,
           "alignment": 85,
-          "adventure": 25,
+          "adventure": 20,
           "culture": 90
         },
         "interests": [
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -828,22 +820,26 @@
       "description": "Our two Nevada School of Music Brass Quintets come together to present a night full of exciting brass quintet repertoire.",
       "url": "https://events.unr.edu/event/brass-quintet-showcase-8100",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -859,22 +855,24 @@
       "description": "The Constitution and America's Conscience and Character: Can America's constitutional democracy endure without moral leadership and civic virtue? On Tuesday, December 8, join Judge J. Michael Luttig, a distinguished former federal appellate judge and leading voice on constitutional law, for a timely discussion of America's moral and constitutional challenges, the responsibilities of its leaders an",
       "url": "https://events.unr.edu/event/constitutional-scholars-speaker-series-judge-j-michael-luttig",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 34,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
-          "interactivity": 35,
+          "interactivity": 25,
           "alignment": 50,
-          "adventure": 25,
+          "adventure": 15,
           "culture": 50
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "lecture"
       }
     },
     {
@@ -884,30 +882,30 @@
       "time": "18:00",
       "venue": "University Health Bulding",
       "region": "Reno",
-      "category": "Workshop",
-      "rating": 2,
+      "category": "Other",
+      "rating": 1,
       "side": false,
       "description": "This clinic provides medical care aimed specifically at female concerns. This includes services such as Pap smears, breast exams, STD counseling, pregnancy tests, IUD placements, and physical exams for both gynecological and non-gynecological concerns. Unfortunately, we cannot offer pregnancy care at this time. The Women's Clinic will now be taking place in the University Health Building at 745 W ",
       "url": "https://events.unr.edu/event/womens_clinic_9386",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "745 W Moana Lane Reno, NV 89509",
       "personality": {
-        "score": 67,
-        "tier": "Worth Considering",
+        "score": 10,
+        "tier": "Low priority",
         "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 95,
-          "alignment": 90,
-          "adventure": 25,
-          "culture": 50
+          "uniqueness": 10,
+          "interactivity": 10,
+          "alignment": 10,
+          "adventure": 10,
+          "culture": 10
         },
-        "interests": [
-          "Interactive workshops"
-        ],
-        "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "interests": [],
+        "why": "Limited evidence of a preference match",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "routine service"
       }
     },
     {
@@ -923,15 +921,15 @@
       "description": "Experience the artistry, emotion and power of a live performance that is sure to inspire audiences of all ages. *A $3.00 service fee is applied to each transaction to cover online processing and box office administrative costs.",
       "url": "https://events.unr.edu/event/symphony-orchestra-4821",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -940,7 +938,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -950,28 +950,32 @@
       "time": "19:00",
       "venue": "Lawlor Events Center (LEC)",
       "region": "Reno",
-      "category": "Other",
+      "category": "Sports",
       "rating": 1,
       "side": false,
       "description": "Nevada Wolf Pack Men's Basketball takes on LMU in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-lmu",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 36,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 40,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Spectator sports"
+        ],
+        "why": "Matched: Spectator sports",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -987,7 +991,7 @@
       "description": "Kamran Shafii (Persian: کامران شفیعی) is an Iranian sound artist working in the field of electroacoustic music. His recent work is characterized by its concern with anthropogenic sound and complex […] \\n",
       "url": "https://hollandreno.org/events/kamran-shafii/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1002,7 +1006,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1018,7 +1024,7 @@
       "description": "Evaboy, Miya, lowe outsider performance artist. Local support from K☆TRUCK, Pupp4trickz and Dj Redbull: Winter Edition. ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/evaboy/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1035,7 +1041,9 @@
           "Traditional nightlife"
         ],
         "why": "Matched: Traditional nightlife",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1051,7 +1059,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. \\n",
       "url": "https://breweryarts.org/event/20261211-ps-north-star/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
@@ -1068,7 +1076,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1084,15 +1094,15 @@
       "description": "Local band Serendipity says goodbye with their final show and the support of their friends, Pussy Velour and Closed Curtains. \\n",
       "url": "https://hollandreno.org/events/serendipity-the-last-orbit/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -1101,7 +1111,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1117,24 +1129,26 @@
       "description": "This concert will feature solos and ensemble pieces performed by harp students of Marina Roznitovsky Oster, in a relaxed and supportive atmosphere. Snacks and drinks will be offered. Dress code business casual.",
       "url": "https://events.unr.edu/event/harp-studio-recital",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 49,
+        "score": 44,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 30,
+          "interactivity": 25,
           "alignment": 85,
-          "adventure": 25,
+          "adventure": 20,
           "culture": 90
         },
         "interests": [
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1150,7 +1164,7 @@
       "description": "Come make your own unique needle felted ornaments with local artist Cesar Piedra! In this workshop, Cesar will guide us step-by-step through the art of needle felting, helping us create […] \\n",
       "url": "https://hollandreno.org/events/felted-ornaments/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1167,7 +1181,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1183,7 +1199,7 @@
       "description": "Hi-Dez Holiday Market fans will also like to know that Holland Project and Laika Press are bringing back the art and print gift shop this December in the HP Gallery! […] \\n",
       "url": "https://hollandreno.org/events/grab-n-gift-pop-up/2026-12-12/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1198,7 +1214,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1208,28 +1226,32 @@
       "time": "13:00",
       "venue": "Lawlor Events Center (LEC)",
       "region": "Reno",
-      "category": "Other",
+      "category": "Sports",
       "rating": 1,
       "side": false,
       "description": "Nevada Wolf Pack Women's Basketball takes on Saint Mary's in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-saint-marys",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 36,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 40,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Spectator sports"
+        ],
+        "why": "Matched: Spectator sports",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1239,28 +1261,32 @@
       "time": "19:00",
       "venue": "Lawlor Events Center (LEC)",
       "region": "Reno",
-      "category": "Other",
+      "category": "Sports",
       "rating": 1,
       "side": false,
       "description": "Nevada Wolf Pack Men's Basketball takes on Sam Houston in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-sam-houston",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 36,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 40,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Spectator sports"
+        ],
+        "why": "Matched: Spectator sports",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1270,28 +1296,32 @@
       "time": "19:00",
       "venue": "The Holland Project",
       "region": "Reno",
-      "category": "Other",
+      "category": "Music",
       "rating": 1,
       "side": false,
       "description": "Come celebrate the album release for Altered States (solo project of Anthony Santos from Freaks and Geeks/Videostore), with friends from Mantis Men and Rotten Heights! ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/altered-states/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1307,7 +1337,7 @@
       "description": "Please join us for the premiere of Canyon Wren for Wind Quintet, created by Zach Hooker and Sofia Haley-Lundborg and presented by the Northwest Nevada Bird Alliance. Canyon Wren is […] \\n",
       "url": "https://hollandreno.org/events/premiere-of-canyon-wren/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1322,7 +1352,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1338,24 +1370,27 @@
       "description": "Join us in celebrating the holidays with tamales! Tamales available for purchase from over a dozen vendors PLUS kids activities, artisans, & more! Interested in selling your tamales or becoming an artisan vendor? See below... You will be selling your tamales to the general public and handling all your own sales. There will be a […] \\n",
       "url": "https://breweryarts.org/event/20261213-tamale-festival/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 48,
+        "score": 56,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 80,
           "adventure": 25,
           "culture": 90
         },
         "interests": [
-          "Cultural festivals"
+          "Cultural festivals",
+          "Food & drink experiences"
         ],
-        "why": "Matched: Cultural festivals",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Cultural festivals, Food & drink experiences",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1371,22 +1406,24 @@
       "description": "Garden talks in the Spanish Springs Library by Extension Master Gardner Volunteers. Learn about current and relevant gardening topics right here in Northern Nevada by gardeners who garden here, too! December 13th Topic Include: Considerations for a Home Greenhouse What Do All Those Terms in the Seed Catalogs Mean? Growing Herbs Indoors",
       "url": "https://events.unr.edu/event/spanish-springs-library-garden-talk-series-6878",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "7100A Pyramid Way, Sparks, NV 89436",
       "personality": {
-        "score": 38,
+        "score": 34,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
-          "interactivity": 35,
+          "interactivity": 25,
           "alignment": 50,
-          "adventure": 25,
+          "adventure": 15,
           "culture": 50
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "lecture"
       }
     },
     {
@@ -1396,28 +1433,32 @@
       "time": "17:30",
       "venue": "Harlan O. & Barbara R. Hall Recital Hall",
       "region": "Reno",
-      "category": "Other",
+      "category": "Music",
       "rating": 1,
       "side": false,
       "description": "Features performances by the woodwind quintet",
       "url": "https://events.unr.edu/event/woodwind-quintet-showcase",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1433,7 +1474,7 @@
       "description": "Pinpointing the specific catalyst for an avalanche can be slippery — any combination of classic elements, human interference, or freak accident can trigger disaster — and documenting these precise moments […] \\n",
       "url": "https://hollandreno.org/events/robber-robber/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1448,7 +1489,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1458,30 +1501,30 @@
       "time": "18:00",
       "venue": "Little Valley Research Station",
       "region": "Reno",
-      "category": "Outdoor",
-      "rating": 2,
+      "category": "Other",
+      "rating": 1,
       "side": false,
       "description": "Join us at the Little Valley Research Station to learn about the science happening in and around the Whittell Forest & Wildlife Area! This free educational seminar series will cover a broad range of research projects and will also be a great opportunity for you to visit the Little Valley Research Station. The seminar series is open to the public and there is no cost to attend. Please register in a",
       "url": "https://events.unr.edu/event/educational-seminar-series-research-at-whittell-forest-wildlife-area",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 74,
-        "tier": "Worth Considering",
+        "score": 34,
+        "tier": "Low priority",
         "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 75,
-          "alignment": 95,
-          "adventure": 95,
+          "uniqueness": 35,
+          "interactivity": 25,
+          "alignment": 50,
+          "adventure": 15,
           "culture": 50
         },
-        "interests": [
-          "Outdoor adventures"
-        ],
-        "why": "Matched: Outdoor adventures",
-        "method": "heuristic; not AI judgment"
+        "interests": [],
+        "why": "Limited evidence of a preference match",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "lecture"
       }
     },
     {
@@ -1497,22 +1540,26 @@
       "description": "Buy Tickets! From flickering lantern-lit ghosts to felt-covered frogs and singing rats, Bah, Humbug! A Century of Holiday Cinema celebrates the enduring power of Charles Dickens’ A Christmas Carol to warm even the coldest hearts. We’ll begin with Scrooge; or Marley’s Ghost (1901), one of the earliest literary adaptations ever put on screen. This short silent film captures the novelty and […] \\n",
       "url": "https://breweryarts.org/event/20261217-c5-muppet-christmas-carol/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Independent theater"
+        ],
+        "why": "Matched: Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1522,30 +1569,34 @@
       "time": "17:30",
       "venue": "Brewery Arts Center | East Building | Exhibition Hall",
       "region": "Carson City",
-      "category": "Other",
-      "rating": 2,
+      "category": "Music",
+      "rating": 3,
       "side": true,
       "description": "Please join us for Phil Kline’s Unsilent night in Carson City! What is it? A non-denominational holiday tradition! Participants use their smartphones and portable speakers to play one of four interconnected compositions. The result is a magical wall of sound that morphs and moves through Carson City during a 45 minute walk of the historic […] \\n",
       "url": "https://breweryarts.org/event/20261218-unsilent-night/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
-        "score": 70,
-        "tier": "Worth Considering",
+        "score": 89,
+        "tier": "Must Go",
         "dimensions": {
           "uniqueness": 95,
-          "interactivity": 35,
+          "interactivity": 95,
           "alignment": 95,
           "adventure": 60,
-          "culture": 50
+          "culture": 90
         },
         "interests": [
-          "Unusual experiences"
+          "Unusual experiences",
+          "Local live music",
+          "Interactive workshops"
         ],
-        "why": "Matched: Unusual experiences",
-        "method": "heuristic; not AI judgment"
+        "why": "Matched: Unusual experiences, Local live music, Interactive workshops",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1561,7 +1612,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. \\n",
       "url": "https://breweryarts.org/event/20261218-ps-snowman-moon/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "personality": {
@@ -1578,7 +1629,9 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1594,15 +1647,15 @@
       "description": "An all-local showcase to help raise funds for a local musician in need of support! Music from Evening Spirits, Overcxst, and Flora (new band!). $5 to $10 donations accepted in […] \\n",
       "url": "https://hollandreno.org/events/help-rissa-heal/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
-        "score": 49,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 85,
           "adventure": 25,
           "culture": 90
@@ -1611,7 +1664,9 @@
           "Local live music"
         ],
         "why": "Matched: Local live music",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1627,7 +1682,7 @@
       "description": "Hi-Dez Holiday Market fans will also like to know that Holland Project and Laika Press are bringing back the art and print gift shop this December in the HP Gallery! […] \\n",
       "url": "https://hollandreno.org/events/grab-n-gift-pop-up/2026-12-19/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
@@ -1642,7 +1697,9 @@
         },
         "interests": [],
         "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1652,28 +1709,33 @@
       "time": "15:30",
       "venue": "Believe Plaza",
       "region": "Reno",
-      "category": "Art",
-      "rating": 1,
+      "category": "Workshop",
+      "rating": 3,
       "side": true,
       "description": "Join us for the December Photo Walk with Hanna Kaplan! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with other photography enthusiasts […] \\n",
       "url": "https://hollandreno.org/events/dec-photo-walk/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89501",
       "personality": {
-        "score": 61,
-        "tier": "Niche",
+        "score": 85,
+        "tier": "Must Go",
         "dimensions": {
           "uniqueness": 95,
-          "interactivity": 35,
-          "alignment": 50,
+          "interactivity": 95,
+          "alignment": 95,
           "adventure": 60,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Unusual experiences",
+          "Interactive workshops"
+        ],
+        "why": "Matched: Unusual experiences, Interactive workshops",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1689,15 +1751,15 @@
       "description": "Victoria Shen (A.K.A. Evicshen) is a sound artist, experimental music performer, and instrument-maker based in San Francisco. Shen\\'s sound practice is concerned with the spatiality/physicality of sound and its relationship […] \\n",
       "url": "https://hollandreno.org/events/evicshen/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "personality": {
-        "score": 50,
+        "score": 58,
         "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
+          "uniqueness": 55,
+          "interactivity": 45,
           "alignment": 90,
           "adventure": 25,
           "culture": 90
@@ -1706,7 +1768,9 @@
           "Underground culture"
         ],
         "why": "Matched: Underground culture",
-        "method": "heuristic; not AI judgment"
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     },
     {
@@ -1716,28 +1780,32 @@
       "time": "19:00",
       "venue": "Lawlor Events Center (LEC)",
       "region": "Reno",
-      "category": "Other",
+      "category": "Sports",
       "rating": 1,
       "side": false,
       "description": "Nevada Wolf Pack Men's Basketball takes on South Dakota State in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-south-dakota-state",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "personality": {
-        "score": 38,
+        "score": 36,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 40,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "heuristic; not AI judgment"
+        "interests": [
+          "Spectator sports"
+        ],
+        "why": "Matched: Spectator sports",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
       }
     }
   ],
@@ -1745,7 +1813,7 @@
     {
       "venue": "Reno Little Theater",
       "url": "https://www.renolittletheater.org/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1754,14 +1822,14 @@
     {
       "venue": "Good Luck Macbeth",
       "url": "https://www.goodluckmacbeth.org/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError"
     },
     {
       "venue": "Brüka Theatre",
       "url": "https://www.bruka.org/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1770,7 +1838,7 @@
     {
       "venue": "Pioneer Center",
       "url": "https://pioneercenter.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1783,7 +1851,7 @@
     {
       "venue": "Brewery Arts Center",
       "url": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "parsed",
       "count": 11,
       "raw": 39,
@@ -1795,7 +1863,7 @@
     {
       "venue": "Crystal Bay Casino",
       "url": "https://www.crystalbaycasino.com/entertainment/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1804,7 +1872,7 @@
     {
       "venue": "Brewery District",
       "url": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "parsed",
       "count": 1,
       "raw": 5,
@@ -1815,7 +1883,7 @@
     {
       "venue": "Black Rabbit Mead",
       "url": "https://blackrabbitmeads.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1824,7 +1892,7 @@
     {
       "venue": "Lead Dog",
       "url": "https://leaddogbrewing.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1833,21 +1901,21 @@
     {
       "venue": "The Alpine",
       "url": "https://thealpine.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError"
     },
     {
       "venue": "Dead Ringer",
       "url": "https://deadringerreno.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError"
     },
     {
       "venue": "Reno Improv",
       "url": "https://renoimprov.org/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1856,7 +1924,7 @@
     {
       "venue": "Potentialist Workshop",
       "url": "https://www.upside-down-universe.com/events",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1865,12 +1933,12 @@
     {
       "venue": "UNR",
       "url": "https://events.unr.edu/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "parsed",
-      "count": 43,
+      "count": 40,
       "raw": 239,
       "rejected": {
-        "date window": 99,
+        "date window": 102,
         "weekday hours": 72,
         "low relevance": 13,
         "outside region": 2,
@@ -1881,12 +1949,12 @@
     {
       "venue": "Reno News & Review",
       "url": "https://renonr.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 0,
       "ai_rejected": {},
       "ai_added": 0
@@ -1894,7 +1962,7 @@
     {
       "venue": "Truckee Community Theater",
       "url": "https://truckeecommunitytheater.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1903,7 +1971,7 @@
     {
       "venue": "Holland Project",
       "url": "https://hollandreno.org/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "parsed",
       "count": 3,
       "raw": 5,
@@ -1914,43 +1982,43 @@
     {
       "venue": "PK Social Club",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Laika Press",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Other Brewery District venues",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Adult arts and nightlife",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Outdoor and maker events",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Tahoe theater companies",
       "url": null,
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Holland Project calendar",
       "url": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "parsed",
       "count": 15,
       "raw": 25,
@@ -1961,7 +2029,7 @@
     {
       "venue": "Visit Reno Tahoe",
       "url": "https://www.visitrenotahoe.com/events",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1970,7 +2038,7 @@
     {
       "venue": "VisitReno",
       "url": "https://www.visitreno.com/events",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1979,7 +2047,7 @@
     {
       "venue": "The Hometown Post",
       "url": "https://hometownpost.events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -1994,16 +2062,14 @@
     {
       "venue": "Loving Reno",
       "url": "https://www.lovingreno.com/2026/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {}
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
+      "state": "fetch or parse failed",
+      "detail": "HTTPError"
     },
     {
       "venue": "KUNR Community Calendar",
       "url": "https://www.kunr.org/community-calendar",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2020,7 +2086,7 @@
     {
       "venue": "Visit Truckee Tahoe",
       "url": "https://www.visittruckeetahoe.com/things-to-do/events-calendar",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2036,7 +2102,7 @@
     {
       "venue": "Truckee Chamber",
       "url": "https://chamber.truckee.com/events/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2045,7 +2111,7 @@
     {
       "venue": "Truckee Cultural District",
       "url": "https://www.truckeeculturaldistrict.org/happening-now",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2054,7 +2120,7 @@
     {
       "venue": "TNT This Week",
       "url": "https://events.peakdigitalstudio.com/",
-      "checked_at": "2026-12-01T17:54:23.377730-08:00",
+      "checked_at": "2026-12-01T18:00:28.449223-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2065,10 +2131,10 @@
   "duplicates_removed": 0,
   "ai": {
     "model": "gpt-4.1-mini",
-    "requests": 2,
+    "requests": 1,
     "added": 0,
-    "input_tokens": 5260,
-    "output_tokens": 1128,
+    "input_tokens": 2758,
+    "output_tokens": 1204,
     "status": "ready"
   },
   "ai_cache": {
@@ -2173,7 +2239,7 @@
       ]
     },
     "https://www.kunr.org/community-calendar": {
-      "hash": "765d16327519a62163c85973669ba5af98efd33dfe028a768af9e78c9e812706",
+      "hash": "fbbfd62feea4ec1513bd19e3285a9834e11e92da88ce49ea7b4c94ae3b1017ef",
       "day": "2026-12-01",
       "rows": [
         {
@@ -2184,6 +2250,13 @@
           "evidence": "Reno Rodeo Foundation Denim Drive at Columbia Bank & Nevada Chapter AGC Columbia Bank – Moana Branch 08:00 AM - 05:00 PM, every day through Dec 31, 2026. Help provide new clothing and everyday essentials for children entering foster care across Northern Nevada. Columbia Bank, the Nevada Chapter AGC and the Reno Rodeo Foundation are working together to collect new, unused clothing, socks, shoes, school supplies and hygiene products through December 31, 2026. Community members and local businesses are welcome to contribute. Donations can be dropped off during each location’s regular business hours at: • Columbia Bank – Moana Branch: 3490 South Virginia Street, Reno, NV 89502"
         },
         {
+          "name": "Giving Tuesday 2026",
+          "startDate": "2026-11-30T10:00:00",
+          "venue": "SPCA of Northern Nevada Adoption Center",
+          "city": "Reno",
+          "evidence": "Giving Tuesday 2026 SPCA of Northern Nevada Adoption Center 10:00 AM - 11:59 PM, every day through Dec 04, 2026. Our 2026 Giving Tuesday campaign is HERE, and starting today, your generosity can make TWICE the difference for pets in need! Pets bring us together. Caring for them takes all of us. Every day, pets across northern Nevada depend on SPCA-NN for lifesaving care, a safe place to land, and the chance at a healthier, happier future."
+        },
+        {
           "name": "Light the World Giving Machines",
           "startDate": "2026-11-30T10:00:00",
           "venue": "SCHEELS",
@@ -2191,25 +2264,18 @@
           "evidence": "Light the World Giving Machines SCHEELS 10:00 AM - 09:00 PM, every day through Dec 07, 2026. LOCATION: SCHEELS, 1200 Scheels Dr., Sparks, NV 89434 DATES: November 14 - December 7 HOURS: During SCHEELS regular business hours Light the World Giving Machines are returning to Northern Nevada for a third year."
         },
         {
-          "name": "Giving Tuesday 2026",
-          "startDate": "2026-11-30T10:00:00",
-          "venue": "SPCA of Northern Nevada Adoption Center",
+          "name": "DJ Trivia Night at Reno Public Market",
+          "startDate": "2026-11-30T19:00:00",
+          "venue": "Reno Public Market",
           "city": "Reno",
-          "evidence": "Giving Tuesday 2026 SPCA of Northern Nevada Adoption Center 10:00 AM - 11:59 PM, every day through Dec 04, 2026. Our 2026 Giving Tuesday campaign is HERE, and starting today, your generosity can make TWICE the difference for pets in need!"
+          "evidence": "DJ Trivia Night at Reno Public Market Reno Public Market Every 17 weeks through Dec 29, 2025. Monday: 07:00 PM - 09:00 PM Thursday: 07:00 PM - 09:00 PM Time & Location 7:00 PM – 9:00 PM Mondays and Thursdays Reno Public Market, 299 E Plumb Ln, Reno, NV 89502, USA About the Event Get ready to test your smarts at DJ Trivia! Grab your friends and get ready to put your heads together for this team-based trivia night."
         },
         {
           "name": "DJ Trivia Night at Reno Public Market",
           "startDate": "2026-11-30T19:00:00",
           "venue": "Reno Public Market",
           "city": "Reno",
-          "evidence": "DJ Trivia Night at Reno Public Market Reno Public Market Every 17 weeks through Dec 29, 2025. Monday: 07:00 PM - 09:00 PM Thursday: 07:00 PM - 09:00 PM Time & Location 7:00 PM – 9:00 PM Mondays and Thursdays Reno Public Market, 299 E Plumb Ln, Reno, NV 89502, USA About the Event Get ready to test your smarts at DJ Trivia!"
-        },
-        {
-          "name": "DJ Trivia Night at Reno Public Market",
-          "startDate": "2026-11-30T19:00:00",
-          "venue": "Reno Public Market",
-          "city": "Reno",
-          "evidence": "DJ Trivia Night at Reno Public Market Reno Public Market Every 17 weeks through Apr 30, 2026. Monday: 07:00 PM - 09:00 PM Thursday: 07:00 PM - 09:00 PM Time & Location 7:00 PM – 9:00 PM Mondays and Thursdays Reno Public Market, 299 E Plumb Ln, Reno, NV 89502, USA About the Event Get ready to test your smarts at DJ Trivia!"
+          "evidence": "DJ Trivia Night at Reno Public Market Reno Public Market Every 17 weeks through Apr 30, 2026. Monday: 07:00 PM - 09:00 PM Thursday: 07:00 PM - 09:00 PM Time & Location 7:00 PM – 9:00 PM Mondays and Thursdays Reno Public Market, 299 E Plumb Ln, Reno, NV 89502, USA About the Event Get ready to test your smarts at DJ Trivia! Grab your friends and get ready to put your heads together for this team-based trivia night."
         },
         {
           "name": "Tuesday Night DJ Trivia",
@@ -2318,9 +2384,9 @@
       ]
     }
   },
-  "personality_version": "0.4.4",
+  "personality_version": "0.4.4.1",
   "personality_summary": {
-    "count": 54,
+    "count": 52,
     "api_requests": 0
   }
 }
