@@ -1,0 +1,25 @@
+{
+  "interests": {
+    "Unusual experiences": 95,
+    "Outdoor adventures": 95,
+    "Interactive workshops": 90,
+    "Underground culture": 90,
+    "Local live music": 85,
+    "Independent theater": 85,
+    "Comedy & storytelling": 80,
+    "Cultural festivals": 80,
+    "Adult-oriented experiences": 75,
+    "Food & drink experiences": 60,
+    "Mainstream concerts": 55,
+    "Spectator sports": 40,
+    "Traditional nightlife": 35,
+    "Trivia & karaoke": 0
+  },
+  "weights": {
+    "uniqueness": 30,
+    "interactivity": 25,
+    "alignment": 20,
+    "adventure": 15,
+    "culture": 10
+  }
+}
