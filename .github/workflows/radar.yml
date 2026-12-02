@@ -37,6 +37,7 @@ jobs:
           cp feed.json /tmp/previous-feed.json
           python scan.py
           python ai_analyst.py
+          python personality.py
 
           python - <<'PY'
           import json
@@ -49,6 +50,7 @@ jobs:
           assert isinstance(new['coverage'], list)
           assert any(s['state'] == 'parsed' for s in new['coverage']), 'No sources parsed'
           assert new['events'] or not old.get('events'), 'Empty scan blocked'
+          assert all('personality' in e for e in new['events'])
 
           print(json.dumps(new['coverage'], indent=2))
           PY
