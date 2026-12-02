@@ -50,7 +50,7 @@ def main():
             except Exception as e: errors.append({'source':name,'error':type(e).__name__})
         prior={c['url']:c for c in prev.get('candidates',[]) if c['url'].rstrip('/') not in known}
         for u,c in candidates.items(): prior[u]=dict(c,first_seen=prior.get(u,{}).get('first_seen',day),last_seen=day)
-        rows=sorted(prior.values(),key=lambda c:(c['last_seen'],c['kind']=='external local lead'),reverse=True)[:100]
+        rows=sorted(prior.values(),key=lambda c:(c['last_seen'],c['kind']=='external local lead',bool(re.search(r'beetle|pinning|workshop|class|doodle|pottery|dance|calendar|venue',c['label'],re.I))),reverse=True)[:100]
         feed['explorer']={'version':'0.4.5','day':day,'checked':checked,'new':sum(u not in {c['url'] for c in prev.get('candidates',[])} for u in candidates),'candidates':rows,'errors':errors,'reused':False}
     path.write_text(json.dumps(feed,ensure_ascii=False,indent=2)); print('Explorer candidates:',len(feed['explorer']['candidates']))
 if __name__=='__main__': main()
