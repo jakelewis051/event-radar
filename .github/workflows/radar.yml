@@ -39,6 +39,7 @@ jobs:
           python ai_analyst.py
           python explorer.py
           python investigator.py
+          python discovery.py
           python personality.py
           python strategist.py
 
@@ -58,9 +59,11 @@ jobs:
           assert 'investigator' in new
           assert 'ai_budget' in new
           assert 'strategist' in new
+          assert 'discovery' in new
 
           print(json.dumps(new['coverage'], indent=2))
           print(json.dumps(new['strategist']['summary'], indent=2))
+          print(json.dumps(new['discovery'], indent=2))
           PY
 
           echo "publish=true" >> "$GITHUB_OUTPUT"
