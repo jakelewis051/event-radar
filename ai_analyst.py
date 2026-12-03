@@ -6,7 +6,12 @@ from pathlib import Path
 from collections import Counter
 import scan
 from budget import Budget
-PILOT={'Reno News & Review','The Hometown Post','KUNR Community Calendar','Pioneer Center','Visit Truckee Tahoe'}
+PRIORITY = {'Brüka Theatre': 100, 'Reno Little Theater': 95, 'Good Luck Macbeth': 95, 'Reno Improv': 90, 'Potentialist Workshop': 90, 'Black Rabbit Mead': 85, 'Crystal Bay Casino': 85, 'Dead Ringer': 80, 'The Alpine': 80, 'Truckee Community Theater': 75, 'Pioneer Center': 70, 'Reno News & Review': 65, 'The Hometown Post': 60, 'KUNR Community Calendar': 60, 'Visit Truckee Tahoe': 60}
+
+def source_order(s, cache, today):
+    old = cache.get(s.get('url'), {})
+    # Unvisited sources first, then oldest analyzed sources; priority breaks ties.
+    return (old.get('day', ''), -PRIORITY.get(s['venue'], 30))
 MODEL='gpt-4.1-mini'
 class Visible(HTMLParser):
     def __init__(self):
@@ -59,14 +64,17 @@ def main():
     previous=json.loads(prev.read_text()) if prev.exists() else f
     budget=Budget(previous,now)
     newcache=dict(cache)
-    for s in f['coverage']:
-        if not key or s['venue'] not in PILOT or not s['state'].startswith('no structured'): continue
+    for s in sorted(f['coverage'], key=lambda s: source_order(s, cache, now.date().isoformat())):
+        if not key or not s.get('url') or not s['state'].startswith(('no structured', 'fetch or parse failed')): continue
+        if stats['requests'] >= 5 and not cache.get(s['url']):
+            s['ai_state']='deferred: scan request limit'; continue
         try:
             content=get_text(s['url']); digest=hashlib.sha256(content.encode()).hexdigest(); old=cache.get(s['url'],{})
             if len(content)<200: s['ai_state']='insufficient text'; continue
             if old.get('hash')==digest and old.get('day')==now.date().isoformat(): rows=old['rows']; s['ai_state']='cached'
             else:
-                if stats['requests']>=5: continue
+                if stats['requests']>=5:
+                    s['ai_state']='deferred: scan request limit'; continue
                 if not budget.reserve():
                     s['ai_state']='budget paused'; stats['status']='budget paused'; continue
                 stats['requests']+=1; rows,usage=ask(key,content,now); budget.settle(usage); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
@@ -82,5 +90,5 @@ def main():
         except Exception as exc:
             s['ai_state']='failed: '+type(exc).__name__
             if getattr(exc,'code',0) in (401,403,429): break
-    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.4.3.1'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
+    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.6.3'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
 if __name__=='__main__': main()
