@@ -82,11 +82,18 @@ def main():
     budget=Budget(previous,now)
     newcache=dict(cache)
     for s in sorted(f['coverage'], key=lambda s: source_order(s, cache, now.date().isoformat())):
-        if not key or not s.get('url') or not s['state'].startswith(('no structured', 'fetch or parse failed')): continue
+        if not s.get('url') or not s['state'].startswith(('no structured', 'fetch or parse failed')): continue
+        if not key:
+            s['ai_state']='missing key'; continue
         if stats['requests'] >= 5 and not cache.get(s['url']):
             s['ai_state']='deferred: scan request limit'; continue
         try:
-            content=get_text(s['url']); digest=hashlib.sha256(content.encode()).hexdigest(); old=cache.get(s['url'],{})
+            try:
+                content=get_text(s['url'])
+            except Exception as exc:
+                s['ai_state']='source fetch failed: '+type(exc).__name__
+                continue
+            digest=hashlib.sha256(content.encode()).hexdigest(); old=cache.get(s['url'],{})
             if len(content)<200: s['ai_state']='insufficient text'; continue
             if old.get('hash')==digest and old.get('day')==now.date().isoformat(): rows=old['rows']; s['ai_state']='cached'
             else:
@@ -94,7 +101,17 @@ def main():
                     s['ai_state']='deferred: scan request limit'; continue
                 if not budget.reserve():
                     s['ai_state']='budget paused'; stats['status']='budget paused'; continue
-                stats['requests']+=1; rows,usage=ask(key,content,now,(s['venue'],'Reno',s['url'])); budget.settle(usage); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
+                stats['requests']+=1
+                try:
+                    rows,usage=ask(key,content,now,(s['venue'],'Reno',s['url']))
+                except Exception as exc:
+                    code=getattr(exc,'code',0)
+                    s['ai_state']='AI request failed: '+str(code or type(exc).__name__)
+                    if code in (401,403,429):
+                        stats['status']='AI provider blocked: '+str(code)
+                        break
+                    continue
+                budget.settle(usage); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
             newcache[s['url']]={'hash':digest,'day':now.date().isoformat(),'rows':rows}
             count=0; rejected=Counter()
             for x in rows[:12]:
@@ -106,6 +123,10 @@ def main():
             s['ai_candidates']=len(rows[:12]); s['ai_rejected']=dict(rejected); s['ai_added']=count; stats['added']+=count
         except Exception as exc:
             s['ai_state']='failed: '+type(exc).__name__
-            if getattr(exc,'code',0) in (401,403,429): break
-    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.6.3B'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
+            # Local parsing failures must not halt other sources.
+    for s in f['coverage']:
+        if s.get('url') and s['state'].startswith(('no structured','fetch or parse failed')):
+            s.setdefault('ai_state','not reached: '+stats['status'])
+    stats['source_states']=dict(Counter(s['ai_state'] for s in f['coverage'] if 'ai_state' in s))
+    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.8.1'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
 if __name__=='__main__': main()
