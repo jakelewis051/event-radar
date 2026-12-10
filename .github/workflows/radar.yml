@@ -40,8 +40,10 @@ jobs:
           python explorer.py
           python investigator.py
           python discovery.py
+          python storyteller.py
           python personality.py
           python strategist.py
+          python photography.py
 
           python - <<'PY'
           import json
@@ -55,15 +57,20 @@ jobs:
           assert any(s['state'] == 'parsed' for s in new['coverage']), 'No sources parsed'
           assert new['events'] or not old.get('events'), 'Empty scan blocked'
           assert all('personality' in e for e in new['events'])
+          assert all('story' in e for e in new['events'])
           assert 'explorer' in new
           assert 'investigator' in new
           assert 'ai_budget' in new
           assert 'strategist' in new
           assert 'discovery' in new
+          assert 'storyteller' in new
+          assert 'photography' in new
 
           print(json.dumps(new['coverage'], indent=2))
           print(json.dumps(new['strategist']['summary'], indent=2))
           print(json.dumps(new['discovery'], indent=2))
+          print(json.dumps(new['storyteller'], indent=2))
+          print('Events with photos:', new['photography']['with_images'])
           PY
 
           echo "publish=true" >> "$GITHUB_OUTPUT"
