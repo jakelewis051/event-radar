@@ -34,10 +34,20 @@ def rejection(title,venue,address=''):
     if re.search(r'\b(online|virtual only|webinar|commencement|convocation|student connect|conference|4-h)\b',title,re.I): return 'low relevance'
     return None
 
-def normalize(x,source,now):
+def withdrawn_status(x):
+    return bool(re.search(r'cancelled|canceled|postponed|movedonline', str(x.get('eventStatus','')), re.I))
+
+
+def normalize(x,source,now,withdrawn=None):
     name,region,page=source
     if not isinstance(x.get('name'),str) or not isinstance(x.get('startDate'),str) or 'T' not in x['startDate']: return None,'missing date or title'
-    if any(s in str(x.get('eventStatus','')) for s in ('Cancelled','Postponed','Rescheduled')): return None,'status'
+    if withdrawn_status(x):
+        if withdrawn is not None:
+            removed, _ = normalize(dict(x,eventStatus=''),source,now)
+            if removed:
+                withdrawn.append(list(event_key(removed)))
+        return None,'status'
+    if 'rescheduled' in str(x.get('eventStatus','')).lower(): return None,'status'
     try:
         dt=datetime.fromisoformat(x['startDate'].replace('Z','+00:00')); dt=dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
     except ValueError: return None,'invalid date'
@@ -69,10 +79,10 @@ def scan(source,now):
             try: data=json.loads(block)
             except ValueError: continue
             for x in walk(data):
-                raw+=1; e,reason=normalize(x,source,now)
+                raw+=1; e,reason=normalize(x,source,now,status.setdefault('withdrawn',[]))
                 if e: found.append(e)
                 else: rejected[reason]+=1
-        return found,dict(status,state='parsed' if raw else 'no structured events; manual review needed',count=len(found),raw=raw,rejected=dict(rejected))
+        return found,dict(status,state='parsed' if found else 'no qualifying events' if raw else 'no structured events; manual review needed',count=len(found),raw=raw,rejected=dict(rejected))
     except Exception as e: return [],dict(status,state='fetch or parse failed',detail=type(e).__name__)
 
 REGIONS = ('reno','sparks','carson city','truckee','tahoe','south lake tahoe','incline village','crystal bay','tahoe city','stateline','kings beach','olympic valley','verdi','minden','gardnerville','soda springs')
@@ -221,7 +231,7 @@ def main():
                     events[e['id']]=e
     path=ROOT/'feed.json'; old=json.loads(path.read_text()) if path.exists() else {}; failed={s['url'] for s in coverage if s['state']!='parsed' and s['url']}
     for e in old.get('events',[]):
-        if e.get('source') in failed and e['date']>=now.date().isoformat() and e['id'] not in events and not rejection(e['name'],e['venue'],e.get('address','')):
+        if e.get('source') in failed and (e['date'],e['time'])>(now.date().isoformat(),now.strftime('%H:%M')) and e['id'] not in events and not rejection(e['name'],e['venue'],e.get('address','')):
             events[e['id']]=dict(e,name=clean(e['name']),description=clean(e.get('description')),verification='stale; recheck source')
     rows=dedup(events.values()); feed=dict(generated_at=now.isoformat(),events=sorted(rows,key=lambda e:(e['date'],e['time'])),coverage=coverage,scanner_version='0.8.5',duplicates_removed=len(events)-len(rows))
     path.write_text(json.dumps(feed,ensure_ascii=False,indent=2)); print(f'{len(rows)} events; {len(coverage)} source checks')

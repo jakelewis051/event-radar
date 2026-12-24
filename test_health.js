@@ -29,3 +29,5 @@ for(const expected of ['Due for refresh','New discoveries 2','Page failures 1','
   assert.ok(html.includes(expected),expected);
 }
 assert.match(render({scrub_date:'2027-01-10'}),/Today/);
+assert.match(html,/Retrying on the next daily scan/);
+assert.match(render({status:'complete',attempt:{usable_hosts:['a','b']}}),/Usable sources 2/);

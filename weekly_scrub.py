@@ -13,7 +13,7 @@ import investigator
 from discovery import Links, fetch
 from extraction import microdata
 from scan import (ROOT, TZ, REGIONS, Parser, clean, combine, matches, merge_weekly_scrub,
-                  normalize, quality, scrub_event, walk)
+                  normalize, quality, scrub_event, walk, event_key, withdrawn_status)
 from storyteller import story
 
 CALENDARS = (
@@ -25,11 +25,30 @@ CALENDARS = (
     'https://www.visitrenotahoe.com/events',
     'https://www.kunr.org/community-calendar',
     'https://www.visittruckeetahoe.com/things-to-do/events-calendar',
+    'https://www.renolittletheater.org/',
+    'https://www.goodluckmacbeth.org/',
+    'https://www.bruka.org/',
+    'https://truckeecommunitytheater.com/',
+    'https://www.nevadaart.org/calendar/',
+    'https://www.cordillerafilmfestival.com/',
+    'https://skirose.com/calendar-events/',
+    'https://events.unr.edu/',
+    'https://www.crystalbaycasino.com/entertainment/events/',
+    'https://blackrabbitmeads.com/',
 )
+HOSTS = investigator.HOSTS | {urlsplit(url).hostname for url in CALENDARS}
+HOSTS |= {host.removeprefix('www.') for host in HOSTS}
+
+
+class WeeklyRedirect(investigator.Redirect):
+    hosts = HOSTS
+
+
 DETAIL_LIMIT = 32
 INTERESTS = {
     'Unusual': r'immersive|taxiderm|oddities|cabaret|burlesque|heist|magic|pinning|blacksmith|murder mystery',
     'Theater': r'theat(er|re)|musical|playhouse|stage production|pantomime|shakespeare',
+    'Film festivals': r'film festival|film fest|short films|film screening|film premiere|mountainfilm|cinema|documentary',
     'Outdoor': r'hike|hiking|outdoor|trail|snowshoe|ski\b|kayak|climb|stargaz|wildlife',
     'Workshops': r'workshop|class\b|maker|pottery|printmaking|craft|tufting|hands.on',
     'Festivals': r'festival|street fair|carnival|art walk',
@@ -50,20 +69,27 @@ def interest(text, fallback=""):
 def select(leads):
     groups = defaultdict(list)
     for url, label in leads.items():
-        if not investigator.allowed(url):
+        if not investigator.allowed(url, HOSTS):
             continue
         path = urlsplit(url).path.rstrip('/')
-        if not re.search(r'/(events?|shows?|workshops?|performances?)/[^/]+$', path, re.I):
+        if not re.search(r'/(events?|shows?|workshops?|performances?|productions?|plays?|films?|screenings?|festivals?|trails?|calendar-events|concerts?)/[^/]+$', path, re.I):
             continue
         if path.split('/')[-1] in ('create','search','list','month','calendar','today','submit','venues'):
             continue
         groups[interest(label, path.split('/')[-1])].append(url)
+    # First give each venue a chance within its category, even for unlabeled shows.
+    for group, urls in groups.items():
+        first, rest, seen = [], [], set()
+        for url in urls:
+            host = urlsplit(url).hostname
+            (rest if host in seen else first).append(url)
+            seen.add(host)
+        groups[group] = first + rest
     # Round robin prevents a prolific music calendar from filling the entire pass.
     for i in range(DETAIL_LIMIT):
-        for group in INTERESTS:
+        for group in (*INTERESTS, 'Other'):
             if i < len(groups[group]):
                 yield groups[group][i]
-    yield from groups['Other']
 
 
 def listings(html, url, now, withdrawn):
@@ -86,17 +112,11 @@ def listings(html, url, now, withdrawn):
         if city.casefold() not in REGIONS:
             continue
         source = (loc['name'], city, url)
-        status = str(item.get('eventStatus'))
-        if re.search('Cancelled|Postponed|Rescheduled|MovedOnline', status, re.I):
-            removed, _ = normalize(dict(item, eventStatus=''), source, now)
-            if removed:
-                withdrawn.append(removed)
-            continue
-        event, _ = normalize(item, source, now)
+        event, _ = normalize(item, source, now, withdrawn)
         if not event or not event['name']:
             continue
         # Use the fetched evidence page, never follow arbitrary schema.org links.
-        if not investigator.allowed(event['url']):
+        if not investigator.allowed(event['url'], HOSTS):
             event['url'] = url
         if not quality(event):
             event['description'] = 'See source for details.'
@@ -104,7 +124,29 @@ def listings(html, url, now, withdrawn):
     return rows, len(items)
 
 
+def adequate(attempt):
+    return (isinstance(attempt,dict) and attempt.get('verified',0) >= 2
+            and len(set(attempt.get('usable_hosts',[]))) >= 2
+            and attempt.get('calendars_reached',0)*2 >= len(CALENDARS))
+
+
+def validate_publication(data, feed):
+    blocked = {tuple(key) for key in data['withdrawn']}
+    for row in data['events'] + feed['events']:
+        if withdrawn_status(row) or event_key(row) in blocked:
+            raise ValueError('Withdrawn performance in publication')
+    if data['status'] == 'complete' and not adequate(data['attempt']):
+        raise ValueError('Insufficient weekly coverage')
+    if data['status'] != feed['weekly_scrub']['status']:
+        raise ValueError('Inconsistent weekly status')
+
+
 def due(old, today):
+    # Imported files have no automated attempt. A forced bad pass must retry
+    # even when an earlier successful pass is less than a week old.
+    attempt = old.get('attempt') or {}
+    if old.get('status') != 'complete' or not adequate(attempt):
+        return True
     try:
         age = (today - date.fromisoformat(old.get('scrub_date'))).days
         return age < 0 or age >= 7
@@ -112,11 +154,25 @@ def due(old, today):
         return True
 
 
+def withdrawals(old, feed, now):
+    keys = list(old.get('withdrawn', [])) + list(feed.get('withdrawn', []))
+    for source in feed.get('coverage', []):
+        keys.extend(source.get('withdrawn', []))
+    for row in old.get('events', []) + feed['events']:
+        if isinstance(row,dict) and withdrawn_status(row) and all(row.get(k) for k in ('name','date','time','venue')):
+            keys.append(list(event_key(row)))
+    current = (now.date().isoformat(), now.strftime('%H:%M'))
+    valid = {tuple(k) for k in keys if isinstance(k,(tuple,list)) and len(k)==4
+             and all(isinstance(v,str) for v in k) and (k[1],k[2]) >= current}
+    return [list(key) for key in sorted(valid)]
+
+
 def refresh(old, feed, now, read):
     leads = {}
     pages = []
     fresh = []
-    withdrawn = []
+    withdrawn = withdrawals(old,feed,now)
+    evidence = defaultdict(set)
 
     def visit(url, calendar=False):
         page = dict(url=url, kind='calendar' if calendar else 'detail')
@@ -133,6 +189,7 @@ def refresh(old, feed, now, read):
             rows, raw = listings(html, url, now, withdrawn)
             page.update(structured=raw, qualifying=len(rows))
             for e in rows:
+                evidence[event_key(e)].add(urlsplit(url).hostname.removeprefix("www."))
                 existing = next((v for v in fresh if matches(v,e)), None)
                 if existing:
                     combine(existing,e)
@@ -148,8 +205,10 @@ def refresh(old, feed, now, read):
     for url in islice(select(leads), DETAIL_LIMIT):
         visit(url)
 
+    blocked = {tuple(k) for k in withdrawn}
+
     def active(event):
-        return not any(matches(event, row) for row in withdrawn)
+        return event_key(event) not in blocked
 
     fresh = [e for e in fresh if active(e)]
     previous = []
@@ -169,12 +228,17 @@ def refresh(old, feed, now, read):
             combine(existing,e)
     failures = sum('error' in p for p in pages)
     structured = sum(bool(p.get('structured')) for p in pages)
-    status = 'failed' if not structured else 'partial' if failures else 'complete'
+    hosts = {host for e in fresh for host in evidence[event_key(e)]}
+    reached = sum(p['kind']=='calendar' and 'error' not in p for p in pages)
     attempt = dict(at=now.isoformat(), discoveries=discovered, verified=len(fresh),
                    retained=len(events)-len(fresh), failures=failures, checked=len(pages),
-                   structured=structured, coverage=dict(coverage), pages=pages)
+                   structured=structured, usable_hosts=sorted(hosts), calendars_reached=reached,
+                   coverage=dict(coverage), pages=pages)
+    status = 'complete' if adequate(attempt) else 'partial' if fresh else 'failed'
     fields = ('name','date','time','venue','region','description','url','checked_at')
-    return dict(scrub_date=now.date().isoformat() if structured else old.get('scrub_date'),
+    last_success = old.get('scrub_date') if old.get('attempt') else None
+    return dict(scrub_date=now.date().isoformat() if status == 'complete' else last_success,
+                withdrawn=[list(key) for key in sorted(blocked)],
                 status=status, attempt=attempt,
                 events=[{k:e[k] for k in fields} for e in sorted(events,key=lambda e:(e['date'],e['time']))])
 
@@ -196,15 +260,33 @@ def run(root, now, previous, force=False, read=None):
         # Recover only previously published scrub listings, never unverified leads.
         old = {'events': [e for e in previous.get('events', []) if e.get('weekly_scrub')]}
     if force or due(old, now.date()):
-        opener = urllib.request.build_opener(investigator.Redirect())
-        data = refresh(old, feed, now, read or (lambda url: fetch(opener,url)))
+        opener = urllib.request.build_opener(WeeklyRedirect())
+        data = refresh(old, feed, now, read or (lambda url: fetch(opener,url,HOSTS)))
+    else:
+        data = dict(old, withdrawn=withdrawals(old,feed,now))
+    blocked = {tuple(k) for k in data['withdrawn']}
+
+    def active(e):
+        return (e['date'],e['time']) > (now.date().isoformat(),now.strftime('%H:%M')) and event_key(e) not in blocked
+
+    data['events'] = [e for e in data['events'] if scrub_event(e,now)[0] and active(e)]
+    if data != old or not path.exists():
         save(path, data)
     events = {}
     for e in feed['events']:
+        if not active(e) or withdrawn_status(e):
+            continue
         if e['id'] in events:
             combine(events[e['id']],e)
         else:
             events[e['id']] = e
+    if data['status'] != 'complete':
+        # A thin pass should not evict verified listings absent from today's sources.
+        for e in previous.get('events', []):
+            if (e.get('verification') and e.get('id') not in events and scrub_event(e,now)[0]
+                    and active(e) and not withdrawn_status(e)
+                    and not any(matches(e,v) for v in events.values())):
+                events[e['id']] = dict(e, verification='stale; recheck source')
     feed['weekly_scrub'] = merge_weekly_scrub(events, now, path, previous.get('events',[]))
     feed['events'] = sorted(events.values(), key=lambda e:(e['date'],e['time']))
     for e in feed['events']:

@@ -38,7 +38,7 @@ class WeeklyTest(unittest.TestCase):
 
     def test_discovery_and_daily_reuse(self):
         pages = {scrub.CALENDARS[0]:'<a href="/event/snowshoe">Snowshoe walk</a>',
-                 URL:page(ITEM, ITEM, dict(ITEM,name='Pottery Workshop'))}
+                 URL:page(ITEM, ITEM), scrub.CALENDARS[1]:page(dict(ITEM,name='Pottery Workshop'))}
         scrub.run(self.root, NOW, {}, read=lambda u:pages.get(u,''))
         data = json.loads(self.path.read_text())
         self.assertEqual(len(data['events']), 2)
@@ -127,3 +127,109 @@ class WeeklyTest(unittest.TestCase):
     def test_description(self):
         row = dict(ROW,description="Moonlight Snowshoe Walk. Bring a hat. Bring a hat. Buy tickets here.")
         self.assertEqual(scrub.story(row)['summary'],'Bring a hat.')
+
+    def test_recent_manual_import_runs_immediately(self):
+        scrub.save(self.path,dict(scrub_date=NOW.date().isoformat(),events=[ROW]))
+        calls = []
+        def read(url):
+            calls.append(url)
+            return page(ITEM,dict(ITEM,name='Outdoor Film Festival'))
+        scrub.run(self.root,NOW,{},read=read)
+        data = json.loads(self.path.read_text())
+        self.assertEqual(len(calls),len(scrub.CALENDARS))
+        self.assertEqual(data['status'],'complete')
+        self.assertFalse(scrub.due(data,NOW.date()))
+        self.assertTrue(scrub.due(data,(NOW+timedelta(days=7)).date()))
+
+    def test_expired_or_unusable_only_does_not_advance_success(self):
+        old = dict(scrub_date='2027-01-01',status='complete',attempt={'verified':3},events=[ROW])
+        for item in [dict(ITEM,startDate='2026-12-01T19:00'),dict(ITEM,location={}),
+                     dict(ITEM,startDate='2027-02-20T20:00'),dict(ITEM,name='Webinar')]:
+            with self.subTest(item=item):
+                data = scrub.refresh(old,self.base,NOW,lambda url:page(item))
+                self.assertEqual(data['status'],'failed')
+                self.assertEqual(data['scrub_date'],old['scrub_date'])
+                self.assertEqual(data['attempt']['verified'],0)
+                self.assertEqual(len(data['events']),1)
+                self.assertTrue(scrub.due(data,NOW.date()))
+
+    def test_inadequate_coverage_retries_even_after_recent_success(self):
+        old = dict(scrub_date='2027-01-01',status='complete',attempt={'verified':3},events=[ROW])
+        rich = page(ITEM,dict(ITEM,name='Theater Night'))
+        for read in [lambda url:rich if url==scrub.CALENDARS[0] else '',
+                     lambda url:rich if url in scrub.CALENDARS[:2] else unavailable(url),
+                     lambda url:page(ITEM)]:
+            data = scrub.refresh(old,self.base,NOW,read)
+            self.assertEqual(data['status'],'partial')
+            self.assertEqual(data['scrub_date'],old['scrub_date'])
+            self.assertTrue(scrub.due(data,NOW.date()))
+
+    def test_withdrawals_override_daily_and_cached_copies(self):
+        event,_ = scrub_event(ROW,NOW)
+        later,_ = scrub_event(dict(ROW,time='20:00'),NOW)
+        for status in ['EventCancelled','EventPostponed','EventCanceled']:
+            with self.subTest(status=status):
+                scrub.save(self.path,dict(events=[ROW,dict(ROW,time='20:00')]))
+                daily = dict(self.base,events=[event,later])
+                scrub.save(self.feed,daily)
+                scrub.run(self.root,NOW,daily,read=lambda url:page(ITEM,dict(ITEM,eventStatus=status)))
+                for path in (self.feed,self.path):
+                    self.assertEqual([e['time'] for e in json.loads(path.read_text())['events']],['20:00'])
+                scrub.save(self.feed,daily)
+                scrub.run(self.root,NOW+timedelta(days=1),daily,read=unavailable)
+                self.assertEqual([e['time'] for e in json.loads(self.feed.read_text())['events']],['20:00'])
+
+    def test_daily_withdrawal_between_scrubs(self):
+        from scan import normalize
+        scrub.run(self.root,NOW,{},read=lambda url:page(ITEM,dict(ITEM,name='Comedy Night')))
+        withdrawals = []
+        normalize(dict(ITEM,eventStatus='https://schema.org/EventPostponed'),
+                  ('Lodge','Truckee',URL),NOW,withdrawals)
+        feed = json.loads(self.feed.read_text())
+        feed['coverage'] = [{'withdrawn':withdrawals}]
+        scrub.save(self.feed,feed)
+        calls = []
+        scrub.run(self.root,NOW+timedelta(days=1),feed,read=calls.append)
+        self.assertFalse(calls)
+        for path in (self.feed,self.path):
+            self.assertEqual([e['name'] for e in json.loads(path.read_text())['events']],['Comedy Night'])
+
+    def test_venue_detail_links_and_host_limits(self):
+        paths = ['www.bruka.org/productions/hamlet','www.cordillerafilmfestival.com/films/shorts',
+                 'skirose.com/calendar-events/snowshoe','events.unr.edu/event/recital',
+                 'www.crystalbaycasino.com/entertainment/events/jazz',
+                 'renobrewerydistrict.com/event/paint']
+        urls = {'https://'+path:'Show' for path in paths}
+        leads = dict(urls)
+        leads['https://events.unr.edu.example.org/event/recital'] = 'Concert'
+        self.assertEqual(set(scrub.select(leads)),set(urls))
+        self.assertEqual(scrub.interest('Outdoor film festival'),'Film festivals')
+        for path in paths:
+            self.assertTrue(any(path.split('/')[0] in url for url in scrub.CALENDARS))
+
+    def test_publication_guard(self):
+        data = scrub.refresh({},self.base,NOW,lambda url:page(ITEM,dict(ITEM,name='Concert')))
+        feed = dict(self.base,weekly_scrub={'status':'complete'})
+        scrub.validate_publication(data,feed)
+        with self.assertRaisesRegex(ValueError,'coverage'):
+            scrub.validate_publication(dict(data,attempt={'verified':0}),feed)
+        key = list(scrub.event_key(ROW))
+        with self.assertRaisesRegex(ValueError,'Withdrawn'):
+            scrub.validate_publication(dict(data,withdrawn=[key]),feed)
+        with self.assertRaisesRegex(ValueError,'Withdrawn'):
+            scrub.validate_publication(dict(data,events=[],withdrawn=[key]),dict(feed,events=[ROW]))
+
+    def test_daily_expired_only_source_and_previous_valid_event(self):
+        import io
+        from unittest.mock import patch
+        from scan import scan
+        expired = page(dict(ITEM,startDate='2026-12-01T19:00')).encode()
+        with patch('scan.urllib.request.urlopen',return_value=io.BytesIO(expired)):
+            rows,status = scan(('Lodge','Truckee',URL),NOW)
+        self.assertFalse(rows)
+        self.assertEqual(status['state'],'no qualifying events')
+        valid,_ = scrub_event(dict(ROW,name='Film Festival'),NOW)
+        expired = dict(valid,name='Old Show',date='2026-12-01',id='expired')
+        scrub.run(self.root,NOW,dict(events=[valid,expired]),read=unavailable)
+        feed = json.loads(self.feed.read_text())
+        self.assertEqual({e['name'] for e in feed['events']},{ROW['name'],'Film Festival'})

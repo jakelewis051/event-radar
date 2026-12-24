@@ -55,6 +55,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+          from weekly_scrub import validate_publication
 
           old = json.loads(Path('/tmp/previous-feed.json').read_text())
           new = json.loads(Path('feed.json').read_text())
@@ -67,7 +68,8 @@ jobs:
           assert all('story' in e for e in new['events'])
           scrub = json.loads(Path('weekly_scrub.json').read_text())
           assert isinstance(scrub['events'], list)
-          assert new['weekly_scrub']['status'] in ('loaded','complete','partial','failed')
+          validate_publication(scrub, new)
+          assert new['weekly_scrub']['status'] in ('complete','partial','failed')
           assert new['weekly_scrub']['scrub_date'] == scrub.get('scrub_date')
           assert 'explorer' in new
           assert 'investigator' in new

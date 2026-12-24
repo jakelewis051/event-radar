@@ -56,9 +56,12 @@ function scrubHealth(scrub,metric){
   const groups=Object.entries(a.coverage||{}).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ');
   const failures=(a.pages||[]).filter(p=>p.error);
   return `<h2>Weekly scrub</h2><article>
-    <p>Last refresh · ${esc(scrub.scrub_date||'No date')} · ${freshness}</p>
+    <p>Last successful refresh · ${esc(scrub.scrub_date||'No date')} · ${freshness}</p>
     <p>Latest attempt · ${esc(scrub.status||'Unknown')} ${a.at?'· '+esc(new Date(a.at).toLocaleString()):''}</p>
+    ${['failed','partial'].includes(scrub.status)?'<p>Insufficient coverage. Retrying on the next daily scan.</p>':''}
     <div class="health-grid">
+      ${metric('Usable sources',a.usable_hosts?.length??'Unknown')}
+      ${metric('Upcoming listings verified',a.verified??'Unknown')}
       ${metric('New discoveries',a.discoveries??'Unknown')}
       ${metric('Page failures',a.failures??'Unknown')}
       ${metric('Pages with event data',a.checked==null?'Unknown':a.structured+' / '+a.checked)}

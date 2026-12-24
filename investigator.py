@@ -7,14 +7,15 @@ from scan import Parser,walk,normalize,TZ
 ROOT=Path(__file__).parent
 # Exact public hosts only; redirects must stay on this list.
 HOSTS={'hometownpost.events','renonr.com','renobrewerydistrict.com','www.visitrenotahoe.com','business.truckee.com','chamber.truckee.com','www.visittruckeetahoe.com','www.truckeeculturaldistrict.org','www.kunr.org'}
-def allowed(url):
+def allowed(url, hosts=HOSTS):
     try:
         u=urllib.parse.urlsplit(url)
-        return u.scheme=='https' and u.hostname in HOSTS and not u.username and not u.password and u.port in (None,443)
+        return u.scheme=='https' and u.hostname in hosts and not u.username and not u.password and u.port in (None,443)
     except ValueError: return False
 class Redirect(urllib.request.HTTPRedirectHandler):
+    hosts = HOSTS
     def redirect_request(self,req,fp,code,msg,headers,newurl):
-        if not allowed(newurl): raise ValueError('redirect blocked')
+        if not allowed(newurl, self.hosts): raise ValueError('redirect blocked')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 def kind(c):
     p=urllib.parse.urlsplit(c['url']).path.rstrip('/').lower(); label=c.get('label','').lower()
@@ -25,7 +26,7 @@ def kind(c):
     return 'other'
 def priority(c):
     return sum(bool(re.search(x,c.get('label',''),re.I)) for x in ('beetle|pinning|taxiderm','workshop|class|doodle|pottery','dance|immersive|film|theater','art|music|concert|festival'))
-def extract(html,c,now):
+def extract(html,c,now,withdrawn=None):
     p=Parser(); p.feed(html); rows=[]; raw=0
     for b in p.blocks:
         try: data=json.loads(b)
@@ -36,7 +37,7 @@ def extract(html,c,now):
             city=addr.get('addressLocality','') if isinstance(addr,dict) else str(addr)
             if not re.search(r'\b(reno|sparks|truckee|carson city|incline village|crystal bay|tahoe city|south lake tahoe|olympic valley|kings beach|verdi|minden|gardnerville|soda springs)\b',city,re.I): continue
             if not isinstance(loc,dict) or not loc.get('name'): continue
-            e,_=normalize(x,(c.get('label','Explorer'),c.get('region_hint','Reno'),c['url']),now)
+            e,_=normalize(x,(c.get('label','Explorer'),c.get('region_hint','Reno'),c['url']),now,withdrawn)
             if e:
                 e['verification']='Explorer structured source; recheck organizer'; rows.append(e)
     return rows,raw
@@ -56,7 +57,7 @@ def main():
         try:
             req=urllib.request.Request(c['url'],headers={'User-Agent':'PersonalEventRadar/0.4.5.1'})
             with opener.open(req,timeout=8) as r: html=r.read(1000000).decode('utf-8','replace')
-            rows,raw=extract(html,c,now); record.update(rows=rows,raw=raw,status='usable' if rows else 'no qualifying structured events')
+            rows,raw=extract(html,c,now,f.setdefault('withdrawn',[])); record.update(rows=rows,raw=raw,status='usable' if rows else 'no qualifying structured events')
         except Exception as e: record['status']=type(e).__name__; errors+=1
         history[c['url']]=record
     existing={key(e) for e in f['events']}; added=0
