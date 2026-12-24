@@ -5,7 +5,7 @@ from datetime import datetime
 from html.parser import HTMLParser
 import investigator as inv
 from extraction import microdata
-from scan import normalize
+from scan import normalize, merge_weekly_scrub
 from collections import Counter
 from scan import TZ
 ROOT=Path(__file__).parent
@@ -47,6 +47,19 @@ def extract(html,c,now):
         else: reasons[reason or 'unknown']+=1
     return rows,raw,len(extra),dict(reasons)
 
+def candidate_group(c):
+    t=(c.get('label','')+' '+c.get('url','')).lower()
+    for name,pat in [('outdoor',r'outdoor|hike|mountain|trail|ski|snowshoe'),('interactive',r'workshop|class|craft|paint|maker|pottery'),('culture',r'film|theat|magic|museum|art.walk|festival'),('games',r'trivia|quiz|bingo|karaoke|game|comedy'),('music',r'concert|music|band|jazz|dj|rock')]:
+        if re.search(pat,t): return name
+    return 'other'
+def diverse_candidates(candidates,prior):
+    buckets={}
+    for c in sorted(candidates,key=lambda c:(c['url'] in prior,-inv.priority(c))):
+        buckets.setdefault(candidate_group(c),[]).append(c)
+    while any(buckets.values()):
+        for k in ('outdoor','interactive','culture','games','music','other'):
+            if buckets.get(k): yield buckets[k].pop(0)
+
 def main():
     path=ROOT/'feed.json'; f=json.loads(path.read_text()); oldpath=Path('/tmp/previous-feed.json'); old=json.loads(oldpath.read_text()) if oldpath.exists() else f
     now=datetime.now(TZ); day=now.date().isoformat(); prev=old.get('discovery',{}); same=prev.get('day')==day and prev.get('version')=='0.6.1'
@@ -61,7 +74,7 @@ def main():
                 for c in leads(fetch(opener,url),url): pool[c['url']]=c
             except Exception as e: errors.append({'url':url,'reason':type(e).__name__})
     candidates=[c for u,c in pool.items() if u not in history and (u not in existing_history or (not existing_history[u].get('rows') and existing_history[u].get('raw',0)==0))]
-    for c in sorted(candidates,key=inv.priority,reverse=True)[:max(0,LIMIT-len(history))]:
+    for c in list(diverse_candidates(candidates,prev.get("history",{})))[:max(0,LIMIT-len(history))]:
         checked+=1; rec={'rows':[],'status':'attempted'}
         try:
             rows,raw,micro,rejected=extract(fetch(opener,c['url']),c,now); rec.update(rows=rows,raw=raw,microdata=micro,rejected=rejected,status='usable' if rows else 'no qualifying events')
@@ -72,6 +85,8 @@ def main():
         for e in rec['rows']:
             if datetime.fromisoformat(e['date']+'T'+e['time']).replace(tzinfo=TZ)<now or inv.key(e) in existing: continue
             e=dict(e,verification=e.get('verification','Discovery structured source; recheck organizer')); f['events'].append(e); existing.add(inv.key(e)); added+=1
+    merged={e['id']:e for e in f['events']}; f['weekly_scrub']=merge_weekly_scrub(merged,now); f['events']=list(merged.values())
     f['events'].sort(key=lambda e:(e['date'],e['time'])); f['discovery']={'version':'0.6.1','day':day,'candidate_count':len(pool),'checked_this_run':checked,'added':added,'history':history,'calendar_errors':errors if not same else prev.get('calendar_errors',[])}
     path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('Discovery:',checked,'checked;',added,'added')
 if __name__=='__main__': main()
+

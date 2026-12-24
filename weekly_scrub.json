@@ -1,0 +1,32 @@
+{
+  "scrub_date": "2026-12-23",
+  "events": [
+    {
+      "name": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers",
+      "date": "2026-12-23",
+      "time": "18:30",
+      "venue": "Reno Public Market",
+      "region": "Reno",
+      "description": "Holiday rock performance featuring 1980s anthems and Christmas carolers.",
+      "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers"
+    },
+    {
+      "name": "Broadway and More Karaoke",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "venue": "Black Rabbit Mead Company",
+      "region": "Reno",
+      "description": "Moonriver Theater Co. hosts a participatory evening of show tunes and musical favorites; all ages, 7–9 PM.",
+      "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/"
+    },
+    {
+      "name": "Robert Hall — Inevitable",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "venue": "The Loft Tahoe",
+      "region": "South Lake Tahoe",
+      "description": "A live theatrical magic and comedy performance by Robert Hall at The Loft in Heavenly Village.",
+      "url": "https://www.tixr.com/groups/thelofttahoe/events/the-loft-theater-robert-hall-inevitable--211110"
+    }
+  ]
+}

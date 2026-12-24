@@ -31,7 +31,7 @@ def clean(v):
 
 def rejection(title,venue,address=''):
     if re.search(r'\b(las vegas|mesquite|henderson|clark county|pahrump|boulder city|elko|winnemucca|ely)\b',venue+' '+address,re.I) or re.search(r'\((?:[^)]*\b(?:las vegas|mesquite|henderson|mojave desert)\b[^)]*)\)',title,re.I): return 'outside region'
-    if re.search(r'\b(online|virtual only|webinar|commencement|convocation|student connect|trivia|karaoke|conference|4-h)\b',title,re.I): return 'low relevance'
+    if re.search(r'\b(online|virtual only|webinar|commencement|convocation|student connect|conference|4-h)\b',title,re.I): return 'low relevance'
     return None
 
 def normalize(x,source,now):
@@ -83,6 +83,42 @@ def dedup(events):
         if k not in unique or len(e['description'])>len(unique[k]['description']): unique[k]=e
     return list(unique.values())
 
+def merge_weekly_scrub(events,now,path=None):
+    """Merge explicitly verified dated scrub entries; never carry expired events."""
+    path=path or ROOT/'weekly_scrub.json'
+    report={'active':0,'added':0,'matched':0,'expired':0,'invalid':0}
+    if not path.exists(): return report
+    try:
+        data=json.loads(path.read_text()); rows=data['events']
+        if not isinstance(rows,list): raise ValueError('events must be a list')
+    except (ValueError,KeyError,OSError,TypeError):
+        report['error']='invalid weekly scrub file'; return report
+    report['scrub_date']=data.get('scrub_date')
+    def key(e):
+        return (re.sub(r'\W','',e['name'].casefold()),e['date'],e['time'])
+    keys={key(e) for e in events.values()}
+    urls={(e.get('url','').rstrip('/'),e['date'],e['time']) for e in events.values()}
+    for row in rows:
+        try:
+            required=('name','date','time','venue','region','description','url')
+            if not all(isinstance(row.get(k),str) and row[k].strip() for k in required): raise ValueError('missing fields')
+            if row['region'].casefold() not in ('reno','sparks','carson city','truckee','tahoe','south lake tahoe','incline village','crystal bay','tahoe city','stateline','kings beach','olympic valley','verdi','minden','gardnerville','soda springs'): raise ValueError('region')
+            url=urllib.parse.urlsplit(row['url'])
+            if url.scheme!='https' or not url.hostname or url.username or url.password: raise ValueError('invalid URL')
+            dt=datetime.fromisoformat(row['date']+'T'+row['time']).replace(tzinfo=TZ)
+            if dt<now: report['expired']+=1; continue
+            if dt.date()>now.date()+timedelta(days=30): continue
+            e,reason=normalize(dict(name=row['name'],startDate=dt.isoformat(),location={'name':row['venue'],'address':row['region']},description=row['description'],url=row['url']),(row['venue'],row['region'],row['url']),now)
+            if not e: report['invalid']+=1; continue
+            report['active']+=1
+            if key(e) in keys or (e['url'].rstrip('/'),e['date'],e['time']) in urls:
+                report['matched']+=1; continue
+            e['verification']='Weekly scrub; dated listing verified; recheck organizer'
+            e['weekly_scrub']=True
+            events[e['id']]=e; keys.add(key(e)); urls.add((e['url'].rstrip('/'),e['date'],e['time'])); report['added']+=1
+        except (ValueError,TypeError,KeyError,AttributeError): report['invalid']+=1
+    return report
+
 def main():
     now=datetime.now(TZ); sources=json.loads((ROOT/'sources.json').read_text()); events={}; coverage=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -96,3 +132,4 @@ def main():
     rows=dedup(events.values()); feed=dict(generated_at=now.isoformat(),events=sorted(rows,key=lambda e:(e['date'],e['time'])),coverage=coverage,scanner_version='0.4.1',duplicates_removed=len(events)-len(rows))
     path.write_text(json.dumps(feed,ensure_ascii=False,indent=2)); print(f'{len(rows)} events; {len(coverage)} source checks')
 if __name__=='__main__': main()
+

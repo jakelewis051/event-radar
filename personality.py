@@ -3,8 +3,36 @@ from pathlib import Path
 ROOT=Path(__file__).parent
 RULES=[('Unusual experiences',r'blacksmith|burlesque|shibari|rope art|immersive|heist|pantomime|cabaret|risograph|rug tufting|unsilent night|mug release|forged unveiling'),('Outdoor adventures',r'snowshoe|ski tuning|guided hike|hiking|trail run|kayak|wildlife|mountain bik|cross.country ski'),('Interactive workshops',r'workshop|(?:ski|bike|cycling|kayak|climbing) (?:tuning )?clinic|class\b|tufting|printmaking|hands.on|salsa night'),('Underground culture',r'punk|death metal|underground|experimental|independent music'),('Local live music',r'live music|concert|band\b|jazz|quartet|recital|orchestra|ensemble|live at|knot quite dead|ebony & not quite ivory'),('Independent theater',r'theater|theatre|stage production|pantomime|playhouse|musical\b'),('Comedy & storytelling',r'comedy|stand.up|storytelling|improv comedy'),('Cultural festivals',r'festival|cultural|heritage|arts & gifts'),('Adult-oriented experiences',r'burlesque|shibari|rope art|cabaret'),('Food & drink experiences',r'tasting|feast|dinner|brewery|cocktail|mug release'),('Mainstream concerts',r'arena concert|stadium concert'),('Spectator sports',r'basketball game|football game|hockey game'),('Traditional nightlife',r'dj\b|dance party|nightclub|tiki trader|thanksgiving night'),('Trivia & karaoke',r'trivia|karaoke')]
 CATS={'Outdoor adventures':'Outdoor','Interactive workshops':'Workshop','Underground culture':'Music','Local live music':'Music','Independent theater':'Theater','Comedy & storytelling':'Comedy','Cultural festivals':'Culture','Mainstream concerts':'Music','Spectator sports':'Sports','Traditional nightlife':'Nightlife','Food & drink experiences':'Food & Drink'}
+
+# Explicit title signals outrank incidental venue or description words.
+TITLE_CATEGORIES=[
+    ('Trivia',r'\b(?:trivia|quiz(?: show| night)?|karaoke|bingo)\b'),
+    ('Outdoor',r'\b(?:trail run|mountain challenge|snowshoe|guided hike|hiking|ski tour|mountain biking|snowboard clinic)\b'),
+    ('Workshop',r'\b(?:workshop|class|paint\s*&\s*sip|ceramics|hand building|printmaking|cookie decorating|photo walk|tufting)\b'),
+    ('Games',r'\b(?:skate party|nye skate|roller skat|game night|board games|escape room)\b'),
+    ('Film',r'\b(?:film screening|film festival|film premiere|documentary|mountain film)\b'),
+    ('Comedy',r'\b(?:comedy|stand.up|improv)\b'),
+    ('Art',r'\b(?:art in conversation|art walk|exhibition|gallery|art show|winter pull toys)\b'),
+    ('Theater',r'\b(?:magic show|magic after dark|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
+    ('Music',r'\b(?:rock anthems|she.rock|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
+    ('Nightlife',r'\b(?:goth night|tiki trader|dance party|unholy night|house music|ritmo|the last dance|new year.s eve at dead ringer)\b'),
+    ('Sports',r'\b(?:basketball|football|hockey)\b'),
+    ('Culture',r'\b(?:cultural festival|heritage festival|first friday)\b'),
+    ('Food & Drink',r'\b(?:tasting|feast|dinner|wine walk|cocktail class)\b'),
+]
+PRIMARY_INTEREST={'Outdoor':'Outdoor adventures','Workshop':'Interactive workshops','Music':'Local live music','Theater':'Independent theater','Comedy':'Comedy & storytelling','Culture':'Cultural festivals','Sports':'Spectator sports','Nightlife':'Traditional nightlife','Food & Drink':'Food & drink experiences','Trivia':'Trivia & karaoke'}
+def classify(title,desc,original):
+    for cat,pattern in TITLE_CATEGORIES:
+        if re.search(pattern,title): return cat
+    # Description fallback deliberately excludes incidental venue/music words.
+    for cat,pattern in TITLE_CATEGORIES:
+        if cat in ('Outdoor','Workshop','Games','Film','Art','Trivia') and re.search(pattern,desc): return cat
+    if re.search(r'\b(?:live performance|performing live|live music|rock band|disc jockey|dj set)\b',desc): return 'Music'
+    return original or 'Other'
+
 def enrich(e,p):
     title=e.get('name','').lower(); desc=e.get('description','').lower(); s=title+' '+desc
+    primary=classify(title,desc,e.get('category','Other'))
     matches=[k for k,r in RULES if re.search(r,s)]
     if re.search(r'\bday hike\b',title) and re.search(r'punk|band|music',s):
         matches=[k for k in matches if k!='Outdoor adventures']; matches.append('Underground culture')
@@ -26,6 +54,16 @@ def enrich(e,p):
     if re.search(r'tamale festival',title): matches.append('Food & drink experiences')
     if e.get('category')=='Theater' and not music: matches.append('Independent theater')
     if re.search(r'\b(?:basketball|football|hockey)\b',title): matches.append('Spectator sports')
+    if primary!='Music' and not neighborhood and not re.search(r'live music|concert|band\b',title):
+        matches=[k for k in matches if k not in ('Local live music','Underground culture','Mainstream concerts')]
+    if primary in ('Art','Film','Games','Trivia','Workshop','Outdoor','Comedy') and not re.search(r'theater|theatre|musical',title):
+        matches=[k for k in matches if k!='Independent theater']
+    if primary!='Food & Drink' and not re.search(r'tasting|feast|dinner|cocktail',title):
+        matches=[k for k in matches if k!='Food & drink experiences']
+    if primary=='Art':
+        matches=[k for k in matches if k!='Comedy & storytelling']
+    if primary in PRIMARY_INTEREST: matches.append(PRIMARY_INTEREST[primary])
+    if primary in ('Games','Trivia','Film'): matches.append('Interactive workshops' if primary=='Games' else 'Cultural festivals' if primary=='Film' else 'Trivia & karaoke')
     if routine: matches=[]
     matches=list(dict.fromkeys(matches)); affinity=max((p['interests'][k] for k in matches),default=50)
     unusual='Unusual experiences' in matches; interactive='Interactive workshops' in matches; adventure='Outdoor adventures' in matches
@@ -39,15 +77,14 @@ def enrich(e,p):
     if routine: dims=dict.fromkeys(dims,10); side=False
     score=round(sum(dims[k]*v for k,v in p['weights'].items())/100)
     tier='Must Go' if score>=85 else 'Worth Considering' if score>=65 else 'Niche' if score>=40 else 'Low priority'
-    category=next((CATS[k] for k in matches if k in CATS),e.get('category','Other'))
-    if re.search(r'jazz|death metal|punk',s): category='Music'
+    category=primary
     if routine: category='Other'
     elif lecture: category='Other'
     elif neighborhood: category='Culture'
-    elif music: category='Music'
-    elif 'Spectator sports' in matches: category='Sports'
+    
     e.update(category=category,side=side,rating=3 if tier=='Must Go' else 2 if tier=='Worth Considering' else 1,personality={'score':score,'tier':tier,'dimensions':dims,'interests':matches,'why':('Matched: '+', '.join(matches)) if matches else 'Limited evidence of a preference match','method':'contextual heuristic; not AI judgment','review_needed':not matches and not routine,'context': 'routine service' if routine else 'lecture' if lecture else 'neighborhood event' if neighborhood else 'recreation or unknown'})
     return e
 if __name__=='__main__':
     path=ROOT/'feed.json'; f=json.loads(path.read_text()); p=json.loads((ROOT/'personality.json').read_text()); assert sum(p['weights'].values())==100
-    f['events']=[enrich(e,p) for e in f['events']]; f['personality_version']='0.4.4.1'; f['personality_summary']={'count':len(f['events']),'api_requests':0}; tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(f,ensure_ascii=False,indent=2)); tmp.replace(path)
+    f['events']=[enrich(e,p) for e in f['events']]; f['personality_version']='0.8.3'; f['personality_summary']={'count':len(f['events']),'api_requests':0}; tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(f,ensure_ascii=False,indent=2)); tmp.replace(path)
+

@@ -11,7 +11,7 @@ PRIORITY = {'Brüka Theatre': 100, 'Reno Little Theater': 95, 'Good Luck Macbeth
 def source_order(s, cache, today):
     old = cache.get(s.get('url'), {})
     # Unvisited sources first, then oldest analyzed sources; priority breaks ties.
-    return (old.get('day', ''), -PRIORITY.get(s['venue'], 30))
+    return (old.get('attempt_day', old.get('day', '')), -PRIORITY.get(s['venue'], 30))
 MODEL='gpt-4.1-mini'
 class Visible(HTMLParser):
     def __init__(self):
@@ -102,6 +102,7 @@ def main():
                 if not budget.reserve():
                     s['ai_state']='budget paused'; stats['status']='budget paused'; continue
                 stats['requests']+=1
+                newcache[s['url']]=dict(old,attempt_day=now.date().isoformat())
                 try:
                     rows,usage=ask(key,content,now,(s['venue'],'Reno',s['url']))
                 except Exception as exc:
@@ -112,7 +113,7 @@ def main():
                         break
                     continue
                 budget.settle(usage); stats['input_tokens']+=usage.get('prompt_tokens',0); stats['output_tokens']+=usage.get('completion_tokens',0); s['ai_state']='analyzed'
-            newcache[s['url']]={'hash':digest,'day':now.date().isoformat(),'rows':rows}
+            newcache[s['url']]={'hash':digest,'day':now.date().isoformat(),'attempt_day':now.date().isoformat(),'rows':rows}
             count=0; rejected=Counter()
             for x in rows[:12]:
                 e,reason=validate(x,content,(s['venue'],'Reno',s['url']),now)
@@ -128,5 +129,6 @@ def main():
         if s.get('url') and s['state'].startswith(('no structured','fetch or parse failed')):
             s.setdefault('ai_state','not reached: '+stats['status'])
     stats['source_states']=dict(Counter(s['ai_state'] for s in f['coverage'] if 'ai_state' in s))
-    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.8.1'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
+    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.8.3'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
 if __name__=='__main__': main()
+
