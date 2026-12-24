@@ -86,18 +86,32 @@ def dedup(events):
 def merge_weekly_scrub(events,now,path=None):
     """Merge explicitly verified dated scrub entries; never carry expired events."""
     path=path or ROOT/'weekly_scrub.json'
-    report={'active':0,'added':0,'matched':0,'expired':0,'invalid':0}
+    report={'active':0,'added':0,'matched':0,'expired':0,'invalid':0,'outside_window':0,'duplicates_removed':0,'status':'missing'}
     if not path.exists(): return report
     try:
         data=json.loads(path.read_text()); rows=data['events']
         if not isinstance(rows,list): raise ValueError('events must be a list')
     except (ValueError,KeyError,OSError,TypeError):
-        report['error']='invalid weekly scrub file'; return report
+        report['status']='invalid'; report['error']='invalid weekly scrub file'; return report
     report['scrub_date']=data.get('scrub_date')
-    def key(e):
-        return (re.sub(r'\W','',e['name'].casefold()),e['date'],e['time'])
-    keys={key(e) for e in events.values()}
-    urls={(e.get('url','').rstrip('/'),e['date'],e['time']) for e in events.values()}
+    report['status']='loaded'
+    def words(v):
+        return re.findall(r'\w+', str(v or '').casefold())
+    def venue(e):
+        return ''.join(words(e.get('venue')))
+    def link(e):
+        u=urllib.parse.urlsplit(e.get('url',''))
+        # A homepage is not an event identifier.
+        return (u.hostname or '',u.path.rstrip('/'),u.query) if u.path.rstrip('/') else None
+    def matches(a,b):
+        if (a['date'],a['time'])!=(b['date'],b['time']) or venue(a)!=venue(b): return False
+        x,y=words(a['name']),words(b['name'])
+        if x==y: return True
+        if link(a) and link(a)==link(b): return True
+        short,long=sorted((x,y),key=len)
+        # A distinctive multiword title with an appended subtitle, at the exact same venue and time.
+        return len(short)>=3 and len(''.join(short))>=12 and long[:len(short)]==short
+    seen=set()
     for row in rows:
         try:
             required=('name','date','time','venue','region','description','url')
@@ -107,15 +121,31 @@ def merge_weekly_scrub(events,now,path=None):
             if url.scheme!='https' or not url.hostname or url.username or url.password: raise ValueError('invalid URL')
             dt=datetime.fromisoformat(row['date']+'T'+row['time']).replace(tzinfo=TZ)
             if dt<now: report['expired']+=1; continue
-            if dt.date()>now.date()+timedelta(days=30): continue
+            if dt.date()>now.date()+timedelta(days=30): report['outside_window']+=1; continue
             e,reason=normalize(dict(name=row['name'],startDate=dt.isoformat(),location={'name':row['venue'],'address':row['region']},description=row['description'],url=row['url']),(row['venue'],row['region'],row['url']),now)
             if not e: report['invalid']+=1; continue
+            identity=(tuple(words(e['name'])),e['date'],e['time'],venue(e))
+            if identity in seen: continue
+            seen.add(identity)
             report['active']+=1
-            if key(e) in keys or (e['url'].rstrip('/'),e['date'],e['time']) in urls:
-                report['matched']+=1; continue
+            candidates=[v for v in events.values() if matches(v,e)]
             e['verification']='Weekly scrub; dated listing verified; recheck organizer'
             e['weekly_scrub']=True
-            events[e['id']]=e; keys.add(key(e)); urls.add((e['url'].rstrip('/'),e['date'],e['time'])); report['added']+=1
+            if candidates:
+                # Prefer the exact event URL, then exact title. Preserve existing ID and category.
+                best=max(candidates,key=lambda v:(link(v)==link(e),words(v['name'])==words(e['name']),len(v.get('description',''))))
+                aliases=set(best.get('aliases',[]))
+                for other in candidates:
+                    if other['id']==best['id']: continue
+                    aliases.add(other['id']); aliases.update(other.get('aliases',[]))
+                    del events[other['id']]
+                    report['duplicates_removed']+=1
+                best.update(description=e['description'],url=e['url'],verification=e['verification'],weekly_scrub=True)
+                if aliases: best['aliases']=sorted(aliases-{best['id']})
+                report['matched']+=1
+            else:
+                events[e['id']]=e
+                report['added']+=1
         except (ValueError,TypeError,KeyError,AttributeError): report['invalid']+=1
     return report
 
