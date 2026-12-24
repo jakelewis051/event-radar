@@ -5,7 +5,7 @@ from datetime import datetime
 from html.parser import HTMLParser
 import investigator as inv
 from extraction import microdata
-from scan import normalize, merge_weekly_scrub
+from scan import normalize
 from collections import Counter
 from scan import TZ
 ROOT=Path(__file__).parent
@@ -28,13 +28,13 @@ def leads(html,base):
         if inv.kind(c)=='event' and not re.search(r'/(month|today|venues|search|list|calendar|create|submit|host-an-event)$',u.path): out[url]=c
     return list(out.values())
 
-def fetch(opener,url):
-    if not inv.allowed(url): raise ValueError('host blocked')
+def fetch(opener,url,hosts=inv.HOSTS):
+    if not inv.allowed(url,hosts): raise ValueError('host blocked')
     req=urllib.request.Request(url,headers={'User-Agent':'PersonalEventRadar/0.6.0'})
     with opener.open(req,timeout=8) as r: return r.read(1000000).decode('utf-8','replace')
 
-def extract(html,c,now):
-    rows,raw=inv.extract(html,c,now)
+def extract(html,c,now,withdrawn=None):
+    rows,raw=inv.extract(html,c,now,withdrawn)
     reasons=Counter(); extra=microdata(html) if not rows else []
     for x in extra:
         loc=x.get('location'); addr=loc.get('address') if isinstance(loc,dict) else None
@@ -42,7 +42,7 @@ def extract(html,c,now):
         if not isinstance(city,str) or not re.fullmatch(r'reno|sparks|truckee|carson city|incline village|crystal bay|tahoe city|south lake tahoe|olympic valley|kings beach|verdi|minden|gardnerville|soda springs',city.strip(),re.I):
             reasons['missing or outside local city']+=1; continue
         if not loc.get('name'): reasons['missing venue']+=1; continue
-        e,reason=normalize(x,(c.get('label','Discovery'),city,c['url']),now)
+        e,reason=normalize(x,(c.get('label','Discovery'),city,c['url']),now,withdrawn)
         if e: rows.append(dict(e,verification='Discovery HTML microdata; recheck organizer'))
         else: reasons[reason or 'unknown']+=1
     return rows,raw,len(extra),dict(reasons)
@@ -77,7 +77,7 @@ def main():
     for c in list(diverse_candidates(candidates,prev.get("history",{})))[:max(0,LIMIT-len(history))]:
         checked+=1; rec={'rows':[],'status':'attempted'}
         try:
-            rows,raw,micro,rejected=extract(fetch(opener,c['url']),c,now); rec.update(rows=rows,raw=raw,microdata=micro,rejected=rejected,status='usable' if rows else 'no qualifying events')
+            rows,raw,micro,rejected=extract(fetch(opener,c['url']),c,now,f.setdefault('withdrawn',[])); rec.update(rows=rows,raw=raw,microdata=micro,rejected=rejected,status='usable' if rows else 'no qualifying events')
         except Exception as e: rec['status']=type(e).__name__
         history[c['url']]=rec
     existing={inv.key(e) for e in f['events']}; added=0
@@ -85,7 +85,6 @@ def main():
         for e in rec['rows']:
             if datetime.fromisoformat(e['date']+'T'+e['time']).replace(tzinfo=TZ)<now or inv.key(e) in existing: continue
             e=dict(e,verification=e.get('verification','Discovery structured source; recheck organizer')); f['events'].append(e); existing.add(inv.key(e)); added+=1
-    merged={e['id']:e for e in f['events']}; f['weekly_scrub']=merge_weekly_scrub(merged,now); f['events']=list(merged.values())
     f['events'].sort(key=lambda e:(e['date'],e['time'])); f['discovery']={'version':'0.6.1','day':day,'candidate_count':len(pool),'checked_this_run':checked,'added':added,'history':history,'calendar_errors':errors if not same else prev.get('calendar_errors',[])}
     path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('Discovery:',checked,'checked;',added,'added')
 if __name__=='__main__': main()

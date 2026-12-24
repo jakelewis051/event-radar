@@ -2,6 +2,7 @@
 import json, re, hashlib, urllib.request, urllib.parse
 from datetime import datetime, timedelta
 from pathlib import Path
+from scan import event_key as key, withdrawn_status
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).parent
@@ -46,22 +47,25 @@ def walk(x):
     elif isinstance(x,list):
         for v in x: yield from walk(v)
 def clean(s): return parse(str(s or '')).text()
-def key(e): return (re.sub(r'[^a-z0-9]','',e['name'].lower()),e['date'],e['time'])
 def make(name,dt,venue,url,desc,now):
     if dt<now or dt.date()>now.date()+timedelta(days=30) or (dt.weekday()<5 and (dt.hour,dt.minute)<(17,30)): return None
     if re.search(r'\b(trivia|karaoke|conference|virtual|online|members only|camp|preschool|toddler|kids|family|youth)\b',name,re.I): return None
     cat='Film' if re.search(r'film|cinema|documentary',name,re.I) else 'Science' if re.search(r'science|galax|astronom',name,re.I) else 'Workshop' if re.search(r'workshop|class',name,re.I) else 'Art'
     return dict(id=hashlib.sha256((name+'|'+dt.isoformat()+'|'+venue).encode()).hexdigest()[:24],name=name,date=dt.date().isoformat(),time=dt.strftime('%H:%M'),venue=venue,region='Reno',category=cat,description=desc[:2400] or 'See source for details.',url=url,source=url,checked_at=now.isoformat(),verification='Official venue listing; availability not checked',rating=2,side=False)
-def structured(p,venue,url,now):
+def structured(p,venue,url,now,withdrawn=None):
     for x in walk(p.ld):
-        if any(w in str(x.get('eventStatus','')) for w in ('Cancelled','Postponed','Rescheduled')): continue
+        if 'rescheduled' in str(x.get('eventStatus','')).lower(): continue
         try:
             v=x['startDate']; assert 'T' in v; dt=datetime.fromisoformat(v.replace('Z','+00:00')); dt=dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
             name=clean(x['name']); assert name
         except (KeyError,ValueError,TypeError,AssertionError): continue
         link=urllib.parse.urljoin(url,str(x.get('url') or url)); link=link if allowed(link) else url
         e=make(name,dt,venue,link,clean(x.get('description')),now)
-        if e: yield e
+        if e and withdrawn_status(x):
+            if withdrawn is not None:
+                withdrawn.append(list(key(e)))
+        elif e:
+            yield e
 # Museum pages sometimes display the date and time as plain text, without Event JSON-LD.
 DATE=re.compile(r'(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(20\d\d)\s+(\d{1,2})(?::(\d\d))?\s*([ap]m)?\s*[–—-]\s*\d{1,2}(?::\d\d)?\s*([ap]m)',re.I)
 def plain_museum(p,venue,url,now):
@@ -94,17 +98,25 @@ def story(e):
     raw=re.sub(r'^(?:join us for|come join us for)\s+', '',raw,flags=re.I); raw=raw[:1].upper()+raw[1:]
     sentences=re.split(r'(?<=[.!?])\s+',raw)
     summary=''
+    seen_sentences=set()
     for s in sentences:
+        key_text=s.casefold().strip(' .!')
+        if key_text in seen_sentences or key_text==name.casefold().strip(' .!'):
+            continue
+        if re.match(r'^(?:buy tickets|click here|subscribe to|accept cookies|share this event)\b',s,re.I):
+            continue
+        seen_sentences.add(key_text)
         if len(summary)+len(s)>360: break
         summary=(summary+' '+s).strip()
     if not summary: summary=raw[:350].rsplit(' ',1)[0]+'…' if len(raw)>350 else raw
     return {'summary':summary,'why':match[1] if match else '', 'quality':'source-based'}
 def main():
     path=ROOT/'feed.json'; f=json.loads(path.read_text()); now=datetime.now(TZ); events=f['events']; seen={key(e) for e in events}; report=[]
+    withdrawn=f.setdefault('withdrawn',[])
     for venue,url in SOURCES:
         r={'venue':venue,'url':url,'checked_at':now.isoformat(),'added':0,'detail_errors':0,'pages':0,'matched':0}
         try:
-            p=parse(fetch(url)); r['pages']+=1; rows=list(structured(p,venue,url,now)); links=[]
+            p=parse(fetch(url)); r['pages']+=1; rows=list(structured(p,venue,url,now,withdrawn)); links=[]
             for href in p.links:
                 u=urllib.parse.urljoin(url,href).split('#')[0].split('?')[0]
                 if allowed(u) and re.search(r'/events?/[^/]+/?$',urllib.parse.urlsplit(u).path) and u not in links: links.append(u)
@@ -112,7 +124,7 @@ def main():
             links.sort(key=lambda u: not bool(re.search(r'film|cinema|science|galax|workshop|lecture|talk',u,re.I)))
             for u in links[:12]:
                 try:
-                    q=parse(fetch(u)); r['pages']+=1; found=list(structured(q,venue,u,now)); rows.extend(found or list(plain_museum(q,venue,u,now)))
+                    q=parse(fetch(u)); r['pages']+=1; found=list(structured(q,venue,u,now,withdrawn)); rows.extend(found or list(plain_museum(q,venue,u,now)))
                 except Exception: r['detail_errors']+=1
             r['matched']=len(rows)
             for e in rows:

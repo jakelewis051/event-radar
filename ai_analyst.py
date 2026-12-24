@@ -129,6 +129,6 @@ def main():
         if s.get('url') and s['state'].startswith(('no structured','fetch or parse failed')):
             s.setdefault('ai_state','not reached: '+stats['status'])
     stats['source_states']=dict(Counter(s['ai_state'] for s in f['coverage'] if 'ai_state' in s))
-    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.8.3'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
+    f['ai_budget']=budget.summary(stats['added']); f['ai']=stats; f['ai_cache']=newcache; f['scanner_version']='0.8.5'; f['events'].sort(key=lambda e:(e['date'],e['time'])); path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('AI summary:',stats)
 if __name__=='__main__': main()
 

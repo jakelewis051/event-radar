@@ -1,7 +1,7 @@
 import json,re
 from pathlib import Path
 ROOT=Path(__file__).parent
-RULES=[('Unusual experiences',r'blacksmith|burlesque|shibari|rope art|immersive|heist|pantomime|cabaret|risograph|rug tufting|unsilent night|mug release|forged unveiling'),('Outdoor adventures',r'snowshoe|ski tuning|guided hike|hiking|trail run|kayak|wildlife|mountain bik|cross.country ski'),('Interactive workshops',r'workshop|(?:ski|bike|cycling|kayak|climbing) (?:tuning )?clinic|class\b|tufting|printmaking|hands.on|salsa night'),('Underground culture',r'punk|death metal|underground|experimental|independent music'),('Local live music',r'live music|concert|band\b|jazz|quartet|recital|orchestra|ensemble|live at|knot quite dead|ebony & not quite ivory'),('Independent theater',r'theater|theatre|stage production|pantomime|playhouse|musical\b'),('Comedy & storytelling',r'comedy|stand.up|storytelling|improv comedy'),('Cultural festivals',r'festival|cultural|heritage|arts & gifts'),('Adult-oriented experiences',r'burlesque|shibari|rope art|cabaret'),('Food & drink experiences',r'tasting|feast|dinner|brewery|cocktail|mug release'),('Mainstream concerts',r'arena concert|stadium concert'),('Spectator sports',r'basketball game|football game|hockey game'),('Traditional nightlife',r'dj\b|dance party|nightclub|tiki trader|thanksgiving night'),('Trivia & karaoke',r'trivia|karaoke')]
+RULES=[('Unusual experiences',r'taxiderm|specimen pinning|oddities|murder mystery|blacksmith|burlesque|shibari|rope art|immersive|heist|pantomime|cabaret|risograph|rug tufting|unsilent night|mug release|forged unveiling'),('Outdoor adventures',r'snowshoe|ski tuning|guided hike|hiking|trail run|kayak|wildlife|mountain bik|cross.country ski'),('Interactive workshops',r'interactive|escape room|scavenger hunt|workshop|(?:ski|bike|cycling|kayak|climbing) (?:tuning )?clinic|class\b|tufting|printmaking|hands.on|salsa night'),('Underground culture',r'punk|death metal|underground|experimental|independent music'),('Local live music',r'live music|concert|band\b|jazz|quartet|recital|orchestra|ensemble|live at|knot quite dead|ebony & not quite ivory'),('Independent theater',r'theater|theatre|stage production|pantomime|playhouse|musical\b'),('Comedy & storytelling',r'comedy|stand.up|storytelling|improv comedy'),('Cultural festivals',r'festival|cultural|heritage|arts & gifts'),('Adult-oriented experiences',r'burlesque|shibari|rope art|cabaret'),('Food & drink experiences',r'tasting|feast|dinner|brewery|cocktail|mug release'),('Mainstream concerts',r'arena concert|stadium concert'),('Spectator sports',r'basketball game|football game|hockey game'),('Traditional nightlife',r'dj\b|dance party|nightclub|tiki trader|thanksgiving night'),('Trivia & karaoke',r'trivia|karaoke')]
 CATS={'Outdoor adventures':'Outdoor','Interactive workshops':'Workshop','Underground culture':'Music','Local live music':'Music','Independent theater':'Theater','Comedy & storytelling':'Comedy','Cultural festivals':'Culture','Mainstream concerts':'Music','Spectator sports':'Sports','Traditional nightlife':'Nightlife','Food & drink experiences':'Food & Drink'}
 
 # Explicit title signals outrank incidental venue or description words.
@@ -13,11 +13,11 @@ TITLE_CATEGORIES=[
     ('Film',r'\b(?:film screening|film festival|film premiere|documentary|mountain film)\b'),
     ('Comedy',r'\b(?:comedy|stand.up|improv)\b'),
     ('Art',r'\b(?:art in conversation|art walk|exhibition|gallery|art show|winter pull toys)\b'),
-    ('Theater',r'\b(?:magic show|magic after dark|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
+    ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
     ('Music',r'\b(?:rock anthems|she.rock|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
     ('Nightlife',r'\b(?:goth night|tiki trader|dance party|unholy night|house music|ritmo|the last dance|new year.s eve at dead ringer)\b'),
     ('Sports',r'\b(?:basketball|football|hockey)\b'),
-    ('Culture',r'\b(?:cultural festival|heritage festival|first friday)\b'),
+    ('Culture',r'\b(?:festival|first friday)\b'),
     ('Food & Drink',r'\b(?:tasting|feast|dinner|wine walk|cocktail class)\b'),
 ]
 PRIMARY_INTEREST={'Outdoor':'Outdoor adventures','Workshop':'Interactive workshops','Music':'Local live music','Theater':'Independent theater','Comedy':'Comedy & storytelling','Culture':'Cultural festivals','Sports':'Spectator sports','Nightlife':'Traditional nightlife','Food & Drink':'Food & drink experiences','Trivia':'Trivia & karaoke'}
@@ -67,7 +67,7 @@ def enrich(e,p):
     if routine: matches=[]
     matches=list(dict.fromkeys(matches)); affinity=max((p['interests'][k] for k in matches),default=50)
     unusual='Unusual experiences' in matches; interactive='Interactive workshops' in matches; adventure='Outdoor adventures' in matches
-    culture=any(k in matches for k in ('Cultural festivals','Underground culture','Independent theater','Local live music'))
+    culture=any(k in matches for k in ('Cultural festivals','Underground culture','Independent theater','Comedy & storytelling','Local live music'))
     side=unusual or bool(e.get('side'))
     dims={'uniqueness':95 if side else 55 if interactive or adventure else 35,'interactivity':95 if interactive else 75 if adventure else 35,'alignment':affinity,'adventure':95 if adventure else 60 if side else 25,'culture':90 if culture else 50}
     if neighborhood: dims.update(uniqueness=80,interactivity=75,culture=95,adventure=45)
@@ -86,5 +86,5 @@ def enrich(e,p):
     return e
 if __name__=='__main__':
     path=ROOT/'feed.json'; f=json.loads(path.read_text()); p=json.loads((ROOT/'personality.json').read_text()); assert sum(p['weights'].values())==100
-    f['events']=[enrich(e,p) for e in f['events']]; f['personality_version']='0.8.3'; f['personality_summary']={'count':len(f['events']),'api_requests':0}; tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(f,ensure_ascii=False,indent=2)); tmp.replace(path)
+    f['events']=[enrich(e,p) for e in f['events']]; f['personality_version']='0.8.5'; f['personality_summary']={'count':len(f['events']),'api_requests':0}; tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(f,ensure_ascii=False,indent=2)); tmp.replace(path)
 
