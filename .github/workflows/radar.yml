@@ -2,6 +2,11 @@ name: Event Radar
 
 on:
   workflow_dispatch:
+    inputs:
+      force_scrub:
+        description: Refresh weekly listings early
+        type: boolean
+        default: false
   schedule:
     - cron: '15 13 * * *'
 
@@ -17,6 +22,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     outputs:
       publish: ${{ steps.scan.outputs.publish }}
 
@@ -41,6 +47,7 @@ jobs:
           python investigator.py
           python discovery.py
           python storyteller.py
+          FORCE_SCRUB="${{ inputs.force_scrub }}" python weekly_scrub.py
           python personality.py
           python strategist.py
           python photography.py
@@ -58,6 +65,10 @@ jobs:
           assert new['events'] or not old.get('events'), 'Empty scan blocked'
           assert all('personality' in e for e in new['events'])
           assert all('story' in e for e in new['events'])
+          scrub = json.loads(Path('weekly_scrub.json').read_text())
+          assert isinstance(scrub['events'], list)
+          assert new['weekly_scrub']['status'] in ('loaded','complete','partial','failed')
+          assert new['weekly_scrub']['scrub_date'] == scrub.get('scrub_date')
           assert 'explorer' in new
           assert 'investigator' in new
           assert 'ai_budget' in new
@@ -80,7 +91,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.json
+          git add feed.json weekly_scrub.json
 
           if ! git diff --cached --quiet; then
             git commit -m "Refresh Event Radar feed"
@@ -91,7 +102,7 @@ jobs:
         if: steps.scan.outputs.publish == 'true'
         run: |
           mkdir -p site
-          cp index.html feed.json icon.svg manifest.json sw.js site/
+          cp index.html feed.json weekly_scrub.json icon.svg manifest.json sw.js site/
 
       - uses: actions/upload-pages-artifact@v3
         if: steps.scan.outputs.publish == 'true'

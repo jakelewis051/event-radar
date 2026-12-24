@@ -5,7 +5,7 @@ from datetime import datetime
 from html.parser import HTMLParser
 import investigator as inv
 from extraction import microdata
-from scan import normalize, merge_weekly_scrub
+from scan import normalize
 from collections import Counter
 from scan import TZ
 ROOT=Path(__file__).parent
@@ -85,7 +85,6 @@ def main():
         for e in rec['rows']:
             if datetime.fromisoformat(e['date']+'T'+e['time']).replace(tzinfo=TZ)<now or inv.key(e) in existing: continue
             e=dict(e,verification=e.get('verification','Discovery structured source; recheck organizer')); f['events'].append(e); existing.add(inv.key(e)); added+=1
-    merged={e['id']:e for e in f['events']}; f['weekly_scrub']=merge_weekly_scrub(merged,now); f['events']=list(merged.values())
     f['events'].sort(key=lambda e:(e['date'],e['time'])); f['discovery']={'version':'0.6.1','day':day,'candidate_count':len(pool),'checked_this_run':checked,'added':added,'history':history,'calendar_errors':errors if not same else prev.get('calendar_errors',[])}
     path.write_text(json.dumps(f,ensure_ascii=False,indent=2)); print('Discovery:',checked,'checked;',added,'added')
 if __name__=='__main__': main()

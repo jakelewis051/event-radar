@@ -1,4 +1,4 @@
-"""Event Radar 0.4.1: structured discovery and conservative quality filters."""
+"""Event Radar 0.8.5: structured discovery and conservative quality filters."""
 import json, re, hashlib, urllib.request, urllib.parse, concurrent.futures
 from collections import Counter
 from datetime import datetime, timedelta
@@ -62,7 +62,7 @@ def scan(source,now):
     name,region,url=source; status=dict(venue=name,url=url,checked_at=now.isoformat())
     if not url: return [],dict(status,state='manual source needed')
     try:
-        req=urllib.request.Request(url,headers={'User-Agent':'PersonalEventRadar/0.4.1 (low frequency calendar reader)'})
+        req=urllib.request.Request(url,headers={'User-Agent':'PersonalEventRadar/0.8.5 (low frequency calendar reader)'})
         with urllib.request.urlopen(req,timeout=15) as r: html=r.read(2_000_000).decode('utf-8','replace')
         p=Parser(); p.feed(html); found=[]; raw=0; rejected=Counter()
         for block in p.blocks:
@@ -75,91 +75,155 @@ def scan(source,now):
         return found,dict(status,state='parsed' if raw else 'no structured events; manual review needed',count=len(found),raw=raw,rejected=dict(rejected))
     except Exception as e: return [],dict(status,state='fetch or parse failed',detail=type(e).__name__)
 
+REGIONS = ('reno','sparks','carson city','truckee','tahoe','south lake tahoe','incline village','crystal bay','tahoe city','stateline','kings beach','olympic valley','verdi','minden','gardnerville','soda springs')
+
+
+def token(value):
+    return re.sub(r'[\W_]', '', clean(value).casefold())
+
+
+def event_key(e):
+    return token(e['name']), e['date'], e['time'], token(e['venue'])
+
+
+def matches(a, b):
+    if event_key(a)[1:] != event_key(b)[1:]:
+        return False
+    if token(a['name']) == token(b['name']):
+        return True
+    # A shared calendar URL alone does not identify a performance.
+    x, y = sorted((re.findall(r'\w+', e['name'].casefold()) for e in (a,b)), key=len)
+    return (len(x) >= 3 and len(''.join(x)) >= 12 and y[:len(x)] == x
+            and not any(word.isdigit() for word in y[len(x):]))
+
+
+def quality(e):
+    text = clean(e.get('description'))
+    if text.casefold() in ('see source for details.', '', e['name'].casefold()):
+        return 0
+    if re.search(r'cookie policy|privacy policy|accept all cookies|subscribe to our newsletter',text,re.I):
+        return 0
+    return len(text)
+
+
+def combine(best, other):
+    aliases = set(best.get('aliases', [])) | set(other.get('aliases', [])) | {other['id']}
+    aliases.discard(best['id'])
+    if aliases:
+        best['aliases'] = sorted(aliases)
+    if quality(other) > quality(best):
+        best['description'] = clean(other['description'])[:400]
+    return best
+
+
 def dedup(events):
-    unique={}
+    unique = {}
     for e in events:
-        # Same source, title and start time; different sources/performances remain separate.
-        k=(e.get('source'),re.sub(r'\W','',e['name'].casefold()),e['date'],e['time'])
-        if k not in unique or len(e['description'])>len(unique[k]['description']): unique[k]=e
+        key = event_key(e)
+        if key in unique:
+            combine(unique[key], e)
+        else:
+            unique[key] = e
     return list(unique.values())
 
-def merge_weekly_scrub(events,now,path=None):
-    """Merge explicitly verified dated scrub entries; never carry expired events."""
-    path=path or ROOT/'weekly_scrub.json'
-    report={'active':0,'added':0,'matched':0,'expired':0,'invalid':0,'outside_window':0,'duplicates_removed':0,'status':'missing'}
-    if not path.exists(): return report
+
+def scrub_event(row, now):
+    required = ('name','date','time','venue','region','description','url')
+    if not isinstance(row,dict) or not all(isinstance(row.get(k),str) and row[k].strip() for k in required):
+        return None, 'invalid'
     try:
-        data=json.loads(path.read_text()); rows=data['events']
-        if not isinstance(rows,list): raise ValueError('events must be a list')
-    except (ValueError,KeyError,OSError,TypeError):
-        report['status']='invalid'; report['error']='invalid weekly scrub file'; return report
-    report['scrub_date']=data.get('scrub_date')
-    report['status']='loaded'
-    def words(v):
-        return re.findall(r'\w+', str(v or '').casefold())
-    def venue(e):
-        return ''.join(words(e.get('venue')))
-    def link(e):
-        u=urllib.parse.urlsplit(e.get('url',''))
-        # A homepage is not an event identifier.
-        return (u.hostname or '',u.path.rstrip('/'),u.query) if u.path.rstrip('/') else None
-    def matches(a,b):
-        if (a['date'],a['time'])!=(b['date'],b['time']) or venue(a)!=venue(b): return False
-        x,y=words(a['name']),words(b['name'])
-        if x==y: return True
-        if link(a) and link(a)==link(b): return True
-        short,long=sorted((x,y),key=len)
-        # A distinctive multiword title with an appended subtitle, at the exact same venue and time.
-        return len(short)>=3 and len(''.join(short))>=12 and long[:len(short)]==short
-    seen=set()
-    for row in rows:
-        try:
-            required=('name','date','time','venue','region','description','url')
-            if not all(isinstance(row.get(k),str) and row[k].strip() for k in required): raise ValueError('missing fields')
-            if row['region'].casefold() not in ('reno','sparks','carson city','truckee','tahoe','south lake tahoe','incline village','crystal bay','tahoe city','stateline','kings beach','olympic valley','verdi','minden','gardnerville','soda springs'): raise ValueError('region')
-            url=urllib.parse.urlsplit(row['url'])
-            if url.scheme!='https' or not url.hostname or url.username or url.password: raise ValueError('invalid URL')
-            dt=datetime.fromisoformat(row['date']+'T'+row['time']).replace(tzinfo=TZ)
-            if dt<now: report['expired']+=1; continue
-            if dt.date()>now.date()+timedelta(days=30): report['outside_window']+=1; continue
-            e,reason=normalize(dict(name=row['name'],startDate=dt.isoformat(),location={'name':row['venue'],'address':row['region']},description=row['description'],url=row['url']),(row['venue'],row['region'],row['url']),now)
-            if not e: report['invalid']+=1; continue
-            identity=(tuple(words(e['name'])),e['date'],e['time'],venue(e))
-            if identity in seen: continue
-            seen.add(identity)
-            report['active']+=1
-            candidates=[v for v in events.values() if matches(v,e)]
-            e['verification']='Weekly scrub; dated listing verified; recheck organizer'
-            e['weekly_scrub']=True
-            if candidates:
-                # Prefer the exact event URL, then exact title. Preserve existing ID and category.
-                best=max(candidates,key=lambda v:(link(v)==link(e),words(v['name'])==words(e['name']),len(v.get('description',''))))
-                aliases=set(best.get('aliases',[]))
-                for other in candidates:
-                    if other['id']==best['id']: continue
-                    aliases.add(other['id']); aliases.update(other.get('aliases',[]))
-                    del events[other['id']]
-                    report['duplicates_removed']+=1
-                best.update(description=e['description'],url=e['url'],verification=e['verification'],weekly_scrub=True)
-                if aliases: best['aliases']=sorted(aliases-{best['id']})
-                report['matched']+=1
-            else:
-                events[e['id']]=e
-                report['added']+=1
-        except (ValueError,TypeError,KeyError,AttributeError): report['invalid']+=1
+        url = urllib.parse.urlsplit(row['url'])
+        if (row['region'].strip().casefold() not in REGIONS or url.scheme != 'https'
+                or not url.hostname or url.username or url.password or url.port not in (None,443)):
+            return None, 'invalid'
+        dt = datetime.strptime(row['date']+' '+row['time'], '%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+    except ValueError:
+        return None, 'invalid'
+    if dt < now:
+        return None, 'expired'
+    if dt.date() > now.date()+timedelta(days=30):
+        return None, 'outside_window'
+    listing = dict(name=row['name'], startDate=dt.isoformat(), location={'name':row['venue'],'address':row['region']},
+                   description=row['description'], url=row['url'], eventStatus=row.get('eventStatus'))
+    e, _ = normalize(listing, (row['venue'],row['region'],row['url']), now)
+    if not e or not e['name'] or not e['venue'] or 'MovedOnline' in str(row.get('eventStatus')):
+        return None, 'invalid'
+    e.update(weekly_scrub=True, verification='Weekly scrub dated listing · recheck organizer',
+             checked_at=row.get('checked_at'))
+    return e, None
+
+
+def merge_weekly_scrub(events, now, path=None, previous=()):
+    path = path or ROOT/'weekly_scrub.json'
+    report = dict(active=0, added=0, matched=0, expired=0, invalid=0, outside_window=0,
+                  duplicates_removed=0, status='missing')
+    if not path.exists():
+        return report
+    try:
+        data = json.loads(path.read_text())
+        if not isinstance(data['events'], list):
+            raise ValueError()
+    except (ValueError, KeyError, OSError, TypeError):
+        report['status'] = 'invalid'
+        return report
+    report.update(status=data.get('status','loaded'), scrub_date=data.get('scrub_date'),
+                  attempt=data.get('attempt', {}))
+    rows = []
+    for row in data['events']:
+        e, reason = scrub_event(row, now)
+        if reason:
+            report[reason] += 1
+            continue
+        e['checked_at'] = e['checked_at'] or data.get('scrub_date')
+        rows.append(e)
+    merged = []
+    for e in events.values():
+        e.pop('weekly_scrub',None)
+    for e in [*events.values(), *rows]:
+        best = next((v for v in merged if matches(v,e)), None)
+        if best is None:
+            merged.append(e)
+            if e.get('weekly_scrub'):
+                report['added'] += 1
+            continue
+        combine(best,e)
+        report['duplicates_removed'] += 1
+        if e.get('weekly_scrub'):
+            if not best.get('weekly_scrub'):
+                report['matched'] += 1
+            best.update(weekly_scrub=True, verification=e['verification'])
+            if best.get('url') == best.get('source') and e.get('url') != best.get('url'):
+                best['url'] = e['url']
+    surviving = {e["id"] for e in merged}
+    events.clear()
+    for e in merged:
+        # Clients may skip several feeds. Keep aliases across daily refreshes.
+        for old in previous:
+            if old['id'] == e['id'] or (old['id'] not in surviving and matches(old,e)):
+                aliases = set(e.get('aliases',[])) | set(old.get('aliases',[])) | {old['id']}
+                aliases.difference_update(surviving)
+                if aliases:
+                    e['aliases'] = sorted(aliases)
+        events[e['id']] = e
+    report['active'] = sum(bool(e.get('weekly_scrub')) for e in merged)
     return report
+
 
 def main():
     now=datetime.now(TZ); sources=json.loads((ROOT/'sources.json').read_text()); events={}; coverage=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for rows,status in pool.map(lambda s:scan(s,now),sources):
             coverage.append(status)
-            for e in rows: events[e['id']]=e
+            for e in rows:
+                if e['id'] in events:
+                    combine(events[e['id']],e)
+                else:
+                    events[e['id']]=e
     path=ROOT/'feed.json'; old=json.loads(path.read_text()) if path.exists() else {}; failed={s['url'] for s in coverage if s['state']!='parsed' and s['url']}
     for e in old.get('events',[]):
         if e.get('source') in failed and e['date']>=now.date().isoformat() and e['id'] not in events and not rejection(e['name'],e['venue'],e.get('address','')):
             events[e['id']]=dict(e,name=clean(e['name']),description=clean(e.get('description')),verification='stale; recheck source')
-    rows=dedup(events.values()); feed=dict(generated_at=now.isoformat(),events=sorted(rows,key=lambda e:(e['date'],e['time'])),coverage=coverage,scanner_version='0.4.1',duplicates_removed=len(events)-len(rows))
+    rows=dedup(events.values()); feed=dict(generated_at=now.isoformat(),events=sorted(rows,key=lambda e:(e['date'],e['time'])),coverage=coverage,scanner_version='0.8.5',duplicates_removed=len(events)-len(rows))
     path.write_text(json.dumps(feed,ensure_ascii=False,indent=2)); print(f'{len(rows)} events; {len(coverage)} source checks')
 if __name__=='__main__': main()
 

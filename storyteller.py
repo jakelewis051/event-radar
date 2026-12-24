@@ -2,6 +2,7 @@
 import json, re, hashlib, urllib.request, urllib.parse
 from datetime import datetime, timedelta
 from pathlib import Path
+from scan import event_key as key
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).parent
@@ -46,7 +47,6 @@ def walk(x):
     elif isinstance(x,list):
         for v in x: yield from walk(v)
 def clean(s): return parse(str(s or '')).text()
-def key(e): return (re.sub(r'[^a-z0-9]','',e['name'].lower()),e['date'],e['time'])
 def make(name,dt,venue,url,desc,now):
     if dt<now or dt.date()>now.date()+timedelta(days=30) or (dt.weekday()<5 and (dt.hour,dt.minute)<(17,30)): return None
     if re.search(r'\b(trivia|karaoke|conference|virtual|online|members only|camp|preschool|toddler|kids|family|youth)\b',name,re.I): return None
@@ -94,7 +94,14 @@ def story(e):
     raw=re.sub(r'^(?:join us for|come join us for)\s+', '',raw,flags=re.I); raw=raw[:1].upper()+raw[1:]
     sentences=re.split(r'(?<=[.!?])\s+',raw)
     summary=''
+    seen_sentences=set()
     for s in sentences:
+        key_text=s.casefold().strip(' .!')
+        if key_text in seen_sentences or key_text==name.casefold().strip(' .!'):
+            continue
+        if re.match(r'^(?:buy tickets|click here|subscribe to|accept cookies|share this event)\b',s,re.I):
+            continue
+        seen_sentences.add(key_text)
         if len(summary)+len(s)>360: break
         summary=(summary+' '+s).strip()
     if not summary: summary=raw[:350].rsplit(' ',1)[0]+'…' if len(raw)>350 else raw

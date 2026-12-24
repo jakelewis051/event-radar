@@ -1,6 +1,7 @@
 """Bounded, structured-only investigation of Explorer leads."""
 import json,re,urllib.parse,urllib.request
 from pathlib import Path
+from scan import event_key as key
 from datetime import datetime,timezone
 from scan import Parser,walk,normalize,TZ
 ROOT=Path(__file__).parent
@@ -39,7 +40,6 @@ def extract(html,c,now):
             if e:
                 e['verification']='Explorer structured source; recheck organizer'; rows.append(e)
     return rows,raw
-def key(e): return (re.sub(r'\W','',e['name'].casefold()),e['date'],e['time'])
 def main():
     path=ROOT/'feed.json'; f=json.loads(path.read_text()); oldpath=Path('/tmp/previous-feed.json'); old=json.loads(oldpath.read_text()) if oldpath.exists() else f
     now=datetime.now(TZ); day=datetime.now(timezone.utc).date().isoformat(); prev=old.get('investigator',{}); history=prev.get('history',{})
