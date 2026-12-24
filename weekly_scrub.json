@@ -1,32 +1,465 @@
 {
-  "scrub_date": "2026-12-23",
+  "scrub_date": "2026-12-24",
+  "withdrawn": [],
+  "status": "complete",
+  "attempt": {
+    "at": "2026-12-24T06:24:24.057126-08:00",
+    "discoveries": 0,
+    "verified": 14,
+    "retained": 0,
+    "failures": 7,
+    "checked": 50,
+    "structured": 19,
+    "usable_hosts": [
+      "hometownpost.events",
+      "renobrewerydistrict.com",
+      "skirose.com"
+    ],
+    "calendars_reached": 13,
+    "coverage": {
+      "Interactive": 3,
+      "Other": 4,
+      "Music": 2,
+      "Comedy": 1,
+      "Outdoor": 3,
+      "Workshops": 1
+    },
+    "pages": [
+      {
+        "url": "https://renonr.com/calendar",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://renobrewerydistrict.com/events/",
+        "kind": "calendar",
+        "structured": 10,
+        "qualifying": 8
+      },
+      {
+        "url": "https://hometownpost.events/reno/events-today",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://hometownpost.events/truckee/events-today",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://business.truckee.com/events/search",
+        "kind": "calendar",
+        "error": "HTTPError"
+      },
+      {
+        "url": "https://www.visitrenotahoe.com/events",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.kunr.org/community-calendar",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events-calendar",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.renolittletheater.org/",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.goodluckmacbeth.org/",
+        "kind": "calendar",
+        "error": "HTTPError"
+      },
+      {
+        "url": "https://www.bruka.org/",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://truckeecommunitytheater.com/",
+        "kind": "calendar",
+        "error": "ValueError"
+      },
+      {
+        "url": "https://www.nevadaart.org/calendar/",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.cordillerafilmfestival.com/",
+        "kind": "calendar",
+        "error": "URLError"
+      },
+      {
+        "url": "https://skirose.com/calendar-events/",
+        "kind": "calendar",
+        "structured": 8,
+        "qualifying": 3
+      },
+      {
+        "url": "https://events.unr.edu/",
+        "kind": "calendar",
+        "structured": 176,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.crystalbaycasino.com/entertainment/events/",
+        "kind": "calendar",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://blackrabbitmeads.com/",
+        "kind": "calendar",
+        "error": "ValueError"
+      },
+      {
+        "url": "https://events.unr.edu/event/the-magic-flute-die-zauberflote",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.nevadaart.org/event/first-thursday-with-musical-guest-rigorous-proof/",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/ski-with-santa-at-tahoe-donner",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://events.unr.edu/event/apex-carnivals-of-animals",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7/",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://events.unr.edu/event/the-magic-flute-die-zauberflote-3752",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://hometownpost.events/truckee/events/new-years-eve-guided-snowshoe-tour",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://www.kunr.org/community-calendar/event/bridgewire-makerspace-open-house-01-12-2026-19-35-14",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.crystalbaycasino.com/event/gamblers-run-music-festival-day-1/",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.kunr.org/community-calendar/event/dj-trivia-night-at-reno-public-market-05-12-2025-21-32-25",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.kunr.org/show/kncj-biggest-little-concert-series",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://hometownpost.events/reno/events/ebony-not-quite-ivory-2026-12-24-c82dd752492f409c81afee709a57d9b0",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://events.unr.edu/event/the-magic-flute-die-zauberflote-7370",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/chalet-dinner-snowshoe-tour-at-alpine",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.nevadaart.org/event/art-afternoon-workshop-and-social-for-seniors-183/",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://events.unr.edu/event/performing-arts-series-in-collaboration-with-the-reno-jazz-festival-presents-nick-finzer",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://hometownpost.events/reno/events/broadway-and-more-karaoke",
+        "kind": "detail",
+        "error": "HTTPError"
+      },
+      {
+        "url": "https://events.unr.edu/event/voila-viola",
+        "kind": "detail",
+        "structured": 255,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.kunr.org/show/all-things-considered",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/hands-on-cross-country-ski-wax-clinic-at-tahoe-donner",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://events.unr.edu/event/crafting-a-strong-resume-8768",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.crystalbaycasino.com/event/gamblers-run-music-festival-day-2/",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8/",
+        "kind": "detail",
+        "structured": 1,
+        "qualifying": 1
+      },
+      {
+        "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
+        "kind": "detail",
+        "error": "HTTPError"
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/winter-wonderland-wine-tastings-at-truckee-river-winery",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/new-years-eve-guided-snowshoe-tour-at-tahoe-donner",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      },
+      {
+        "url": "https://www.nevadaart.org/event/hands-on-second-saturday-67/",
+        "kind": "detail",
+        "structured": 0,
+        "qualifying": 0
+      }
+    ]
+  },
   "events": [
     {
-      "name": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers",
-      "date": "2026-12-23",
-      "time": "18:30",
-      "venue": "Reno Public Market",
+      "name": "Free Yin Yoga Class with Thai Massage",
+      "date": "2026-12-24",
+      "time": "17:30",
+      "venue": "Sweet Apple Yoga",
       "region": "Reno",
-      "description": "Holiday rock performance featuring 1980s anthems and Christmas carolers.",
-      "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers"
+      "description": "Free Yin Yoga Class with Thai Massage takes place at Sweet Apple Yoga in Reno on December 24, 2026. 1271 W 7th St, Reno, NV 89503, USA.",
+      "url": "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
     },
     {
-      "name": "Broadway and More Karaoke",
-      "date": "2026-12-23",
+      "name": "Ebony & Not Quite Ivory",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "venue": "Pignic Pub & Patio",
+      "region": "Reno",
+      "description": "Ebony & Not Quite Ivory takes place at Pignic Pub & Patio in Reno on December 24, 2026. 235 Flint St, Reno, NV 89501, USA.",
+      "url": "https://hometownpost.events/reno/events/ebony-not-quite-ivory-2026-12-24-c82dd752492f409c81afee709a57d9b0",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "DJ Trivia at Lead Dog Brewing",
+      "date": "2026-12-24",
+      "time": "19:00",
+      "venue": "Lead Dog Brewing",
+      "region": "Reno",
+      "description": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
+      "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "Ritual presents: UnHoly Night",
+      "date": "2026-12-24",
+      "time": "21:00",
+      "venue": "Alturas Bar / Cellar Stage",
+      "region": "Reno",
+      "description": "Annual Christmas Eve night in the Cellar at Alturas in Reno with Uncle Rusty and Xenobia. $5 cash cover. 21 and older. This is not the regular Ritual night at Dead Ringer.Hosted by Alturas Bar and Nightclub / Cellar Stage in the Reno Brewery District.Price: $5 cash coverDetails and tickets: events.yodel.today \\n",
+      "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "Carson Street Ragtime Band",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "venue": "Black Rabbit Mead Company",
+      "region": "Reno",
+      "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
+      "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "The Sponges",
+      "date": "2026-12-26",
+      "time": "22:00",
+      "venue": "Dead Ringer Analog Bar",
+      "region": "Reno",
+      "description": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $30 to $40Details and tickets: theticketing.co (source: hometownpost.events) \\n",
+      "url": "https://renobrewerydistrict.com/event/the-sponges/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "DJ Trivia at Lead Dog Brewing",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "venue": "Lead Dog Brewing",
+      "region": "Reno",
+      "description": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
+      "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "The Red Jumpsuit Apparatus",
+      "date": "2026-12-28",
+      "time": "19:30",
+      "venue": "Club Underground",
+      "region": "Reno",
+      "description": "The Red Jumpsuit Apparatus plays Club Underground in Reno with guests Too Close for Comfort and more. Monday, December 28, show at 7:30 PM.Hosted by Club Underground in the Reno Brewery District.Details and tickets: www.ticketweb.com (source: clubundergroundreno.com) \\n",
+      "url": "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "Taco + Trivia Tuesdays",
+      "date": "2026-12-29",
       "time": "19:00",
       "venue": "Black Rabbit Mead Company",
       "region": "Reno",
-      "description": "Moonriver Theater Co. hosts a participatory evening of show tunes and musical favorites; all ages, 7–9 PM.",
-      "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/"
+      "description": "Mary\\'s Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
+      "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
     },
     {
-      "name": "Robert Hall — Inevitable",
-      "date": "2026-12-23",
-      "time": "19:00",
-      "venue": "The Loft Tahoe",
-      "region": "South Lake Tahoe",
-      "description": "A live theatrical magic and comedy performance by Robert Hall at The Loft in Heavenly Village.",
-      "url": "https://www.tixr.com/groups/thelofttahoe/events/the-loft-theater-robert-hall-inevitable--211110"
+      "name": "Comedy Night Open Mic at Abby’s Highway 40",
+      "date": "2026-12-30",
+      "time": "20:00",
+      "venue": "Abby’s Highway 40",
+      "region": "Reno",
+      "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
+      "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "New Year’s Eve Guided Snowshoe Tour",
+      "date": "2026-12-31",
+      "time": "17:30",
+      "venue": "Cross Country Ski Center",
+      "region": "Truckee",
+      "description": "New Year’s Eve Guided Snowshoe Tour takes place at Cross Country Ski Center in Truckee on December 31, 2026. 15275 Alder Creek Rd, Truckee, CA 96161, USA.",
+      "url": "https://hometownpost.events/truckee/events/new-years-eve-guided-snowshoe-tour",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "Blues Cruz Challenge",
+      "date": "2027-01-09",
+      "time": "00:00",
+      "venue": "Main Lodge",
+      "region": "Reno",
+      "description": "January 9th – For kids 13 and under | Part of Kids Fest Weekend HOW TO CRUZ Hey kids! There are 14 blue runs at Mt. Rose. How many can you check off? Grab a card, ski or ride the blues, and mark each one as you go. Do just one and you get a ... Read more \\n",
+      "url": "https://skirose.com/rose-events/blues-cruz-challenge/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "German Biergarten",
+      "date": "2027-01-09",
+      "time": "00:00",
+      "venue": "Main Lodge",
+      "region": "Reno",
+      "description": "Saturday Jan. 9th | 10:30am – 3pm Winters Creek Lodge Brats, Beer, and German Cheer Challenge your friends to the Stein Holding Contest! \\n",
+      "url": "https://skirose.com/rose-events/german-biergarten/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
+    },
+    {
+      "name": "Safety Awareness Day",
+      "date": "2027-01-23",
+      "time": "00:00",
+      "venue": "Main Lodge",
+      "region": "Reno",
+      "description": "Ski California – Safety Awareness Day This Day is designed to highlight all aspects winter ski & snowboard safety to all ages and users of the mountains. \\n",
+      "url": "https://skirose.com/rose-events/safety-awareness-day/",
+      "checked_at": "2026-12-24T06:24:24.057126-08:00"
     }
   ]
 }
