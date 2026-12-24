@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:20:27.814197-08:00",
+  "generated_at": "2026-12-23T17:36:54.970229-08:00",
   "events": [
     {
       "id": "b0086417540595814a6303a2",
@@ -8,14 +8,14 @@
       "time": "18:30",
       "venue": "Reno Public Market",
       "region": "Reno",
-      "category": "Theater",
+      "category": "Music",
       "rating": 1,
       "side": false,
       "description": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers — December 23, 2026 at 06:30 PM — Reno Public Market — Reno",
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers — December 23, 2026 at 06:30 PM — Reno Public Market — Reno",
@@ -33,9 +33,10 @@
           "culture": 90
         },
         "interests": [
-          "Independent theater"
+          "Independent theater",
+          "Local live music"
         ],
-        "why": "Matched: Independent theater",
+        "why": "Matched: Independent theater, Local live music",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -48,13 +49,13 @@
       "time": "18:30",
       "venue": "Reno Public Market",
       "region": "Reno",
-      "category": "Theater",
+      "category": "Music",
       "rating": 1,
       "side": false,
       "description": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers takes place at Reno Public Market in Reno on December 23, 2026. 299 E Plumb Ln, Reno, NV 89502, USA.",
       "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
       "source": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno  ",
       "story": {
@@ -73,15 +74,56 @@
           "culture": 90
         },
         "interests": [
-          "Independent theater"
+          "Independent theater",
+          "Local live music"
         ],
-        "why": "Matched: Independent theater",
+        "why": "Matched: Independent theater, Local live music",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
       },
       "image_url": "https://hometownpost.events/media/events/she_rock_christmas.jpg",
       "image_source": "event JSON-LD"
+    },
+    {
+      "id": "b934dd8c9a0f3c099388ae49",
+      "name": "Broadway and More Karaoke",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "venue": "Black Rabbit Mead Company",
+      "region": "Reno",
+      "category": "Trivia",
+      "rating": 1,
+      "side": false,
+      "description": "Moonriver Theater Co. hosts Broadway and More Karaoke at Black Rabbit Mead Co. in Reno. Sing show tunes, Disney favorites, and musical hits. 7 to 9 PM, all ages.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Details and tickets: hometownpost.events \\n",
+      "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/",
+      "source": "https://renobrewerydistrict.com/events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
+      "address": "Reno NV 89512",
+      "story": {
+        "summary": "Moonriver Theater Co. hosts Broadway and More Karaoke at Black Rabbit Mead Co. in Reno. Sing show tunes, Disney favorites, and musical hits. 7 to 9 PM, all ages.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Details and tickets: hometownpost.events \\n",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 39,
+        "tier": "Low priority",
+        "dimensions": {
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 55,
+          "adventure": 25,
+          "culture": 50
+        },
+        "interests": [
+          "Trivia & karaoke"
+        ],
+        "why": "Matched: Trivia & karaoke",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
     },
     {
       "id": "751ec48cc6bc91095f4ec5e6",
@@ -97,7 +139,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Karrie O’Neill Duo — December 23, 2026 at 07:00 PM — Midtown Spirits Wine & Bites — Reno",
@@ -135,7 +177,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Reno Swing — December 23, 2026 at 07:00 PM — American Legion Hall — Reno",
@@ -166,14 +208,14 @@
       "time": "19:00",
       "venue": "Pignic Pub & Patio",
       "region": "Reno",
-      "category": "Other",
+      "category": "Trivia",
       "rating": 1,
       "side": false,
       "description": "Quiz Show — December 23, 2026 at 07:00 PM — Pignic Pub & Patio — Reno",
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Quiz Show — December 23, 2026 at 07:00 PM — Pignic Pub & Patio — Reno",
@@ -181,19 +223,63 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
+        "score": 39,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 55,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Trivia & karaoke"
+        ],
+        "why": "Matched: Trivia & karaoke",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
+    },
+    {
+      "id": "2d6d9e2892043c364e6aecfb",
+      "name": "Robert Hall — Inevitable",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "venue": "The Loft Tahoe",
+      "region": "South Lake Tahoe",
+      "category": "Theater",
+      "rating": 1,
+      "side": false,
+      "description": "A live theatrical magic and comedy performance by Robert Hall at The Loft in Heavenly Village.",
+      "url": "https://www.tixr.com/groups/thelofttahoe/events/the-loft-theater-robert-hall-inevitable--211110",
+      "source": "https://www.tixr.com/groups/thelofttahoe/events/the-loft-theater-robert-hall-inevitable--211110",
+      "checked_at": "2026-12-23T17:38:45.880885-08:00",
+      "verification": "Weekly scrub; dated listing verified; recheck organizer",
+      "address": "South Lake Tahoe",
+      "weekly_scrub": true,
+      "story": {
+        "summary": "A live theatrical magic and comedy performance by Robert Hall at The Loft in Heavenly Village.",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 58,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Comedy & storytelling",
+          "Independent theater"
+        ],
+        "why": "Matched: Comedy & storytelling, Independent theater",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
         "context": "recreation or unknown"
       }
     },
@@ -211,7 +297,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "A Silly Lily Xmas — December 23, 2026 at 07:30 PM — Corrigan's Lost Highway — Reno",
@@ -245,11 +331,11 @@
       "category": "Theater",
       "rating": 1,
       "side": false,
-      "description": "Dec 23 Wednesday Theater & Dance: Dance BUTTCRACKER JOURNEY TO URANUS A Ridiculous Parody of The Nutcracker Bruka Theatre 17-35 Every 3 weeks through Dec 20, 2026. Wednesday: 07:30 PM - 10:00 PM An Original Brüka Theatre Production Boldly Going Where No Nutcracker Has Gone Before BUTTCRACKER JOURNEY TO URANUS A Ridiculous Parody of The Nutcracker TICKETS ON SALE TO THE PUBLIC: MONDAY, NOVEMBER 2, ",
+      "description": "Dec 23 Wednesday Theater & Dance: Dance BUTTCRACKER JOURNEY TO URANUS A Ridiculous Parody of The Nutcracker Bruka Theatre 17-35 Every 3 weeks through Dec 20, 2026. Wednesday: 07:30 PM - 10:00 PM An Original Brüka Theatre Production Boldly Going Where No Nutcracker Has Gone Before BUTTCRACKER JOURNEY TO URANUS A Ridiculous Parody of The Nutcracker TICKETS ON SALE TO THE PUBLIC: MONDAY, NOVEMBER 2,",
       "url": "https://www.kunr.org/community-calendar",
       "source": "https://www.kunr.org/community-calendar",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Dec 23 Wednesday Theater & Dance: Dance BUTTCRACKER JOURNEY TO URANUS A Ridiculous Parody of The Nutcracker Bruka Theatre 17-35 Every 3 weeks through Dec 20, 2026.",
@@ -288,7 +374,7 @@
       "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89512",
       "story": {
@@ -307,10 +393,9 @@
           "culture": 50
         },
         "interests": [
-          "Comedy & storytelling",
-          "Food & drink experiences"
+          "Comedy & storytelling"
         ],
-        "why": "Matched: Comedy & storytelling, Food & drink experiences",
+        "why": "Matched: Comedy & storytelling",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -323,14 +408,14 @@
       "time": "20:00",
       "venue": "Jupiter Red",
       "region": "Reno",
-      "category": "Other",
+      "category": "Nightlife",
       "rating": 1,
       "side": false,
       "description": "RITMO at Jupiter Red — December 23, 2026 at 08:00 PM — Jupiter Red — Reno",
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "RITMO at Jupiter Red — December 23, 2026 at 08:00 PM — Jupiter Red — Reno",
@@ -338,19 +423,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
+        "score": 35,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 35,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Traditional nightlife"
+        ],
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       }
     },
@@ -368,7 +455,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-23T15:20:43.982968-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Free Yin Yoga Class with Thai Massage — December 24, 2026 at 05:30 PM — Sweet Apple Yoga — Reno",
@@ -401,7 +488,7 @@
       "time": "18:00",
       "venue": "Pignic Pub & Patio",
       "region": "Reno",
-      "category": "Music",
+      "category": "Other",
       "rating": 1,
       "side": false,
       "description": "Ebony & Not Quite Ivory takes place at Pignic Pub & Patio in Reno on December 24, 2026. 235 Flint St, Reno, NV 89501, USA.",
@@ -416,25 +503,64 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 58,
-        "tier": "Niche",
+        "score": 38,
+        "tier": "Low priority",
         "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 45,
-          "alignment": 85,
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 50,
           "adventure": 25,
-          "culture": 90
+          "culture": 50
         },
-        "interests": [
-          "Local live music"
-        ],
-        "why": "Matched: Local live music",
+        "interests": [],
+        "why": "Limited evidence of a preference match",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": false,
+        "review_needed": true,
         "context": "recreation or unknown"
       },
       "image_url": "https://hometownpost.events/media/events/ebony.jpg",
       "image_source": "event JSON-LD"
+    },
+    {
+      "id": "c26ba06b3e70fb968ad02682",
+      "name": "DJ Trivia at Lead Dog Brewing",
+      "date": "2026-12-24",
+      "time": "19:00",
+      "venue": "Lead Dog Brewing",
+      "region": "Reno",
+      "category": "Trivia",
+      "rating": 1,
+      "side": false,
+      "description": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
+      "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7/",
+      "source": "https://renobrewerydistrict.com/events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
+      "address": "Reno NV 89512",
+      "story": {
+        "summary": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 39,
+        "tier": "Low priority",
+        "dimensions": {
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 55,
+          "adventure": 25,
+          "culture": 50
+        },
+        "interests": [
+          "Traditional nightlife",
+          "Trivia & karaoke"
+        ],
+        "why": "Matched: Traditional nightlife, Trivia & karaoke",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
     },
     {
       "id": "e691e22d9830db8d70ff7a2a",
@@ -485,13 +611,13 @@
       "time": "21:00",
       "venue": "Alturas Bar / Cellar Stage",
       "region": "Reno",
-      "category": "Food & Drink",
+      "category": "Nightlife",
       "rating": 1,
       "side": false,
       "description": "Annual Christmas Eve night in the Cellar at Alturas in Reno with Uncle Rusty and Xenobia. $5 cash cover. 21 and older. This is not the regular Ritual night at Dead Ringer.Hosted by Alturas Bar and Nightclub / Cellar Stage in the Reno Brewery District.Price: $5 cash coverDetails and tickets: events.yodel.today \\n",
       "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89512",
       "story": {
@@ -500,20 +626,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 40,
-        "tier": "Niche",
+        "score": 35,
+        "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 60,
+          "alignment": 35,
           "adventure": 25,
           "culture": 50
         },
         "interests": [
-          "Food & drink experiences",
           "Traditional nightlife"
         ],
-        "why": "Matched: Food & drink experiences, Traditional nightlife",
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -526,13 +651,13 @@
       "time": "20:00",
       "venue": "Nugget Casino Resort",
       "region": "Reno",
-      "category": "Other",
+      "category": "Trivia",
       "rating": 1,
       "side": false,
       "description": "Party Bingo takes place at Nugget Casino Resort in Sparks on December 25, 2026. 1100 Nugget Ave, Sparks, NV 89431, USA.",
       "url": "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d",
       "source": "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Sparks  ",
       "story": {
@@ -541,19 +666,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
+        "score": 39,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 55,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Trivia & karaoke"
+        ],
+        "why": "Matched: Trivia & karaoke",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       },
       "image_url": "https://hometownpost.events/media/events/party_bingo_dbI1ARO.jpg",
@@ -566,8 +693,8 @@
       "time": "09:00",
       "venue": "Huffaker Hills Trailhead",
       "region": "Reno",
-      "category": "Other",
-      "rating": 1,
+      "category": "Outdoor",
+      "rating": 2,
       "side": false,
       "description": "Rattlesnake Mountain Challenge takes place at Huffaker Hills Trailhead in Reno on December 26, 2026. Alexander Lake Rd, Reno, NV 89521, USA.",
       "url": "https://hometownpost.events/reno/events/rattlesnake-mountain-challenge",
@@ -581,19 +708,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 74,
+        "tier": "Worth Considering",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
-          "adventure": 25,
+          "uniqueness": 55,
+          "interactivity": 75,
+          "alignment": 95,
+          "adventure": 95,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Outdoor adventures"
+        ],
+        "why": "Matched: Outdoor adventures",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       },
       "image_url": "https://hometownpost.events/media/events/rattlesnake.jpg",
@@ -610,7 +739,7 @@
       "description": "<p>Visit The Shop to create a winter pull toy. Choose from a variety of materials and go to work and create a winter-themed toy that will fondly follow you wherever you go! Please note: The Shop offers access to real tools and materials that can be dangerous if used improperly. Parents are encouraged to help young […]</p>\\n",
       "url": "https://nvdm.org/event/winter-pull-toys/",
       "source": "https://nvdm.org/event/winter-pull-toys/",
-      "checked_at": "2026-12-23T15:22:14.123749-08:00",
+      "checked_at": "2026-12-23T17:38:45.941861-08:00",
       "verification": "Official venue listing; availability not checked",
       "rating": 1,
       "side": false,
@@ -651,7 +780,7 @@
       "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
       "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89512",
       "story": {
@@ -670,10 +799,9 @@
           "culture": 90
         },
         "interests": [
-          "Local live music",
-          "Food & drink experiences"
+          "Local live music"
         ],
-        "why": "Matched: Local live music, Food & drink experiences",
+        "why": "Matched: Local live music",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -701,6 +829,87 @@
         "quality": "source-based"
       },
       "personality": {
+        "score": 58,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      },
+      "image_url": "https://hometownpost.events/media/events/back_to_80s_party.jpg",
+      "image_source": "event JSON-LD"
+    },
+    {
+      "id": "d149ab67a771520fca7f73b2",
+      "name": "The Sponges",
+      "date": "2026-12-26",
+      "time": "22:00",
+      "venue": "Dead Ringer Analog Bar",
+      "region": "Reno",
+      "category": "Music",
+      "rating": 1,
+      "side": false,
+      "description": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $30 to $40Details and tickets: theticketing.co (source: hometownpost.events) \\n",
+      "url": "https://renobrewerydistrict.com/event/the-sponges/",
+      "source": "https://renobrewerydistrict.com/events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
+      "address": "Reno NV 89512",
+      "story": {
+        "summary": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $30 to $40Details and tickets: theticketing.co (source: hometownpost.events) \\n",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 58,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
+    },
+    {
+      "id": "5e018d73f29c5c71c1ed3b6c",
+      "name": "Senior Sundays: Art in Conversation",
+      "date": "2026-12-27",
+      "time": "10:30",
+      "venue": "Nevada Museum of Art",
+      "region": "Reno",
+      "category": "Art",
+      "description": "Seniors are invited to spend the morning at the Museum in this monthly, discussion-based experience. Rooted in slow/close looking and inquiry-based engagement, the program invites older adults to build personal connections with works of art while fostering meaningful social interaction. Each session centers on a thematic exploration of 3 – 4 artworks, encouraging thoughtful observation, storytelling, and shared interpretation.",
+      "url": "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/",
+      "source": "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/",
+      "checked_at": "2026-12-23T17:38:45.941861-08:00",
+      "verification": "Official venue listing; availability not checked",
+      "rating": 1,
+      "side": false,
+      "story": {
+        "summary": "Seniors are invited to spend the morning at the Museum in this monthly, discussion-based experience. Rooted in slow/close looking and inquiry-based engagement, the program invites older adults to build personal connections with works of art while fostering meaningful social interaction.",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
         "score": 38,
         "tier": "Low priority",
         "dimensions": {
@@ -715,84 +924,44 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": true,
         "context": "recreation or unknown"
-      },
-      "image_url": "https://hometownpost.events/media/events/back_to_80s_party.jpg",
-      "image_source": "event JSON-LD"
-    },
-    {
-      "id": "d149ab67a771520fca7f73b2",
-      "name": "The Sponges",
-      "date": "2026-12-26",
-      "time": "22:00",
-      "venue": "Dead Ringer Analog Bar",
-      "region": "Reno",
-      "category": "Food & Drink",
-      "rating": 1,
-      "side": false,
-      "description": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $30 to $40Details and tickets: theticketing.co (source: hometownpost.events) \\n",
-      "url": "https://renobrewerydistrict.com/event/the-sponges/",
-      "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
-      "verification": "structured source; not independently confirmed",
-      "address": "Reno NV 89512",
-      "story": {
-        "summary": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $30 to $40Details and tickets: theticketing.co (source: hometownpost.events) \\n",
-        "why": "",
-        "quality": "source-based"
-      },
-      "personality": {
-        "score": 40,
-        "tier": "Niche",
-        "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 60,
-          "adventure": 25,
-          "culture": 50
-        },
-        "interests": [
-          "Food & drink experiences"
-        ],
-        "why": "Matched: Food & drink experiences",
-        "method": "contextual heuristic; not AI judgment",
-        "review_needed": false,
-        "context": "recreation or unknown"
       }
     },
     {
-      "id": "5e018d73f29c5c71c1ed3b6c",
-      "name": "Senior Sundays: Art in Conversation",
-      "date": "2026-12-27",
-      "time": "10:30",
-      "venue": "Nevada Museum of Art",
+      "id": "1ee62c4845261a0b6b00e29e",
+      "name": "DJ Trivia at Lead Dog Brewing",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "venue": "Lead Dog Brewing",
       "region": "Reno",
-      "category": "Comedy",
-      "description": "Seniors are invited to spend the morning at the Museum in this monthly, discussion-based experience. Rooted in slow/close looking and inquiry-based engagement, the program invites older adults to build personal connections with works of art while fostering meaningful social interaction. Each session centers on a thematic exploration of 3 – 4 artworks, encouraging thoughtful observation, storytelling, and shared interpretation.",
-      "url": "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/",
-      "source": "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/",
-      "checked_at": "2026-12-23T15:22:14.123749-08:00",
-      "verification": "Official venue listing; availability not checked",
+      "category": "Trivia",
       "rating": 1,
       "side": false,
+      "description": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
+      "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8/",
+      "source": "https://renobrewerydistrict.com/events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
+      "address": "Reno NV 89512",
       "story": {
-        "summary": "Seniors are invited to spend the morning at the Museum in this monthly, discussion-based experience. Rooted in slow/close looking and inquiry-based engagement, the program invites older adults to build personal connections with works of art while fostering meaningful social interaction.",
+        "summary": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
         "why": "",
         "quality": "source-based"
       },
       "personality": {
-        "score": 44,
-        "tier": "Niche",
+        "score": 39,
+        "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 80,
+          "alignment": 55,
           "adventure": 25,
           "culture": 50
         },
         "interests": [
-          "Comedy & storytelling"
+          "Traditional nightlife",
+          "Trivia & karaoke"
         ],
-        "why": "Matched: Comedy & storytelling",
+        "why": "Matched: Traditional nightlife, Trivia & karaoke",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -805,13 +974,13 @@
       "time": "19:30",
       "venue": "Club Underground",
       "region": "Reno",
-      "category": "Music",
+      "category": "Other",
       "rating": 1,
       "side": false,
       "description": "The Red Jumpsuit Apparatus plays Club Underground in Reno with guests Too Close for Comfort and more. Monday, December 28, show at 7:30 PM.Hosted by Club Underground in the Reno Brewery District.Details and tickets: www.ticketweb.com (source: clubundergroundreno.com) \\n",
       "url": "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89512",
       "story": {
@@ -820,20 +989,58 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 58,
-        "tier": "Niche",
+        "score": 38,
+        "tier": "Low priority",
         "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 45,
-          "alignment": 90,
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 50,
           "adventure": 25,
-          "culture": 90
+          "culture": 50
+        },
+        "interests": [],
+        "why": "Limited evidence of a preference match",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
+      }
+    },
+    {
+      "id": "a025d05cb667a2c920836e04",
+      "name": "Taco + Trivia Tuesdays",
+      "date": "2026-12-29",
+      "time": "19:00",
+      "venue": "Black Rabbit Mead Company",
+      "region": "Reno",
+      "category": "Trivia",
+      "rating": 1,
+      "side": false,
+      "description": "Mary\\'s Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
+      "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/",
+      "source": "https://renobrewerydistrict.com/events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
+      "address": "Reno NV 89512",
+      "story": {
+        "summary": "Mary\\'s Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 39,
+        "tier": "Low priority",
+        "dimensions": {
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 55,
+          "adventure": 25,
+          "culture": 50
         },
         "interests": [
-          "Underground culture",
-          "Food & drink experiences"
+          "Traditional nightlife",
+          "Trivia & karaoke"
         ],
-        "why": "Matched: Underground culture, Food & drink experiences",
+        "why": "Matched: Traditional nightlife, Trivia & karaoke",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -852,7 +1059,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on South Dakota State in non-conference action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-south-dakota-state",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -894,7 +1101,7 @@
       "description": "Comedy Night Open Mic at Abby's Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM. Hosted by Abby's Highway 40 in the Reno Brewery District. Details and tickets: www.instagram.com",
       "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -913,10 +1120,50 @@
           "culture": 50
         },
         "interests": [
-          "Comedy & storytelling",
-          "Food & drink experiences"
+          "Comedy & storytelling"
         ],
-        "why": "Matched: Comedy & storytelling, Food & drink experiences",
+        "why": "Matched: Comedy & storytelling",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
+    },
+    {
+      "id": "45ac80e1811605f59dc3a850",
+      "name": "DJ Trivia at Lead Dog Brewing",
+      "date": "2026-12-31",
+      "time": "19:00",
+      "venue": "Lead Dog Brewing",
+      "region": "Reno",
+      "category": "Trivia",
+      "rating": 1,
+      "side": false,
+      "description": "Hosted DJ Trivia night at Lead Dog Brewing's downtown taproom on East 4th in Reno. Bring a team. Hosted by Lead Dog Brewing in the Reno Brewery District. Details and tickets: leaddogbrewing.com",
+      "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-9/",
+      "source": "https://renobrewerydistrict.com/events/month",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
+      "verification": "Explorer structured source; recheck organizer",
+      "address": "Reno NV 89512",
+      "story": {
+        "summary": "Hosted DJ Trivia night at Lead Dog Brewing's downtown taproom on East 4th in Reno. Bring a team. Hosted by Lead Dog Brewing in the Reno Brewery District. Details and tickets: leaddogbrewing.com",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 39,
+        "tier": "Low priority",
+        "dimensions": {
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 55,
+          "adventure": 25,
+          "culture": 50
+        },
+        "interests": [
+          "Traditional nightlife",
+          "Trivia & karaoke"
+        ],
+        "why": "Matched: Traditional nightlife, Trivia & karaoke",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -929,13 +1176,13 @@
       "time": "19:30",
       "venue": "Roller Kingdom",
       "region": "Reno",
-      "category": "Food & Drink",
-      "rating": 1,
+      "category": "Games",
+      "rating": 2,
       "side": false,
       "description": "All ages New Year's Eve skate party at Roller Kingdom in Reno, 7:30 PM to 12:30 AM, with a balloon drop at midnight. $20 per person, skate or blade rental included. Hosted by Roller Kingdom in the Reno Brewery District. Price: $20 per person Details and tickets: hometownpost.events",
       "url": "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -944,19 +1191,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 40,
-        "tier": "Niche",
+        "score": 67,
+        "tier": "Worth Considering",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 60,
+          "uniqueness": 55,
+          "interactivity": 95,
+          "alignment": 90,
           "adventure": 25,
           "culture": 50
         },
         "interests": [
-          "Food & drink experiences"
+          "Interactive workshops"
         ],
-        "why": "Matched: Food & drink experiences",
+        "why": "Matched: Interactive workshops",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -969,13 +1216,13 @@
       "time": "21:00",
       "venue": "The Alpine",
       "region": "Reno",
-      "category": "Food & Drink",
+      "category": "Other",
       "rating": 1,
       "side": false,
       "description": "New Year's Eve dance party at The Alpine in Reno with Keekz, Jek, and Ricky G. Black tie encouraged, not required. Hosted by The Alpine in the Reno Brewery District. Details and tickets: www.eventbrite.com",
       "url": "https://renobrewerydistrict.com/event/in-good-company-new-years-eve/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -984,20 +1231,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 40,
-        "tier": "Niche",
+        "score": 35,
+        "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 60,
+          "alignment": 35,
           "adventure": 25,
           "culture": 50
         },
         "interests": [
-          "Food & drink experiences",
           "Traditional nightlife"
         ],
-        "why": "Matched: Food & drink experiences, Traditional nightlife",
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -1010,13 +1256,13 @@
       "time": "22:00",
       "venue": "Dead Ringer Analog Bar",
       "region": "Reno",
-      "category": "Food & Drink",
+      "category": "Nightlife",
       "rating": 1,
       "side": false,
       "description": "House, disco, and funky basslines at Dead Ringer Analog Bar in Reno to close out 2026. Featuring Bang Bang, Biggest Little Tribe, Groove Cartel, and Nhibit. 10 PM to 4 AM. Hosted by Dead Ringer Analog Bar in the Reno Brewery District. Details and tickets: deadringernv.com (source: hometownpost.events)",
       "url": "https://renobrewerydistrict.com/event/new-years-eve-at-dead-ringer/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -1025,19 +1271,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 40,
-        "tier": "Niche",
+        "score": 35,
+        "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 60,
+          "alignment": 35,
           "adventure": 25,
           "culture": 50
         },
         "interests": [
-          "Food & drink experiences"
+          "Traditional nightlife"
         ],
-        "why": "Matched: Food & drink experiences",
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -1050,13 +1296,13 @@
       "time": "22:00",
       "venue": "Lo-Bar Social",
       "region": "Reno",
-      "category": "Other",
+      "category": "Nightlife",
       "rating": 1,
       "side": false,
       "description": "The Last Dance takes place at Lo-Bar Social in Reno from December 31, 2026 through January 1, 2027. 445 California Ave, Reno, NV 89509, USA.",
       "url": "https://hometownpost.events/reno/events/the-last-dance",
       "source": "https://hometownpost.events/reno/events/the-last-dance",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno  ",
       "story": {
@@ -1065,19 +1311,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
+        "score": 35,
         "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 50,
+          "alignment": 35,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Traditional nightlife"
+        ],
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       },
       "image_url": "https://hometownpost.events/media/events/the_last_dance.jpg",
@@ -1096,7 +1344,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270101-ps-moon-sliver/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -1136,7 +1384,7 @@
       "description": "Nevada Wolf Pack Women's Basketball takes on Wyoming in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-wyoming",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -1178,7 +1426,7 @@
       "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover. Hosted by Black Rabbit Mead Company in the Reno Brewery District. Price: Free Details and tickets: hometownpost.events",
       "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-4/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -1197,10 +1445,9 @@
           "culture": 90
         },
         "interests": [
-          "Local live music",
-          "Food & drink experiences"
+          "Local live music"
         ],
-        "why": "Matched: Local live music, Food & drink experiences",
+        "why": "Matched: Local live music",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -1213,13 +1460,13 @@
       "time": "21:00",
       "venue": "Dead Ringer Analog Bar",
       "region": "Reno",
-      "category": "Music",
+      "category": "Nightlife",
       "rating": 1,
       "side": false,
       "description": "Gothic, industrial, post punk, darkwave, and EBM at Dead Ringer Analog Bar in Reno. Every first Saturday, 9 PM to 2 AM. $10 cover.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $10 coverDetails and tickets: deadringernv.com \\n",
       "url": "https://renobrewerydistrict.com/event/ritual-renos-goth-night-2/",
       "source": "https://renobrewerydistrict.com/events/month",
-      "checked_at": "2026-12-23T06:10:49.575321-08:00",
+      "checked_at": "2026-12-23T17:38:16.456060-08:00",
       "verification": "Explorer structured source; recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -1228,20 +1475,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 58,
-        "tier": "Niche",
+        "score": 35,
+        "tier": "Low priority",
         "dimensions": {
-          "uniqueness": 55,
-          "interactivity": 45,
-          "alignment": 90,
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 35,
           "adventure": 25,
-          "culture": 90
+          "culture": 50
         },
         "interests": [
-          "Underground culture",
-          "Food & drink experiences"
+          "Traditional nightlife"
         ],
-        "why": "Matched: Underground culture, Food & drink experiences",
+        "why": "Matched: Traditional nightlife",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -1260,7 +1506,7 @@
       "description": "Buy Tickets! 6-Week Ceramics Class | All Levels Welcome Discover the endless possibilities of clay in this six-week, hands-on hand building course. Whether you’re brand new to ceramics or looking to expand your creative skills, this class will guide you through the foundations of hand building while encouraging you to explore your own artistic voice. […] \\n",
       "url": "https://breweryarts.org/event/20270104-artistic-expression-ceramics/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "CARSON CITY NV 89703",
       "story": {
@@ -1300,7 +1546,7 @@
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! tamara suarez porras (they/she) is an artist, writer, and educator from (south) Brooklyn, NY, and based in the San Francisco Bay Area, working across photography, filmmaking, and writing. tamara examines dynamics of seeing, remembering, forgetting, and how photography at",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tamara-saurez-porras",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1340,7 +1586,7 @@
       "description": "Register Here! Wearable Art – Three Pendants, Endless Possibilities! A little paint, a splash of color, and a whole lot of personality! Who says your artwork has to hang on a wall? Why not wear it? Join us for a fabulously fun creative adventure where you\\'ll design and paint three one-of-a- kind pendants that are […] \\n",
       "url": "https://breweryarts.org/event/20270105-acrylic-pendant/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -1378,7 +1624,7 @@
       "description": "Register Here! Discover the art of wheel throwing and experience the transformation of a simple ball of clay into a beautiful, functional work of art. This six-week, hands-on ceramics course introduces students to the fundamentals of pottery on the wheel while encouraging creativity, experimentation, and personal expression. Students will learn the essential techniques of preparing […] \\n",
       "url": "https://breweryarts.org/event/20270106-intro-to-wheel-throwing/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "CARSON CITY NV 89703",
       "story": {
@@ -1418,7 +1664,7 @@
       "description": "Nevada Wolf Pack Women's Basketball takes on Air Force in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-air-force",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -1460,7 +1706,7 @@
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! Krystal Ramirez is an artist based in Las Vegas, Nevada, who specializes in sculpture, photography, installation, and fiber arts. She earned her Bachelor of Fine Arts (BFA) in photography from the University of Nevada, Las Vegas, and a Master of Fine Arts (MFA) in Art Pr",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-krystal-ramirez",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1500,8 +1746,8 @@
       "description": "These nights welcome musicians, performers, poets, and writers – whatever you’re into, we’re into! The only ‘rules’ are: you have to be over 18 years old, your performance has to […] \\n",
       "url": "https://hollandreno.org/events/open-mic-jan27/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "story": {
         "summary": "These nights welcome musicians, performers, poets, and writers – whatever you’re into, we’re into! The only ‘rules’ are: you have to be over 18 years old, your performance has to […] \\n",
@@ -1509,19 +1755,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       }
     },
@@ -1538,7 +1786,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Hawai'i in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-hawaii",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -1580,7 +1828,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270108-ps-pinecones-hanging/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -1620,8 +1868,8 @@
       "description": "Screenshot, pdx post rock. With locals Frank Futility, Rotten Heights, and Cat Warriors (solo). ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/screenshot/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "story": {
         "summary": "Screenshot, pdx post rock. With locals Frank Futility, Rotten Heights, and Cat Warriors (solo). ALWAYS ALL AGES \\n",
@@ -1658,7 +1906,7 @@
       "description": "January 9th – For kids 13 and under | Part of Kids Fest Weekend HOW TO CRUZ Hey kids! There are 14 blue runs at Mt. Rose. How many can you check off? Grab a card, ski or ride the blues, and mark each one as you go. Do just one and you get a ... Read more \\n",
       "url": "https://skirose.com/rose-events/blues-cruz-challenge/",
       "source": "https://skirose.com/calendar-events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89511",
       "story": {
@@ -1696,7 +1944,7 @@
       "description": "Saturday Jan. 9th | 10:30am – 3pm Winters Creek Lodge Brats, Beer, and German Cheer Challenge your friends to the Stein Holding Contest! \\n",
       "url": "https://skirose.com/rose-events/german-biergarten/",
       "source": "https://skirose.com/calendar-events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89511",
       "story": {
@@ -1734,8 +1982,8 @@
       "description": "Cabin Fever makes it\\'s chilling return, featuring your favorite local bands across two stages, from chill rock n roll, to ice cold electronic, to bone-chilling hardcore, we\\'ll have a little […] \\n",
       "url": "https://hollandreno.org/events/cabin-fever/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "story": {
         "summary": "Cabin Fever makes it\\'s chilling return, featuring your favorite local bands across two stages, from chill rock n roll, to ice cold electronic, to bone-chilling hardcore, we\\'ll have a little […] \\n",
@@ -1743,19 +1991,21 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 38,
-        "tier": "Low priority",
+        "score": 58,
+        "tier": "Niche",
         "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
           "adventure": 25,
-          "culture": 50
+          "culture": 90
         },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
+        "review_needed": false,
         "context": "recreation or unknown"
       }
     },
@@ -1772,7 +2022,7 @@
       "description": "The Low Residency MFA-IA program at UNR Lake Tahoe with The Lilley Museum are proud to support artist Tariku Shiferaw in his upcoming lecture at Prim Library. Tariku Shiferaw (b. Addis Ababa, Ethiopia) is a New York-based artist who explores the concept of ‘mark-making’ to address the physical, social, and political spaces of art and societal constructs. A select list of institutions where Shifera",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tariku-shiferaw",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1812,8 +2062,8 @@
       "description": "Characters are the heart of a story, and your audience will be waiting with baited breath to see how they change, or how they flop. Join us for a writing […] \\n",
       "url": "https://hollandreno.org/events/character-development-101/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "  ",
       "story": {
         "summary": "Characters are the heart of a story, and your audience will be waiting with baited breath to see how they change, or how they flop. Join us for a writing […] \\n",
@@ -1844,13 +2094,13 @@
       "time": "18:00",
       "venue": "Brewery Arts Center | East Building | Exhibition Hall",
       "region": "Carson City",
-      "category": "Food & Drink",
+      "category": "Art",
       "rating": 1,
       "side": false,
       "description": "Buy Tickets! 95.1 KNVC presents an Extraordinary Experience of Arts & Music with FROG AND TOAD, Northern Nevada’s very own virtuoso acoustic guitar duo, in the Exhibition Hall at the Brewery Arts Center on Wednesday evening at 6pm on January 13th. A celebration of National Public Radio Broadcasting Day 2027. Brad Jones and Ben Wilborn […] \\n",
       "url": "https://breweryarts.org/event/20270113-frog-and-toad/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -1859,21 +2109,19 @@
         "quality": "source-based"
       },
       "personality": {
-        "score": 40,
-        "tier": "Niche",
+        "score": 38,
+        "tier": "Low priority",
         "dimensions": {
           "uniqueness": 35,
           "interactivity": 35,
-          "alignment": 60,
+          "alignment": 50,
           "adventure": 25,
           "culture": 50
         },
-        "interests": [
-          "Food & drink experiences"
-        ],
-        "why": "Matched: Food & drink experiences",
+        "interests": [],
+        "why": "Limited evidence of a preference match",
         "method": "contextual heuristic; not AI judgment",
-        "review_needed": false,
+        "review_needed": true,
         "context": "recreation or unknown"
       }
     },
@@ -1890,7 +2138,7 @@
       "description": "Register Here! Landscape Studies in Watercolor – Brilliant Color & Shadow Who says winter has to be gray and gloomy? Let\\'s set the sky on fire—with watercolor, of course! Join professional watercolor artist Dana Childs for a colorful creative adventure as we explore the breathtaking beauty of a winter sunset. Imagine brilliant golden hues, fiery […] \\n",
       "url": "https://breweryarts.org/event/20270113-winter-sunset/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -1928,8 +2176,8 @@
       "description": "ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/6rav3yar9/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89502",
       "story": {
         "summary": "ALWAYS ALL AGES \\n",
@@ -1966,7 +2214,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270115-ps-snow-owl/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -2000,11 +2248,11 @@
       "time": "10:30",
       "venue": "The Discovery",
       "region": "Reno",
-      "category": "Workshop",
+      "category": "Art",
       "description": "<p>AI and computer technology is all around us. From industrial design, to creating the next hit video game, understanding how to use AI and coding is key to the careers of the future! In this hands-on STEM lab lead by experts from the technology sector, girls will explore the difference between AI and an LLM, […]</p>\\n",
       "url": "https://nvdm.org/event/girl-coders/",
       "source": "https://nvdm.org/event/girl-coders/",
-      "checked_at": "2026-12-23T15:22:14.123749-08:00",
+      "checked_at": "2026-12-23T17:38:45.941861-08:00",
       "verification": "Official venue listing; availability not checked",
       "rating": 2,
       "side": false,
@@ -2047,7 +2295,7 @@
       "description": "Register Here! You’ve seen the clay class listed and you’ve hesitated, still not sure it’s for you, and here we are again. It’s calling to your inner creative to come explore the amazing world of clay and hand building. No experience necessary and if you have some great even if it’s been years since you […] \\n",
       "url": "https://breweryarts.org/event/20270116-hand-building-sculpture/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "CARSON CITY NV 89703",
       "story": {
@@ -2087,7 +2335,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Grand Canyon in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-grand-canyon",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2129,8 +2377,8 @@
       "description": "Join us for the January Photo Walk with Dia Dorado and Tyreek Hitt! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with […] \\n",
       "url": "https://hollandreno.org/events/january-photo-walk/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T06:09:34.875784-08:00",
-      "verification": "stale; recheck source",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "verification": "structured source; not independently confirmed",
       "address": "Reno NV 89503",
       "story": {
         "summary": "The January Photo Walk with Dia Dorado and Tyreek Hitt! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with […] \\n",
@@ -2170,7 +2418,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Air Force in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-air-force",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2212,7 +2460,7 @@
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270122-ps-spirit-stag/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -2252,7 +2500,7 @@
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270122-moonriver-women-in-theatre/",
       "source": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "Carson City NV 89703",
       "story": {
@@ -2284,7 +2532,7 @@
     {
       "venue": "Reno Little Theater",
       "url": "https://www.renolittletheater.org/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2294,7 +2542,7 @@
     {
       "venue": "Good Luck Macbeth",
       "url": "https://www.goodluckmacbeth.org/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -2302,7 +2550,7 @@
     {
       "venue": "Brüka Theatre",
       "url": "https://www.bruka.org/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2312,7 +2560,7 @@
     {
       "venue": "Pioneer Center",
       "url": "https://pioneercenter.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -2320,7 +2568,7 @@
     {
       "venue": "Brewery Arts Center",
       "url": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "parsed",
       "count": 11,
       "raw": 28,
@@ -2332,29 +2580,31 @@
     {
       "venue": "Crystal Bay Casino",
       "url": "https://www.crystalbaycasino.com/entertainment/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "insufficient text"
+      "ai_state": "analyzed",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
     },
     {
       "venue": "Brewery District",
       "url": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "parsed",
-      "count": 5,
+      "count": 9,
       "raw": 10,
       "rejected": {
-        "low relevance": 4,
         "weekday hours": 1
       }
     },
     {
       "venue": "Black Rabbit Mead",
       "url": "https://blackrabbitmeads.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2367,12 +2617,12 @@
     {
       "venue": "Lead Dog",
       "url": "https://leaddogbrewing.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 0,
       "ai_rejected": {},
       "ai_added": 0
@@ -2380,7 +2630,7 @@
     {
       "venue": "The Alpine",
       "url": "https://thealpine.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError",
       "ai_state": "source fetch failed: URLError"
@@ -2388,7 +2638,7 @@
     {
       "venue": "Dead Ringer",
       "url": "https://deadringerreno.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError",
       "ai_state": "source fetch failed: URLError"
@@ -2396,17 +2646,20 @@
     {
       "venue": "Reno Improv",
       "url": "https://renoimprov.org/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "insufficient text"
+      "ai_state": "cached",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
     },
     {
       "venue": "Potentialist Workshop",
       "url": "https://www.upside-down-universe.com/events",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2416,7 +2669,7 @@
     {
       "venue": "UNR",
       "url": "https://events.unr.edu/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "parsed",
       "count": 17,
       "raw": 225,
@@ -2431,7 +2684,7 @@
     {
       "venue": "Reno News & Review",
       "url": "https://renonr.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2441,7 +2694,7 @@
     {
       "venue": "Truckee Community Theater",
       "url": "https://truckeecommunitytheater.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2454,83 +2707,78 @@
     {
       "venue": "Holland Project",
       "url": "https://hollandreno.org/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "insufficient text"
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "state": "parsed",
+      "count": 4,
+      "raw": 5,
+      "rejected": {
+        "date window": 1
+      }
     },
     {
       "venue": "PK Social Club",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Laika Press",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Other Brewery District venues",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Adult arts and nightlife",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Outdoor and maker events",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Tahoe theater companies",
       "url": null,
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "manual source needed"
     },
     {
       "venue": "Holland Project calendar",
       "url": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "insufficient text"
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "state": "parsed",
+      "count": 6,
+      "raw": 16,
+      "rejected": {
+        "date window": 10
+      }
     },
     {
       "venue": "Visit Reno Tahoe",
       "url": "https://www.visitrenotahoe.com/events",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "deferred: scan request limit"
+      "ai_state": "analyzed",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
     },
     {
       "venue": "VisitReno",
       "url": "https://www.visitreno.com/events",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "deferred: scan request limit"
-    },
-    {
-      "venue": "The Hometown Post",
-      "url": "https://hometownpost.events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2538,22 +2786,37 @@
       "ai_state": "analyzed",
       "ai_candidates": 12,
       "ai_rejected": {
-        "low relevance": 1,
-        "date window": 1,
-        "outside region": 1,
-        "weekday hours": 2
+        "venue or city not grounded": 3,
+        "quote not found": 7,
+        "year missing": 2
       },
-      "ai_added": 7
+      "ai_added": 0
     },
     {
-      "venue": "Loving Reno",
-      "url": "https://www.lovingreno.com/2026/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "venue": "The Hometown Post",
+      "url": "https://hometownpost.events/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
+      "ai_candidates": 12,
+      "ai_rejected": {
+        "duplicate": 8,
+        "date window": 1,
+        "outside region": 1,
+        "weekday hours": 2
+      },
+      "ai_added": 0
+    },
+    {
+      "venue": "Loving Reno",
+      "url": "https://www.lovingreno.com/2026/",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
+      "state": "fetch or parse failed",
+      "detail": "HTTPError",
+      "ai_state": "cached",
       "ai_candidates": 2,
       "ai_rejected": {
         "venue or city not grounded": 2
@@ -2563,29 +2826,30 @@
     {
       "venue": "KUNR Community Calendar",
       "url": "https://www.kunr.org/community-calendar",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 6,
       "ai_rejected": {
         "evidence length": 3,
         "date window": 1,
-        "venue or city not grounded": 1
+        "venue or city not grounded": 1,
+        "duplicate": 1
       },
-      "ai_added": 1
+      "ai_added": 0
     },
     {
       "venue": "Visit Truckee Tahoe",
       "url": "https://www.visittruckeetahoe.com/things-to-do/events-calendar",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 12,
       "ai_rejected": {
         "year missing": 3,
@@ -2597,7 +2861,7 @@
     {
       "venue": "Truckee Chamber",
       "url": "https://chamber.truckee.com/events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -2605,27 +2869,37 @@
     {
       "venue": "Truckee Cultural District",
       "url": "https://www.truckeeculturaldistrict.org/happening-now",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "deferred: scan request limit"
+      "ai_state": "analyzed",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
     },
     {
       "venue": "TNT This Week",
       "url": "https://events.peakdigitalstudio.com/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "deferred: scan request limit"
+      "ai_state": "analyzed",
+      "ai_candidates": 12,
+      "ai_rejected": {
+        "outside region": 2,
+        "year missing": 9,
+        "venue or city not grounded": 1
+      },
+      "ai_added": 0
     },
     {
       "venue": "Nevada Museum of Art",
       "url": "https://www.nevadaart.org/calendar/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2635,7 +2909,7 @@
     {
       "venue": "Mt. Rose Ski Tahoe",
       "url": "https://skirose.com/calendar-events/",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "parsed",
       "count": 2,
       "raw": 8,
@@ -2647,7 +2921,7 @@
     {
       "venue": "The Reno Generator events",
       "url": "https://therenogenerator.squarespace.com/events",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2657,7 +2931,7 @@
     {
       "venue": "The Reno Generator workshops",
       "url": "https://www.therenogenerator.com/workshops",
-      "checked_at": "2026-12-23T15:20:27.814197-08:00",
+      "checked_at": "2026-12-23T17:36:54.970229-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -2668,7 +2942,7 @@
       "ai_added": 0
     }
   ],
-  "scanner_version": "0.8.1",
+  "scanner_version": "0.8.3",
   "duplicates_removed": 0,
   "ai_budget": {
     "version": "0.4.5.2",
@@ -2697,30 +2971,29 @@
       "2026-12-20": 10918,
       "2026-12-21": 7202,
       "2026-12-22": 6030,
-      "2026-12-23": 15517
+      "2026-12-23": 21973
     },
-    "estimated_month_usd": 0.154561,
-    "estimated_day_usd": 0.015517,
-    "estimated_run_usd": 0.013427,
-    "remaining_month_usd": 4.845439,
-    "remaining_day_usd": 0.134483,
-    "cost_per_added_event_usd": 0.001678375,
+    "estimated_month_usd": 0.161017,
+    "estimated_day_usd": 0.021973,
+    "estimated_run_usd": 0.006456,
+    "remaining_month_usd": 4.838983,
+    "remaining_day_usd": 0.128027,
+    "cost_per_added_event_usd": null,
     "tracking": "estimated since installation; not provider billing",
     "status": "ready"
   },
   "ai": {
     "model": "gpt-4.1-mini",
     "requests": 5,
-    "added": 8,
-    "input_tokens": 14136,
-    "output_tokens": 4857,
+    "added": 0,
+    "input_tokens": 7470,
+    "output_tokens": 2166,
     "status": "ready",
     "source_states": {
-      "deferred: scan request limit": 10,
+      "deferred: scan request limit": 6,
       "source fetch failed: HTTPError": 3,
-      "insufficient text": 4,
-      "cached": 3,
       "analyzed": 5,
+      "cached": 9,
       "source fetch failed: URLError": 2
     }
   },
@@ -2738,6 +3011,7 @@
     "https://hometownpost.events/": {
       "hash": "3aa2378dee4407f803bcbd09d830ddf5f1599121f99fe998fc4ac806049ad314",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
           "name": "She-Rock Christmas LIVE!",
@@ -2828,6 +3102,7 @@
     "https://www.kunr.org/community-calendar": {
       "hash": "e97837e5d90a56c8f7d4063f13be266b93a2847c404822865ba9a6f25cdb9c4a",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
           "name": "Reno Rodeo Foundation Denim Drive at Columbia Bank & Nevada Chapter AGC",
@@ -2876,6 +3151,7 @@
     "https://www.visittruckeetahoe.com/things-to-do/events-calendar": {
       "hash": "d324ff7117c289fa313b90f54a085568492f611a26921f8576c56dddc6620237",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
           "name": "Winter Wonderland Wine Tastings at Truckee River Winery",
@@ -2976,6 +3252,7 @@
     "https://renoimprov.org/": {
       "hash": "cd635cfb5f82e17a2daf10fb8b27cbe1476f569d7d05d79cfa475e33048d7a6e",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://www.upside-down-universe.com/events": {
@@ -2984,131 +3261,130 @@
       "rows": []
     },
     "https://www.crystalbaycasino.com/entertainment/events/": {
-      "hash": "c8e0322c1ba066a5a904e54616e1ffe39d596677175fc321d605828bbf05690b",
-      "day": "2026-12-20",
-      "rows": [
-        {
-          "name": "Blü Egyptian & Coburn Station- Red Room",
-          "startDate": "2026-12-19T20:00",
-          "venue": "Red Room",
-          "city": "Crystal Bay",
-          "evidence": "Dec 19 Blü Egyptian & Coburn Station- Red Room 8:00 pm 21+ Red Room INFO TICKETS"
-        }
-      ]
+      "hash": "6d20b34a681a5296d18164710f968e497bfb7189960e42dd655a0d8077ed6a6a",
+      "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
+      "rows": []
     },
     "https://blackrabbitmeads.com/": {
       "hash": "0b580750113258f2ef657e897155f8431b11d9ff5e8e1499efe735289813a5d9",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://truckeecommunitytheater.com/": {
       "hash": "9393bacb906b2761fd8d1b1f5cd4f821a94f97ace701b5be5f490b6135940dac",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://leaddogbrewing.com/": {
       "hash": "561b8cc91527d3b7087d610db4ed1f148c8829f0acbd3eee1ac22ffda18f1385",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://www.visitrenotahoe.com/events": {
       "hash": "05807c62bf593368c16cfbaaefd409cb1f68df57ae9a52742f6e9766aa7e9c23",
-      "day": "2026-12-21",
+      "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://www.visitreno.com/events": {
-      "hash": "0285c53af0db0088cf3b2804bd4847520220f7c6b0c1f8adb4112762e436d116",
-      "day": "2026-12-21",
+      "hash": "c1705d0a1dff6c7d2e0302fbd7aa368b38b984b99aaa51eb331fa620735893ab",
+      "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
           "name": "KIDS University Winter Break camps",
-          "startDate": "2026-12-21T09:00:00",
+          "startDate": "2026-12-23T09:00:00",
           "venue": "Nell J. Redfield Campus Building A (RCA)",
           "city": "Reno",
-          "evidence": "KIDS University Winter Break camps December 21–24 · Nell J. Redfield Campus Building A (RCA) 9am daily Family"
+          "evidence": "KIDS University Winter Break camps December 23–24 · Nell J. Redfield Campus Building A (RCA) 9am daily Family"
         },
         {
           "name": "Holiday Hands-On Camp",
-          "startDate": "2026-12-21T09:30:00",
+          "startDate": "2026-12-23T09:30:00",
           "venue": "The Holland Project",
           "city": "Reno",
           "evidence": "Holiday Hands-On Camp The Holland Project Community Today 9:30am"
         },
         {
+          "name": "Dance With Me",
+          "startDate": "2026-12-23T12:00:00",
+          "venue": "Ballroom of Reno",
+          "city": "Reno",
+          "evidence": "Dance With Me Ballroom of Reno Community Today 12pm"
+        },
+        {
           "name": "HOME for the Holiday’s: Greater Nevada Field",
-          "startDate": "2026-12-21T17:00:00",
+          "startDate": "2026-12-23T17:00:00",
           "venue": "Greater Nevada Field",
           "city": "Reno",
           "evidence": "HOME for the Holiday’s: Greater Nevada Field Greater Nevada Field Family Holidays Today 5pm"
         },
         {
-          "name": "Train Breaks Down, Holidays in United States, Spa",
-          "startDate": "2026-12-21T19:00:00",
-          "venue": "The Holland Project",
-          "city": "Reno",
-          "evidence": "Train Breaks Down, Holidays in United States, Spa The Holland Project Music Today 7pm"
-        },
-        {
           "name": "Cowboy Christmas",
-          "startDate": "2026-12-21T19:00:00",
+          "startDate": "2026-12-23T19:00:00",
           "venue": "Grand Sierra Resort",
           "city": "Reno",
           "evidence": "Cowboy Christmas Grand Sierra Resort Community Today 7pm"
         },
         {
+          "name": "The Nutcracker",
+          "startDate": "2026-12-23T19:00:00",
+          "venue": "Stateline",
+          "city": "Lake Tahoe",
+          "evidence": "The Nutcracker Stateline Arts & Culture Today 7pm"
+        },
+        {
+          "name": "Alex Ramon Magic",
+          "startDate": "2026-12-23T19:30:00",
+          "venue": "Lake Tahoe",
+          "city": "Lake Tahoe",
+          "evidence": "Alex Ramon Magic Lake Tahoe Arts & Culture Today 7:30pm"
+        },
+        {
           "name": "The Greatest Christmas Show",
-          "startDate": "2026-12-22T19:00:00",
-          "venue": "Reno Theatre & Dance",
+          "startDate": "2026-12-24T19:00:00",
+          "venue": "Reno Theatre",
           "city": "Reno",
-          "evidence": "The Greatest Christmas Show Reno Theatre & Dance Arts & Culture Tomorrow"
-        },
-        {
-          "name": "Holiday Hands-On Camp",
-          "startDate": "2026-12-22T09:30:00",
-          "venue": "The Holland Project",
-          "city": "Reno",
-          "evidence": "Holiday Hands-On Camp The Holland Project Community Tomorrow 9:30am"
-        },
-        {
-          "name": "Bingocize",
-          "startDate": "2026-12-22T14:00:00",
-          "venue": "Apache Pines Apartments",
-          "city": "Reno",
-          "evidence": "Bingocize Apache Pines Apartments Community Tomorrow 2pm"
-        },
-        {
-          "name": "Nevada Women's Basketball vs. LMU",
-          "startDate": "2026-12-22T14:00:00",
-          "venue": "Lawlor Events Center (LEC)",
-          "city": "Reno",
-          "evidence": "Nevada Women's Basketball vs. LMU Lawlor Events Center (LEC) Sports Tomorrow 2pm"
-        },
-        {
-          "name": "HOME for the Holiday’s: Greater Nevada Field",
-          "startDate": "2026-12-22T17:00:00",
-          "venue": "Greater Nevada Field",
-          "city": "Reno",
-          "evidence": "HOME for the Holiday’s: Greater Nevada Field Greater Nevada Field Family Holidays Tomorrow 5pm"
+          "evidence": "The Greatest Christmas Show Reno Theatre & Dance Arts & Culture Tomorrow 7pm"
         },
         {
           "name": "Cowboy Christmas",
-          "startDate": "2026-12-22T19:00:00",
+          "startDate": "2026-12-24T19:00:00",
           "venue": "Grand Sierra Resort",
           "city": "Reno",
           "evidence": "Cowboy Christmas Grand Sierra Resort Community Tomorrow 7pm"
         },
         {
-          "name": "The Nutcracker",
-          "startDate": "2026-12-22T19:00:00",
-          "venue": "Stateline",
+          "name": "Alex Ramon Magic",
+          "startDate": "2026-12-25T19:30:00",
+          "venue": "Lake Tahoe",
           "city": "Lake Tahoe",
-          "evidence": "The Nutcracker Stateline Arts & Culture Tomorrow 7pm"
+          "evidence": "Alex Ramon Magic Lake Tahoe Arts & Culture Friday 7:30pm"
+        },
+        {
+          "name": "The Greatest Christmas Show",
+          "startDate": "2026-12-25T19:00:00",
+          "venue": "Reno Theatre",
+          "city": "Reno",
+          "evidence": "The Greatest Christmas Show Reno Theatre & Dance Arts & Culture Friday 7pm"
+        },
+        {
+          "name": "Cowboy Christmas",
+          "startDate": "2026-12-25T19:00:00",
+          "venue": "Grand Sierra Resort",
+          "city": "Reno",
+          "evidence": "Cowboy Christmas Grand Sierra Resort Community Friday 7pm"
         }
       ]
     },
     "https://www.lovingreno.com/2026/": {
       "hash": "2a70fd7775e4c780f1fd5fcc811c39b41b4430ec4443f2196cd2109e4d3b93fa",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
           "name": "Meet Santa & Penguin Pete",
@@ -3141,82 +3417,49 @@
     },
     "https://www.truckeeculturaldistrict.org/happening-now": {
       "hash": "9ab6bac1d2ffccb566c5e12648b02a0c7e05bc69ec6ae668632c8dc3f04b2dd9",
-      "day": "2026-12-21",
+      "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://events.peakdigitalstudio.com/": {
-      "hash": "05551a9612c625dfaa1d1ea3c1aebe0d56365e9ffe86c40bb99c236b6751d02a",
-      "day": "2026-12-21",
+      "hash": "e409a5a03715d10ff5d000acd9b18213f8b7b92028a4256bfef041d9f8599f5e",
+      "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": [
         {
-          "name": "Community Christmas Tree Recycling at Tahoe Donner",
-          "startDate": "2026-12-21T00:00:00",
-          "venue": "Northwoods Clubhouse parking-lot dumpster",
-          "city": "Truckee",
-          "evidence": "Dec 21 Mon Community Christmas Tree Recycling at Tahoe Donner Dec 21 – Jan 22 · Multi-day Time to be announced Truckee Recycle undecorated Christmas trees at the Northwoods Clubhouse parking-lot dumpster December 21-January 22."
-        },
-        {
-          "name": "Santa in The Village",
-          "startDate": "2026-12-21T00:00:00",
-          "venue": "The Village",
-          "city": "Olympic Valley",
-          "evidence": "Dec 21 Mon Community Santa in The Village Dec 21 – Dec 24 · Multi-day Time to be announced Olympic Valley Santa brings stories, singalongs, crafts and photos to the Village during December 21-24."
-        },
-        {
-          "name": "Song Group at TTSM Truckee",
-          "startDate": "2026-12-21T00:00:00",
-          "venue": "Tahoe Truckee School of Music",
-          "city": "Truckee",
-          "evidence": "Dec 21 Mon Live music Song Group at TTSM Truckee Time to be announced Truckee A guided jam session welcomes all instruments and skill levels."
-        },
-        {
-          "name": "North Tahoe Arts Holiday Art Camp",
-          "startDate": "2026-12-21T10:00:00",
-          "venue": "Kings Beach",
-          "city": "Kings Beach",
-          "evidence": "Dec 21 Mon Arts & culture North Tahoe Arts Holiday Art Camp Dec 21 – Dec 23 · Multi-day 10:00 AM – 1:00 PM Kings Beach Three-day camp for ages 6-12, December 21-23, 10am-1pm daily."
-        },
-        {
-          "name": "The Cookie Troll Storytime with Santa and Chiara Gajar",
-          "startDate": "2026-12-21T13:45:00",
-          "venue": "Olympic Valley",
-          "city": "Olympic Valley",
-          "evidence": "Dec 21 Mon Community The Cookie Troll Storytime with Santa and Chiara Gajar 1:45 PM – 2:45 PM Olympic Valley Local author Chiara Gajar reads her children's book alongside Santa."
-        },
-        {
-          "name": "XC Skate Skiing Clinic: Early Season Skills and Drills",
-          "startDate": "2026-12-22T09:00:00",
-          "venue": "Truckee",
-          "city": "Truckee",
-          "evidence": "Dec 22 Tue Outdoors XC Skate Skiing Clinic: Early Season Skills and Drills 9:00 AM – 10:30 AM Truckee Ben Grasseschi leads a clinic for intermediate and stronger skate skiers who ski blue trails."
-        },
-        {
-          "name": "Holiday Bingo with Rusty Reems",
-          "startDate": "2026-12-22T16:30:00",
-          "venue": "Alpine Bar",
-          "city": "Olympic Valley",
-          "evidence": "Dec 22 Tue Live music Holiday Bingo with Rusty Reems 4:30 PM Olympic Valley Wear festive layers for a holiday bingo party with Rusty Reems at Alpine Bar."
-        },
-        {
-          "name": "Ski Patrol Pups Reading",
+          "name": "Alpine Book Readings: Ski Patrol Pups and Send It Sally",
           "startDate": "2026-12-23T15:00:00",
-          "venue": "Olympic Valley",
+          "venue": "Alpine Lodge",
           "city": "Olympic Valley",
-          "evidence": "Dec 23 Wed Community Ski Patrol Pups Reading 3:00 PM – 4:00 PM Olympic Valley Megan Butcher reads her book about avalanche-search dogs."
+          "evidence": "Dec 23 Wed Community Alpine Book Readings: Ski Patrol Pups and Send It Sally 3:00 PM – 4:00 PM Olympic Valley Megan Butcher and Josh Kent read their mountain-themed children’s books, Ski Patrol Pups and Send It Sally Goes Skiing. Free family storytime at Alpine Lodge, December23,3–4pm."
         },
         {
-          "name": "Winter Lamplight Paint and Sip",
+          "name": "Holiday Paint and Sip at Tahoe Wine Collective",
           "startDate": "2026-12-23T17:00:00",
-          "venue": "Tahoe City",
+          "venue": "Tahoe Wine Collective",
           "city": "Tahoe City",
-          "evidence": "Dec 23 Wed Arts & culture Winter Lamplight Paint and Sip 5:00 PM – 7:00 PM Tahoe City Local artist Veronica Lichter guides a painting session."
+          "evidence": "Dec 23 Wed Arts & culture Holiday Paint and Sip at Tahoe Wine Collective 5:00 PM – 7:00 PM Tahoe City Veronica Lichter guides a painting session hosted by Painted Vine."
+        },
+        {
+          "name": "Christmas Eve Dinner at Savoie",
+          "startDate": "2026-12-24T00:00:00",
+          "venue": "Savoie",
+          "city": "Tahoe City",
+          "evidence": "Dec 24 Thu Food & drink Christmas Eve Dinner at Savoie Time to be announced Tahoe City A special French-inspired Christmas Eve prix-fixe dinner."
         },
         {
           "name": "Santa and Penguin Pete Visit Diamond Peak",
           "startDate": "2026-12-24T10:00:00",
-          "venue": "Diamond Peak base area and slopes",
+          "venue": "Diamond Peak",
           "city": "Incline Village",
           "evidence": "Dec 24 Thu Outdoors Santa and Penguin Pete Visit Diamond Peak 10:00 AM – 12:00 PM Incline Village Meet Santa and Penguin Pete in the base area and on the slopes."
+        },
+        {
+          "name": "Christmas in Truckee",
+          "startDate": "2026-12-24T15:00:00",
+          "venue": "Truckee Railroad Station",
+          "city": "Truckee",
+          "evidence": "Dec 24 Thu Community Christmas in Truckee 3:00 PM Truckee Tahoe Church hosts a free Christmas Eve community celebration at the Truckee Railroad Station, with gatherings at3pm and5pm, live music, Christmas storytelling, candle lighting and children’s activities."
         },
         {
           "name": "Open Mic at Cottonwood",
@@ -3226,11 +3469,46 @@
           "evidence": "Dec 24 Thu Live music Open Mic at Cottonwood 6:00 PM – 9:00 PM Truckee Listen to local musicians or take a turn at the microphone at Tahoe Truckee School of Music’s welcoming community night."
         },
         {
+          "name": "Santa and Penguin Pete Visit Diamond Peak",
+          "startDate": "2026-12-25T10:00:00",
+          "venue": "Diamond Peak",
+          "city": "Incline Village",
+          "evidence": "Dec 25 Fri Outdoors Santa and Penguin Pete Visit Diamond Peak 10:00 AM – 12:00 PM Incline Village Meet Santa and Penguin Pete in the base area and on the slopes."
+        },
+        {
           "name": "Ski + Ride with Santa at Tahoe Donner",
           "startDate": "2026-12-25T11:30:00",
           "venue": "Tahoe Donner Downhill Ski Resort",
           "city": "Truckee",
           "evidence": "Dec 25 Fri Outdoors Ski + Ride with Santa at Tahoe Donner 11:30 AM Truckee Celebrate Christmas on the slopes with Santa at Tahoe Donner Downhill Ski Resort."
+        },
+        {
+          "name": "Live Music at Alpine Bar",
+          "startDate": "2026-12-26T13:30:00",
+          "venue": "Alpine Bar",
+          "city": "Olympic Valley",
+          "evidence": "Dec 26 Sat Live music Live Music at Alpine Bar 1:30 PM – 5:00 PM Olympic Valley Enjoy a holiday-weekend afternoon of free live music at Alpine Bar."
+        },
+        {
+          "name": "Hands-On Cross Country Ski Wax Clinic",
+          "startDate": "2026-12-27T15:00:00",
+          "venue": "Truckee",
+          "city": "Truckee",
+          "evidence": "Dec 27 Sun Outdoors Hands-On Cross Country Ski Wax Clinic 3:00 PM – 5:00 PM Truckee Roger Chaney leads an indoor ski-waxing clinic open to members and the public."
+        },
+        {
+          "name": "New Year's Eve Dinner at Savoie",
+          "startDate": "2026-12-31T00:00:00",
+          "venue": "Savoie",
+          "city": "Tahoe City",
+          "evidence": "Dec 31 Thu Food & drink New Year's Eve Dinner at Savoie Time to be announced Tahoe City A special prix-fixe dinner to welcome 2027, with seafood courses, a choice of mains and dessert."
+        },
+        {
+          "name": "Tahoe Donner New Year's Eve Light Parade + Fireworks",
+          "startDate": "2026-12-31T16:30:00",
+          "venue": "Tahoe Donner Lodge",
+          "city": "Truckee",
+          "evidence": "Dec 31 Thu Community Tahoe Donner New Year's Eve Light Parade + Fireworks 4:30 PM Truckee Festivities begin at 4:30 p.m.; parade chair loading starts at 6:15 p.m., with fireworks after the parade."
         }
       ]
     },
@@ -3312,6 +3590,7 @@
     "https://www.therenogenerator.com/workshops": {
       "hash": "12b72f77b956c0ab390c7f129566a5b78331d260178e431a988f3891965646fb",
       "day": "2026-12-23",
+      "attempt_day": "2026-12-23",
       "rows": []
     },
     "https://hollandreno.org/calendar/list/": {
@@ -3322,9 +3601,9 @@
   },
   "explorer": {
     "version": "0.4.5",
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "checked": 8,
-    "new": 99,
+    "new": 88,
     "candidates": [
       {
         "url": "https://business.truckee.com/events/search",
@@ -3334,7 +3613,7 @@
         "kind": "calendar",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/category/arts-culture/theater",
@@ -3344,7 +3623,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/calendar",
@@ -3354,7 +3633,7 @@
         "kind": "calendar",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/event-venues",
@@ -3364,7 +3643,7 @@
         "kind": "venue",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/events/venues",
@@ -3374,7 +3653,7 @@
         "kind": "venue",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.kunr.org/community-calendar/events/create",
@@ -3384,7 +3663,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage",
@@ -3394,7 +3673,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-17",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/the-last-dance",
@@ -3404,7 +3683,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/reno-latin-dance-fest",
@@ -3414,7 +3693,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/host-an-event",
@@ -3424,7 +3703,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/events/list",
@@ -3434,7 +3713,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/events/month",
@@ -3444,7 +3723,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/events/today",
@@ -3454,7 +3733,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/things-to-do/nightlife",
@@ -3464,7 +3743,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events/reno-rodeo",
@@ -3474,7 +3753,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events/hot-august-nights",
@@ -3484,7 +3763,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events/burning-man",
@@ -3494,7 +3773,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events/nugget-rib-cook-off",
@@ -3504,7 +3783,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events/great-reno-balloon-race",
@@ -3514,7 +3793,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/iconic-events",
@@ -3524,7 +3803,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://www.visitrenotahoe.com/things-to-do/nightlife/concerts-live-music-venues",
@@ -3534,7 +3813,7 @@
         "kind": "venue",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events-today",
@@ -3544,7 +3823,7 @@
         "kind": "calendar",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events-today",
@@ -3554,7 +3833,7 @@
         "kind": "calendar",
         "status": "pending review",
         "first_seen": "2026-12-02",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/events/list/page/2",
@@ -3564,7 +3843,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-04",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/2026/12/07/a-final-show-andrew-scott-delivers-one-of-the-years-best-performances-in-elsinore",
@@ -3574,7 +3853,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-08",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/2026/12/10/music-notes-tis-the-season-for-benefit-shows-in-reno-truckee-and-tahoe",
@@ -3584,7 +3863,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-11",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/2026/12/10/creating-not-waiting-for-permission-moonriver-theater-company-presents-the-world-premiere-of-jen-coogans-the-women-in-theatre-project",
@@ -3594,7 +3873,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-11",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renonr.com/2026/12/14/prequel-with-problems-the-hunger-games-sunrise-on-the-reaping-shows-the-franchise-is-running-out-of-steam",
@@ -3604,7 +3883,7 @@
         "kind": "other",
         "status": "pending review",
         "first_seen": "2026-12-15",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3",
@@ -3614,7 +3893,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-18",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7",
@@ -3624,7 +3903,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night",
@@ -3634,7 +3913,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3",
@@ -3644,7 +3923,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
@@ -3654,7 +3933,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/broadway-and-more-karaoke",
@@ -3664,7 +3943,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/a-silly-lily-xmas",
@@ -3674,7 +3953,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/wipeout-wednesdays-2026-12-23-27ea4564833a45fdb426f78199f8dd96",
@@ -3684,7 +3963,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/reno-swing-2026-12-23-42fd5b4f29a340a3b864060368f274b5",
@@ -3694,7 +3973,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/quiz-show-2026-12-23-2f866bcd20d74717a866d923ea4d8b6a",
@@ -3704,7 +3983,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/olympic-valley/events/trivia-night-with-tessa-2026-12-23-6c9e0fab9fad4e93b11a2a32947c3296",
@@ -3714,7 +3993,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/ritmo-at-jupiter-red-2026-12-23-967d36b8e8cb42c8a93f15da315dafbf",
@@ -3724,7 +4003,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/sparks/events/merry-giftmas-spin-win",
@@ -3734,7 +4013,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/christmas-in-truckee",
@@ -3744,7 +4023,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/ebony-not-quite-ivory-2026-12-24-c82dd752492f409c81afee709a57d9b0",
@@ -3754,7 +4033,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/tiki-trader-thursdays-2026-12-24-c452d0b45c334b4e910b532ac47c4d87",
@@ -3764,7 +4043,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d",
@@ -3774,7 +4053,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-19",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/the-sponges",
@@ -3784,7 +4063,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8",
@@ -3794,7 +4073,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/olympic-valley/events/friday-karaoke-night-with-jp-2026-12-25-6a8b3d2828d2442b8e59f666e7208bab",
@@ -3804,7 +4083,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/rattlesnake-mountain-challenge",
@@ -3814,7 +4093,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/back-to-the-80s-night",
@@ -3824,7 +4103,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/the-sponges",
@@ -3834,7 +4113,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/brunch-brunch-brunch-2026-12-26-9c93353b77004afaaed6e18a50e85143",
@@ -3844,7 +4123,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/bottomless-mimosas-2026-12-26-141174eb674c4ab69b27bd5fd71946bc",
@@ -3854,7 +4133,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/prime-rib-saturdays-2026-12-26-1127075aa7a04b1ba78e4831729f6c2d",
@@ -3864,7 +4143,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/carson-street-ragtime-band-2026-12-22-721db3233b7641f08141cccfbfd12eef",
@@ -3874,7 +4153,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/plant-bingo",
@@ -3884,7 +4163,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/sunday-brunch-2026-12-27-3092f7b0a3a24b1496689fa634a54f19",
@@ -3894,7 +4173,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/bluegrass-sundays-2026-12-27-e5cf9e37e4934bcca1bede3fbb46d46b",
@@ -3904,7 +4183,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/house-blend-sundays-2026-12-27-e4ff964631224f6f924e644895d35a81",
@@ -3914,7 +4193,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/service-industry-night-2026-12-27-79f867c7276448168c946a92ab4bec27",
@@ -3924,7 +4203,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/the-viano-quartet",
@@ -3934,7 +4213,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/ttsm-song-group-2026-12-28-ed345dd818f1482e9dfa31f623f684fb",
@@ -3944,7 +4223,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/boozy-book-hour-2026-12-28-d1a6c4fbf8bd452ea706e9c3ddbe262d",
@@ -3954,7 +4233,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/west-coast-swing-mondays-2026-12-28-8325f791858842e8bf47a27dbeea711a",
@@ -3964,7 +4243,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke",
@@ -3974,7 +4253,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/karrie-oneill-duo",
@@ -3984,7 +4263,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/monday-night-pool-league-2026-12-28-b316ec2d126a40eeb2bd7eb5ca648a0d",
@@ -3994,7 +4273,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/folk-punk",
@@ -4004,7 +4283,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/forever-young-2026-12-29-57795f2da44c427fa78000a5eef9b089",
@@ -4014,7 +4293,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/tai-chi-pop-up-class-2026-12-29-fb4accc54b8147e88c6b00d39f139d87",
@@ -4024,7 +4303,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/topless-tuesdays-2026-12-29-9a1e2cfcb3604c15920925aee0b92ffb",
@@ -4034,7 +4313,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/youth-exploring-music-2026-12-29-e2122da7df364592a4b1c72d23400eab",
@@ -4044,7 +4323,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/tiki-tonk-tuesdays-2026-12-29-4b5d0bdf2fa34c6aad838e1b07050681",
@@ -4054,7 +4333,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/bachata-tuesdays-2026-12-29-5806e557fe5848659cbaf0fe8102cf88",
@@ -4064,7 +4343,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/tuesday-night-target-practice-2026-12-29-2c92a54d9a1146e7a34452e2a5d96a0a",
@@ -4074,7 +4353,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/turned-up-tuesday-karaoke-2026-12-29-00b0c62e31ba4a03a4388738b38880ae",
@@ -4084,7 +4363,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/dj-trivia-2026-12-29-9af24913fa8749498a30344769228e9e",
@@ -4094,7 +4373,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/taco-trivia-tuesdays-2026-12-29-ceee2529931f4018a7d522df8240d3f2",
@@ -4104,7 +4383,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus",
@@ -4114,7 +4393,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/olympic-valley/events/test-2",
@@ -4124,7 +4403,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/soul-night-special-saturday-edition",
@@ -4134,7 +4413,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/monday-trivia-night-2026-12-28-67e7cef9139546268e70ff1798942a36",
@@ -4144,7 +4423,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/trivia-tuesday-2026-12-29-43ab5dfd6fbf4e9ea7964c4138730c6d",
@@ -4154,7 +4433,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/karaoke-tuesdays-2026-12-29-d597e20bde7a46fe93a541db5edb5a0b",
@@ -4164,7 +4443,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/wipeout-wednesdays-2026-12-30-27ea4564833a45fdb426f78199f8dd96",
@@ -4174,7 +4453,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/reno-swing-2026-12-30-42fd5b4f29a340a3b864060368f274b5",
@@ -4184,7 +4463,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/pigeon-dead-grateful-dead-night-4",
@@ -4194,7 +4473,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4",
@@ -4204,7 +4483,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/christmas-in-truckee-1",
@@ -4214,7 +4493,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/boho-lounge",
@@ -4224,7 +4503,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/charity-trivia-with-conor-mcquivey",
@@ -4234,7 +4513,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/quiz-show-2026-12-30-2f866bcd20d74717a866d923ea4d8b6a",
@@ -4244,7 +4523,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/olympic-valley/events/trivia-night-with-tessa-2026-12-30-6c9e0fab9fad4e93b11a2a32947c3296",
@@ -4254,7 +4533,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/ritmo-at-jupiter-red-2026-12-30-967d36b8e8cb42c8a93f15da315dafbf",
@@ -4264,7 +4543,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/reno/events/nye-skate-party",
@@ -4274,7 +4553,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/northstar-nye-celebration",
@@ -4284,7 +4563,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/new-years-with-petra",
@@ -4294,7 +4573,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/new-years-eve-guided-snowshoe-tour",
@@ -4304,7 +4583,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/sparks/events/new-years-eve-trivia",
@@ -4314,7 +4593,7 @@
         "kind": "ignore",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       },
       {
         "url": "https://hometownpost.events/truckee/events/new-years-eve-light-parade-fireworks-show",
@@ -4324,7 +4603,7 @@
         "kind": "event",
         "status": "pending review",
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-23"
+        "last_seen": "2026-12-24"
       }
     ],
     "errors": [
@@ -4333,11 +4612,11 @@
         "error": "HTTPError"
       }
     ],
-    "reused": true
+    "reused": false
   },
   "investigator": {
     "version": "0.4.5.1",
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "types": {
       "calendar": 4,
       "other": 13,
@@ -4345,35 +4624,52 @@
       "event": 61,
       "ignore": 19
     },
-    "checked_this_run": 0,
-    "added": 9,
-    "errors": 0,
+    "checked_this_run": 19,
+    "added": 10,
+    "errors": 1,
     "history": {
       "https://renonr.com/calendar": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "calendar",
         "rows": [],
         "raw": 0,
         "status": "no qualifying structured events"
       },
       "https://hometownpost.events/reno/events-today": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "calendar",
         "rows": [],
         "raw": 0,
         "status": "no qualifying structured events"
       },
       "https://hometownpost.events/truckee/events-today": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "calendar",
         "rows": [],
         "raw": 0,
         "status": "no qualifying structured events"
       },
       "https://renobrewerydistrict.com/events/month": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
+          {
+            "id": "b934dd8c9a0f3c099388ae49",
+            "name": "Broadway and More Karaoke",
+            "date": "2026-12-23",
+            "time": "19:00",
+            "venue": "Black Rabbit Mead Company",
+            "region": "Reno",
+            "category": "Theater",
+            "rating": 2,
+            "side": false,
+            "description": "Moonriver Theater Co. hosts Broadway and More Karaoke at Black Rabbit Mead Co. in Reno. Sing show tunes, Disney favorites, and musical hits. 7 to 9 PM, all ages. Hosted by Black Rabbit Mead Company in the Reno Brewery District. Details and tickets: hometownpost.events",
+            "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/",
+            "source": "https://renobrewerydistrict.com/events/month",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
           {
             "id": "a145c96cce27739bee12fefe",
             "name": "Comedy Night Open Mic at Abby’s Highway 40",
@@ -4387,7 +4683,24 @@
             "description": "Comedy Night Open Mic at Abby's Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM. Hosted by Abby's Highway 40 in the Reno Brewery District. Details and tickets: www.instagram.com",
             "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
+          {
+            "id": "c26ba06b3e70fb968ad02682",
+            "name": "DJ Trivia at Lead Dog Brewing",
+            "date": "2026-12-24",
+            "time": "19:00",
+            "venue": "Lead Dog Brewing",
+            "region": "Reno",
+            "category": "Other",
+            "rating": 2,
+            "side": false,
+            "description": "Hosted DJ Trivia night at Lead Dog Brewing's downtown taproom on East 4th in Reno. Bring a team. Hosted by Lead Dog Brewing in the Reno Brewery District. Details and tickets: leaddogbrewing.com",
+            "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7/",
+            "source": "https://renobrewerydistrict.com/events/month",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4404,7 +4717,7 @@
             "description": "Annual Christmas Eve night in the Cellar at Alturas in Reno with Uncle Rusty and Xenobia. $5 cash cover. 21 and older. This is not the regular Ritual night at Dead Ringer. Hosted by Alturas Bar and Nightclub / Cellar Stage in the Reno Brewery District. Price: $5 cash cover Details and tickets: events.yodel.today",
             "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4421,7 +4734,7 @@
             "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover. Hosted by Black Rabbit Mead Company in the Reno Brewery District. Price: Free Details and tickets: hometownpost.events",
             "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4438,7 +4751,24 @@
             "description": "Denver duo The Sponges mix classic disco and funk with house music at Dead Ringer Analog Bar in Reno. 21+. Hosted by Dead Ringer Analog Bar in the Reno Brewery District. Price: $30 to $40 Details and tickets: theticketing.co (source: hometownpost.events)",
             "url": "https://renobrewerydistrict.com/event/the-sponges/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
+          {
+            "id": "1ee62c4845261a0b6b00e29e",
+            "name": "DJ Trivia at Lead Dog Brewing",
+            "date": "2026-12-28",
+            "time": "19:00",
+            "venue": "Lead Dog Brewing",
+            "region": "Reno",
+            "category": "Other",
+            "rating": 2,
+            "side": false,
+            "description": "Hosted DJ Trivia night at Lead Dog Brewing's downtown taproom on East 4th in Reno. Bring a team. Hosted by Lead Dog Brewing in the Reno Brewery District. Details and tickets: leaddogbrewing.com",
+            "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8/",
+            "source": "https://renobrewerydistrict.com/events/month",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4455,7 +4785,24 @@
             "description": "The Red Jumpsuit Apparatus plays Club Underground in Reno with guests Too Close for Comfort and more. Monday, December 28, show at 7:30 PM. Hosted by Club Underground in the Reno Brewery District. Details and tickets: www.ticketweb.com (source: clubundergroundreno.com)",
             "url": "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
+          {
+            "id": "a025d05cb667a2c920836e04",
+            "name": "Taco + Trivia Tuesdays",
+            "date": "2026-12-29",
+            "time": "19:00",
+            "venue": "Black Rabbit Mead Company",
+            "region": "Reno",
+            "category": "Other",
+            "rating": 2,
+            "side": false,
+            "description": "Mary's Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover. Hosted by Black Rabbit Mead Company in the Reno Brewery District. Price: Free Details and tickets: hometownpost.events",
+            "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/",
+            "source": "https://renobrewerydistrict.com/events/month",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4472,7 +4819,24 @@
             "description": "Comedy Night Open Mic at Abby's Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM. Hosted by Abby's Highway 40 in the Reno Brewery District. Details and tickets: www.instagram.com",
             "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
+          {
+            "id": "45ac80e1811605f59dc3a850",
+            "name": "DJ Trivia at Lead Dog Brewing",
+            "date": "2026-12-31",
+            "time": "19:00",
+            "venue": "Lead Dog Brewing",
+            "region": "Reno",
+            "category": "Other",
+            "rating": 2,
+            "side": false,
+            "description": "Hosted DJ Trivia night at Lead Dog Brewing's downtown taproom on East 4th in Reno. Bring a team. Hosted by Lead Dog Brewing in the Reno Brewery District. Details and tickets: leaddogbrewing.com",
+            "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-9/",
+            "source": "https://renobrewerydistrict.com/events/month",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4489,7 +4853,7 @@
             "description": "All ages New Year's Eve skate party at Roller Kingdom in Reno, 7:30 PM to 12:30 AM, with a balloon drop at midnight. $20 per person, skate or blade rental included. Hosted by Roller Kingdom in the Reno Brewery District. Price: $20 per person Details and tickets: hometownpost.events",
             "url": "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4506,7 +4870,7 @@
             "description": "New Year's Eve dance party at The Alpine in Reno with Keekz, Jek, and Ricky G. Black tie encouraged, not required. Hosted by The Alpine in the Reno Brewery District. Details and tickets: www.eventbrite.com",
             "url": "https://renobrewerydistrict.com/event/in-good-company-new-years-eve/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4523,7 +4887,7 @@
             "description": "House, disco, and funky basslines at Dead Ringer Analog Bar in Reno to close out 2026. Featuring Bang Bang, Biggest Little Tribe, Groove Cartel, and Nhibit. 10 PM to 4 AM. Hosted by Dead Ringer Analog Bar in the Reno Brewery District. Details and tickets: deadringernv.com (source: hometownpost.events)",
             "url": "https://renobrewerydistrict.com/event/new-years-eve-at-dead-ringer/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4540,7 +4904,7 @@
             "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover. Hosted by Black Rabbit Mead Company in the Reno Brewery District. Price: Free Details and tickets: hometownpost.events",
             "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-4/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           },
@@ -4557,7 +4921,7 @@
             "description": "Gothic, industrial, post punk, darkwave, and EBM at Dead Ringer Analog Bar in Reno. Every first Saturday, 9 PM to 2 AM. $10 cover.Hosted by Dead Ringer Analog Bar in the Reno Brewery District.Price: $10 coverDetails and tickets: deadringernv.com \\n",
             "url": "https://renobrewerydistrict.com/event/ritual-renos-goth-night-2/",
             "source": "https://renobrewerydistrict.com/events/month",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           }
@@ -4566,9 +4930,26 @@
         "status": "usable"
       },
       "https://renobrewerydistrict.com/events/today": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
+          {
+            "id": "b934dd8c9a0f3c099388ae49",
+            "name": "Broadway and More Karaoke",
+            "date": "2026-12-23",
+            "time": "19:00",
+            "venue": "Black Rabbit Mead Company",
+            "region": "Reno",
+            "category": "Theater",
+            "rating": 2,
+            "side": false,
+            "description": "Moonriver Theater Co. hosts Broadway and More Karaoke at Black Rabbit Mead Co. in Reno. Sing show tunes, Disney favorites, and musical hits. 7 to 9 PM, all ages.Hosted by […] \\n",
+            "url": "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/",
+            "source": "https://renobrewerydistrict.com/events/today",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
+            "verification": "Explorer structured source; recheck organizer",
+            "address": "Reno NV 89512"
+          },
           {
             "id": "a145c96cce27739bee12fefe",
             "name": "Comedy Night Open Mic at Abby’s Highway 40",
@@ -4582,7 +4963,7 @@
             "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno […] \\n",
             "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3/",
             "source": "https://renobrewerydistrict.com/events/today",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           }
@@ -4591,14 +4972,14 @@
         "status": "usable"
       },
       "https://www.kunr.org/community-calendar/events/create": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [],
         "raw": 0,
         "status": "no qualifying structured events"
       },
       "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4614,7 +4995,7 @@
             "description": "Free Yin Yoga Class with Thai Massage takes place at Sweet Apple Yoga in Reno on December 24, 2026. 1271 W 7th St, Reno, NV 89503, USA.",
             "url": "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage",
             "source": "https://hometownpost.events/reno/events/free-yin-yoga-class-with-thai-massage",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno  "
           }
@@ -4623,7 +5004,7 @@
         "status": "usable"
       },
       "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4639,7 +5020,7 @@
             "description": "Party Bingo takes place at Nugget Casino Resort in Sparks on December 25, 2026. 1100 Nugget Ave, Sparks, NV 89431, USA.",
             "url": "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d",
             "source": "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Sparks  "
           }
@@ -4648,7 +5029,7 @@
         "status": "usable"
       },
       "https://hometownpost.events/reno/events/the-last-dance": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4664,7 +5045,7 @@
             "description": "The Last Dance takes place at Lo-Bar Social in Reno from December 31, 2026 through January 1, 2027. 445 California Ave, Reno, NV 89509, USA.",
             "url": "https://hometownpost.events/reno/events/the-last-dance",
             "source": "https://hometownpost.events/reno/events/the-last-dance",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno  "
           }
@@ -4673,28 +5054,28 @@
         "status": "usable"
       },
       "https://hometownpost.events/reno/events/the-viano-quartet": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [],
         "raw": 1,
         "status": "no qualifying structured events"
       },
       "https://business.truckee.com/events/search": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "calendar",
         "rows": [],
         "raw": 0,
         "status": "HTTPError"
       },
       "https://hometownpost.events/reno/events/youth-exploring-music-2026-12-29-e2122da7df364592a4b1c72d23400eab": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [],
         "raw": 1,
         "status": "no qualifying structured events"
       },
       "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4710,7 +5091,7 @@
             "description": "Comedy Night Open Mic at Abby's Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM. Hosted by Abby's Highway 40 in the […]",
             "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3/",
             "source": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-3",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           }
@@ -4719,7 +5100,7 @@
         "status": "usable"
       },
       "https://renobrewerydistrict.com/event/ritual-presents-unholy-night": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4735,7 +5116,7 @@
             "description": "Annual Christmas Eve night in the Cellar at Alturas in Reno with Uncle Rusty and Xenobia. $5 cash cover. 21 and older. This is not the regular Ritual night at […]",
             "url": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/",
             "source": "https://renobrewerydistrict.com/event/ritual-presents-unholy-night",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           }
@@ -4744,21 +5125,21 @@
         "status": "usable"
       },
       "https://hometownpost.events/reno/events/reno-latin-dance-fest": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [],
         "raw": 1,
         "status": "no qualifying structured events"
       },
       "https://hometownpost.events/reno/events/nye-skate-party": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [],
         "raw": 1,
         "status": "no qualifying structured events"
       },
       "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4774,7 +5155,7 @@
             "description": "High energy 1920s jazz and more from Carson Street Ragtime Band at Black Rabbit Mead Co. in Reno. Come dance. All ages, no cover. Hosted by Black Rabbit Mead Company […]",
             "url": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/",
             "source": "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno NV 89512"
           }
@@ -4783,7 +5164,7 @@
         "status": "usable"
       },
       "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4799,7 +5180,7 @@
             "description": "🎸 She-Rock Christmas LIVE! 🎄 80s Rock Anthems & Christmas Carolers takes place at Reno Public Market in Reno on December 23, 2026. 299 E Plumb Ln, Reno, NV 89502, USA.",
             "url": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
             "source": "https://hometownpost.events/reno/events/she-rock-christmas-live-80s-rock-anthems-christmas-carolers",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno  "
           }
@@ -4808,7 +5189,7 @@
         "status": "usable"
       },
       "https://hometownpost.events/reno/events/a-silly-lily-xmas": {
-        "day": "2026-12-23",
+        "day": "2026-12-24",
         "kind": "event",
         "rows": [
           {
@@ -4824,7 +5205,7 @@
             "description": "A Silly Lily Xmas takes place at Corrigan's Lost Highway in Reno on December 23, 2026. 1526 S Wells Ave, Reno, NV 89502, USA.",
             "url": "https://hometownpost.events/reno/events/a-silly-lily-xmas",
             "source": "https://hometownpost.events/reno/events/a-silly-lily-xmas",
-            "checked_at": "2026-12-23T06:10:49.575321-08:00",
+            "checked_at": "2026-12-23T17:38:16.456060-08:00",
             "verification": "Explorer structured source; recheck organizer",
             "address": "Reno  "
           }
@@ -6226,6 +6607,14 @@
       }
     }
   },
+  "weekly_scrub": {
+    "active": 3,
+    "added": 1,
+    "matched": 2,
+    "expired": 0,
+    "invalid": 0,
+    "scrub_date": "2026-12-23"
+  },
   "discovery": {
     "version": "0.6.1",
     "day": "2026-12-23",
@@ -6475,7 +6864,7 @@
       {
         "venue": "Nevada Museum of Art",
         "url": "https://www.nevadaart.org/calendar/",
-        "checked_at": "2026-12-23T15:22:14.123749-08:00",
+        "checked_at": "2026-12-23T17:38:45.941861-08:00",
         "added": 1,
         "detail_errors": 0,
         "pages": 13,
@@ -6485,7 +6874,7 @@
       {
         "venue": "The Discovery",
         "url": "https://nvdm.org/events/",
-        "checked_at": "2026-12-23T15:22:14.123749-08:00",
+        "checked_at": "2026-12-23T17:38:45.941861-08:00",
         "added": 2,
         "detail_errors": 0,
         "pages": 13,
@@ -6493,11 +6882,11 @@
         "state": "parsed"
       }
     ],
-    "enriched": 57
+    "enriched": 63
   },
-  "personality_version": "0.4.4.1",
+  "personality_version": "0.8.3",
   "personality_summary": {
-    "count": 57,
+    "count": 63,
     "api_requests": 0
   },
   "strategist": {
@@ -17379,13 +17768,13 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://renobrewerydistrict.com/events/": {
           "name": "Brewery District",
           "state": "parsed",
-          "events": 5,
+          "events": 9,
           "high_quality": 0,
           "ai_state": "not used",
           "ai_added": 0
@@ -17403,7 +17792,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://thealpine.com/": {
@@ -17427,7 +17816,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://www.upside-down-universe.com/events": {
@@ -17464,18 +17853,18 @@
         },
         "https://hollandreno.org/": {
           "name": "Holland Project",
-          "state": "no structured events; manual review needed",
+          "state": "parsed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "not used",
           "ai_added": 0
         },
         "https://hollandreno.org/calendar/list/": {
           "name": "Holland Project calendar",
-          "state": "no structured events; manual review needed",
-          "events": 0,
-          "high_quality": 0,
-          "ai_state": "insufficient text",
+          "state": "parsed",
+          "events": 6,
+          "high_quality": 1,
+          "ai_state": "not used",
           "ai_added": 0
         },
         "https://www.visitrenotahoe.com/events": {
@@ -17483,7 +17872,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://www.visitreno.com/events": {
@@ -17491,39 +17880,39 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://hometownpost.events/": {
           "name": "The Hometown Post",
           "state": "no structured events; manual review needed",
-          "events": 7,
-          "high_quality": 1,
-          "ai_state": "analyzed",
-          "ai_added": 7
+          "events": 0,
+          "high_quality": 0,
+          "ai_state": "cached",
+          "ai_added": 0
         },
         "https://www.lovingreno.com/2026/": {
           "name": "Loving Reno",
-          "state": "no structured events; manual review needed",
+          "state": "fetch or parse failed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://www.kunr.org/community-calendar": {
           "name": "KUNR Community Calendar",
           "state": "no structured events; manual review needed",
-          "events": 1,
+          "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
-          "ai_added": 1
+          "ai_state": "cached",
+          "ai_added": 0
         },
         "https://www.visittruckeetahoe.com/things-to-do/events-calendar": {
           "name": "Visit Truckee Tahoe",
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://chamber.truckee.com/events/": {
@@ -17539,7 +17928,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://events.peakdigitalstudio.com/": {
@@ -17547,7 +17936,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://www.nevadaart.org/calendar/": {
@@ -17585,8 +17974,8 @@
         "https://renobrewerydistrict.com/events/month": {
           "name": "https://renobrewerydistrict.com/events/month",
           "state": "investigator usable",
-          "events": 6,
-          "high_quality": 0,
+          "events": 7,
+          "high_quality": 1,
           "ai_state": "not used",
           "ai_added": 0
         },
@@ -18055,10 +18444,10 @@
         "url": "https://hollandreno.org/calendar/list/",
         "name": "Holland Project calendar",
         "observed_days": 23,
-        "productive_days": 18,
-        "high_quality_event_day_count": 27,
+        "productive_days": 19,
+        "high_quality_event_day_count": 28,
         "failed_days": 0,
-        "latest_events": 0,
+        "latest_events": 6,
         "recommendation": "prioritize"
       },
       {
@@ -18068,7 +18457,7 @@
         "productive_days": 23,
         "high_quality_event_day_count": 8,
         "failed_days": 0,
-        "latest_events": 5,
+        "latest_events": 9,
         "recommendation": "prioritize"
       },
       {
@@ -18112,6 +18501,16 @@
         "recommendation": "prioritize"
       },
       {
+        "url": "https://renobrewerydistrict.com/events/month",
+        "name": "https://renobrewerydistrict.com/events/month",
+        "observed_days": 18,
+        "productive_days": 13,
+        "high_quality_event_day_count": 5,
+        "failed_days": 0,
+        "latest_events": 7,
+        "recommendation": "prioritize"
+      },
+      {
         "url": "https://hometownpost.events/reno/events/rhinoceros-beetle-pinning-class",
         "name": "https://hometownpost.events/reno/events/rhinoceros-beetle-pinning-class",
         "observed_days": 23,
@@ -18152,16 +18551,6 @@
         "recommendation": "prioritize"
       },
       {
-        "url": "https://renobrewerydistrict.com/events/month",
-        "name": "https://renobrewerydistrict.com/events/month",
-        "observed_days": 18,
-        "productive_days": 13,
-        "high_quality_event_day_count": 4,
-        "failed_days": 0,
-        "latest_events": 6,
-        "recommendation": "prioritize"
-      },
-      {
         "url": "https://hometownpost.events/reno/events/low-back-pain-workshop",
         "name": "https://hometownpost.events/reno/events/low-back-pain-workshop",
         "observed_days": 23,
@@ -18169,16 +18558,6 @@
         "high_quality_event_day_count": 3,
         "failed_days": 0,
         "latest_events": 0,
-        "recommendation": "maintain"
-      },
-      {
-        "url": "https://hometownpost.events/",
-        "name": "The Hometown Post",
-        "observed_days": 23,
-        "productive_days": 4,
-        "high_quality_event_day_count": 1,
-        "failed_days": 0,
-        "latest_events": 7,
         "recommendation": "maintain"
       },
       {
@@ -18336,6 +18715,16 @@
         "name": "https://hometownpost.events/truckee/events/truckee-art-walk-2026-12-05-e18ebef7b230418f9349c208f8ab7758",
         "observed_days": 22,
         "productive_days": 4,
+        "high_quality_event_day_count": 0,
+        "failed_days": 0,
+        "latest_events": 0,
+        "recommendation": "maintain"
+      },
+      {
+        "url": "https://hometownpost.events/",
+        "name": "The Hometown Post",
+        "observed_days": 23,
+        "productive_days": 3,
         "high_quality_event_day_count": 0,
         "failed_days": 0,
         "latest_events": 0,
@@ -18509,16 +18898,6 @@
         "high_quality_event_day_count": 0,
         "failed_days": 0,
         "latest_events": 0,
-        "recommendation": "maintain"
-      },
-      {
-        "url": "https://www.kunr.org/community-calendar",
-        "name": "KUNR Community Calendar",
-        "observed_days": 23,
-        "productive_days": 1,
-        "high_quality_event_day_count": 0,
-        "failed_days": 1,
-        "latest_events": 1,
         "recommendation": "maintain"
       },
       {
@@ -18842,12 +19221,22 @@
         "recommendation": "review extraction"
       },
       {
+        "url": "https://www.kunr.org/community-calendar",
+        "name": "KUNR Community Calendar",
+        "observed_days": 23,
+        "productive_days": 0,
+        "high_quality_event_day_count": 0,
+        "failed_days": 1,
+        "latest_events": 0,
+        "recommendation": "review extraction"
+      },
+      {
         "url": "https://www.lovingreno.com/2026/",
         "name": "Loving Reno",
         "observed_days": 23,
         "productive_days": 0,
         "high_quality_event_day_count": 0,
-        "failed_days": 8,
+        "failed_days": 9,
         "latest_events": 0,
         "recommendation": "review extraction"
       },
@@ -18936,16 +19325,16 @@
       "tracked": 89,
       "recommendations": {
         "prioritize": 6,
-        "maintain": 33,
+        "maintain": 32,
         "collect evidence": 17,
-        "review extraction": 33
+        "review extraction": 34
       }
     }
   },
   "photography": {
     "version": "0.7.3",
-    "checked": 20,
-    "cache_hits": 36,
+    "checked": 5,
+    "cache_hits": 56,
     "errors": 0,
     "with_images": 18,
     "cache": {
@@ -18953,7 +19342,15 @@
         "at": 1798035115.1991644,
         "image": null
       },
+      "https://hometownpost.events/reno/events/rattlesnake-mountain-challenge|Rattlesnake Mountain Challenge|2026-12-26": {
+        "at": 1798035115.1991644,
+        "image": "https://hometownpost.events/media/events/rattlesnake.jpg"
+      },
       "https://hometownpost.events/|Free Yin Yoga Class with Thai Massage|2026-12-24": {
+        "at": 1798068166.8538666,
+        "image": null
+      },
+      "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/|The Midnight Roll NYE Skate|2026-12-31": {
         "at": 1798068166.8538666,
         "image": null
       },
@@ -18997,24 +19394,28 @@
         "at": 1797948836.5828464,
         "image": "https://hometownpost.events/media/events/she_rock_christmas.jpg"
       },
-      "https://hometownpost.events/reno/events/ebony-not-quite-ivory-2026-12-24-c82dd752492f409c81afee709a57d9b0|Ebony & Not Quite Ivory|2026-12-24": {
-        "at": 1798035115.1991644,
-        "image": "https://hometownpost.events/media/events/ebony.jpg"
-      },
       "https://renobrewerydistrict.com/event/carson-street-ragtime-band-3/|Carson Street Ragtime Band|2026-12-26": {
         "at": 1797948836.5828464,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus/|The Red Jumpsuit Apparatus|2026-12-28": {
-        "at": 1798068166.8538666,
+      "https://hometownpost.events/reno/events/back-to-the-80s-night|Back To The 80’s Night|2026-12-26": {
+        "at": 1798035115.1991644,
+        "image": "https://hometownpost.events/media/events/back_to_80s_party.jpg"
+      },
+      "https://renobrewerydistrict.com/event/the-sponges/|The Sponges|2026-12-26": {
+        "at": 1797948836.5828464,
         "image": null
       },
       "https://renobrewerydistrict.com/event/carson-street-ragtime-band-4/|Carson Street Ragtime Band|2027-01-02": {
         "at": 1797948836.5828464,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/ritual-renos-goth-night-2/|Ritual: Reno’s Goth Night|2027-01-02": {
-        "at": 1797948836.5828464,
+      "https://hollandreno.org/events/open-mic-jan27/|Open Mic Night|2027-01-07": {
+        "at": 1798068166.8538666,
+        "image": null
+      },
+      "https://hollandreno.org/events/cabin-fever/|Cabin Fever 2027|2027-01-09": {
+        "at": 1798068166.8538666,
         "image": null
       },
       "https://breweryarts.org/event/20270122-moonriver-women-in-theatre/|Moonriver Theater Company presents: The Women in Theatre Project|2027-01-22": {
@@ -19025,36 +19426,36 @@
         "at": 1797948836.5828464,
         "image": null
       },
-      "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/|Senior Sundays: Art in Conversation|2026-12-27": {
-        "at": 1797948836.5828464,
-        "image": null
-      },
       "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/|Comedy Night Open Mic at Abby’s Highway 40|2026-12-30": {
         "at": 1797948836.5828464,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/|Ritual presents: UnHoly Night|2026-12-24": {
-        "at": 1797948836.5828464,
+      "https://renobrewerydistrict.com/event/broadway-and-more-karaoke/|Broadway and More Karaoke|2026-12-23": {
+        "at": 1798076359.8294647,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/the-sponges/|The Sponges|2026-12-26": {
-        "at": 1797948836.5828464,
-        "image": null
-      },
-      "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/|The Midnight Roll NYE Skate|2026-12-31": {
+      "https://hometownpost.events/|Quiz Show|2026-12-23": {
         "at": 1798068166.8538666,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/in-good-company-new-years-eve/|In Good Company New Year’s Eve|2026-12-31": {
-        "at": 1797948836.5828464,
+      "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-7/|DJ Trivia at Lead Dog Brewing|2026-12-24": {
+        "at": 1798076359.8294647,
         "image": null
       },
-      "https://renobrewerydistrict.com/event/new-years-eve-at-dead-ringer/|New Year’s Eve at Dead Ringer|2026-12-31": {
-        "at": 1797948836.5828464,
+      "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d|Party Bingo|2026-12-25": {
+        "at": 1797688185.4951973,
+        "image": "https://hometownpost.events/media/events/party_bingo_dbI1ARO.jpg"
+      },
+      "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-8/|DJ Trivia at Lead Dog Brewing|2026-12-28": {
+        "at": 1798076359.8294647,
         "image": null
       },
-      "https://breweryarts.org/event/20270113-frog-and-toad/|KNVC presents: An Extraordinary Experiences of Arts and Music with Frog & Toad|2027-01-13": {
-        "at": 1797948836.5828464,
+      "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/|Taco + Trivia Tuesdays|2026-12-29": {
+        "at": 1798076359.8294647,
+        "image": null
+      },
+      "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-9/|DJ Trivia at Lead Dog Brewing|2026-12-31": {
+        "at": 1798076359.8294647,
         "image": null
       },
       "https://hometownpost.events/|Karrie O’Neill Duo|2026-12-23": {
@@ -19065,43 +19466,27 @@
         "at": 1798068166.8538666,
         "image": null
       },
-      "https://hometownpost.events/|Quiz Show|2026-12-23": {
-        "at": 1798068166.8538666,
-        "image": null
-      },
       "https://hometownpost.events/|A Silly Lily Xmas|2026-12-23": {
         "at": 1798068166.8538666,
         "image": null
       },
-      "https://hometownpost.events/|RITMO at Jupiter Red|2026-12-23": {
-        "at": 1798068166.8538666,
-        "image": null
-      },
-      "https://hometownpost.events/sparks/events/party-bingo-2026-12-25-139cce2ffd6e44fea71585ee3f71a74d|Party Bingo|2026-12-25": {
-        "at": 1797688185.4951973,
-        "image": "https://hometownpost.events/media/events/party_bingo_dbI1ARO.jpg"
-      },
-      "https://hometownpost.events/reno/events/rattlesnake-mountain-challenge|Rattlesnake Mountain Challenge|2026-12-26": {
+      "https://hometownpost.events/reno/events/ebony-not-quite-ivory-2026-12-24-c82dd752492f409c81afee709a57d9b0|Ebony & Not Quite Ivory|2026-12-24": {
         "at": 1798035115.1991644,
-        "image": "https://hometownpost.events/media/events/rattlesnake.jpg"
+        "image": "https://hometownpost.events/media/events/ebony.jpg"
       },
       "https://nvdm.org/event/winter-pull-toys/|Winter Pull Toys|2026-12-26": {
         "at": 1797862577.0576108,
         "image": "https://nvdm.org/wp-content/uploads/2022/12/Wooden_Pull_Toy-580x400-1.jpg"
       },
-      "https://hometownpost.events/reno/events/back-to-the-80s-night|Back To The 80’s Night|2026-12-26": {
-        "at": 1798035115.1991644,
-        "image": "https://hometownpost.events/media/events/back_to_80s_party.jpg"
+      "https://www.nevadaart.org/event/senior-sundays-art-in-conversation-5/|Senior Sundays: Art in Conversation|2026-12-27": {
+        "at": 1797948836.5828464,
+        "image": null
       },
-      "https://hometownpost.events/reno/events/the-last-dance|The Last Dance|2026-12-31": {
-        "at": 1797862577.0576108,
-        "image": "https://hometownpost.events/media/events/the_last_dance.jpg"
-      },
-      "https://breweryarts.org/event/20270105-acrylic-pendant/|Art with Dana Childs | Acrylic Pendants|2027-01-05": {
+      "https://renobrewerydistrict.com/event/the-red-jumpsuit-apparatus/|The Red Jumpsuit Apparatus|2026-12-28": {
         "at": 1798068166.8538666,
         "image": null
       },
-      "https://hollandreno.org/events/open-mic-jan27/|Open Mic Night|2027-01-07": {
+      "https://breweryarts.org/event/20270105-acrylic-pendant/|Art with Dana Childs | Acrylic Pendants|2027-01-05": {
         "at": 1798068166.8538666,
         "image": null
       },
@@ -19117,12 +19502,12 @@
         "at": 1798035115.1991644,
         "image": null
       },
-      "https://hollandreno.org/events/cabin-fever/|Cabin Fever 2027|2027-01-09": {
-        "at": 1798068166.8538666,
-        "image": null
-      },
       "https://hollandreno.org/events/character-development-101/|Character Development 101|2027-01-10": {
         "at": 1798035115.1991644,
+        "image": null
+      },
+      "https://breweryarts.org/event/20270113-frog-and-toad/|KNVC presents: An Extraordinary Experiences of Arts and Music with Frog & Toad|2027-01-13": {
+        "at": 1797948836.5828464,
         "image": null
       },
       "https://breweryarts.org/event/20270113-winter-sunset/|Art with Dana Childs | Winter Sunset|2027-01-13": {
@@ -19157,9 +19542,33 @@
         "at": 1798035115.1991644,
         "image": "https://localist-images.azureedge.net/photos/54657910672903/huge/30378568824f0e10b5a9662a8acb0e624a0b48b7.jpg"
       },
+      "https://hometownpost.events/|RITMO at Jupiter Red|2026-12-23": {
+        "at": 1798068166.8538666,
+        "image": null
+      },
       "https://hometownpost.events/reno/events/tiki-trader-thursdays-2026-12-24-c452d0b45c334b4e910b532ac47c4d87|Tiki Trader Thursdays|2026-12-24": {
         "at": 1798035115.1991644,
         "image": "https://hometownpost.events/media/events/tiki_trader.jpg"
+      },
+      "https://renobrewerydistrict.com/event/ritual-presents-unholy-night/|Ritual presents: UnHoly Night|2026-12-24": {
+        "at": 1797948836.5828464,
+        "image": null
+      },
+      "https://renobrewerydistrict.com/event/in-good-company-new-years-eve/|In Good Company New Year’s Eve|2026-12-31": {
+        "at": 1797948836.5828464,
+        "image": null
+      },
+      "https://renobrewerydistrict.com/event/new-years-eve-at-dead-ringer/|New Year’s Eve at Dead Ringer|2026-12-31": {
+        "at": 1797948836.5828464,
+        "image": null
+      },
+      "https://hometownpost.events/reno/events/the-last-dance|The Last Dance|2026-12-31": {
+        "at": 1797862577.0576108,
+        "image": "https://hometownpost.events/media/events/the_last_dance.jpg"
+      },
+      "https://renobrewerydistrict.com/event/ritual-renos-goth-night-2/|Ritual: Reno’s Goth Night|2027-01-02": {
+        "at": 1797948836.5828464,
+        "image": null
       },
       "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tamara-saurez-porras|MFA-IA Visiting Artist Lecture Series: tamara saurez porras|2027-01-04": {
         "at": 1798068166.8538666,
