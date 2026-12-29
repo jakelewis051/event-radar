@@ -39,6 +39,9 @@ class WeeklyTest(unittest.TestCase):
     def test_discovery_and_daily_reuse(self):
         pages = {scrub.CALENDARS[0]:'<a href="/event/snowshoe">Snowshoe walk</a>',
                  URL:page(ITEM, ITEM), scrub.CALENDARS[1]:page(dict(ITEM,name='Pottery Workshop'))}
+        # A healthy pass needs actual evidence from several distinct hosts.
+        for url in (scrub.CALENDARS[2], scrub.CALENDARS[5], scrub.CALENDARS[6], scrub.CALENDARS[7]):
+            pages[url] = page(ITEM)
         scrub.run(self.root, NOW, {}, read=lambda u:pages.get(u,''))
         data = json.loads(self.path.read_text())
         self.assertEqual(len(data['events']), 2)
@@ -46,6 +49,8 @@ class WeeklyTest(unittest.TestCase):
         self.assertEqual(data['attempt']['coverage'], {'Outdoor':1,'Workshops':1})
         feed = json.loads(self.feed.read_text())
         self.assertEqual(feed['ai_budget'], self.base['ai_budget'])
+        self.assertEqual(feed['weekly_scrub']['attempt'],data['attempt'])
+        self.assertEqual(feed['weekly_scrub']['status'],data['status'])
         self.assertIn('Bring your own gear.', feed['events'][0]['story']['summary'])
         scrub.save(self.feed,self.base)
         calls = []
@@ -209,7 +214,7 @@ class WeeklyTest(unittest.TestCase):
 
     def test_publication_guard(self):
         data = scrub.refresh({},self.base,NOW,lambda url:page(ITEM,dict(ITEM,name='Concert')))
-        feed = dict(self.base,weekly_scrub={'status':'complete'})
+        feed = dict(self.base,weekly_scrub={'status':'complete','attempt':data['attempt']})
         scrub.validate_publication(data,feed)
         with self.assertRaisesRegex(ValueError,'coverage'):
             scrub.validate_publication(dict(data,attempt={'verified':0}),feed)

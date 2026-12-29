@@ -56,6 +56,12 @@ function scrubHealth(scrub,metric){
   const freshness=!Number.isFinite(age)||age<0?'Unknown':age>=7?'Due for refresh':age===0?'Today':age===1?'Yesterday':age+' days ago';
   const groups=Object.entries(a.coverage||{}).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ');
   const failures=(a.pages||[]).filter(p=>p.error);
+  const gaps=(a.pages||[]).filter(p=>['unparsed','no_event_data','links_only'].includes(p.outcome));
+  const overlap=a.overlap;
+  const existing=overlap?(overlap.daily_only||0)+(overlap.prior_only||0)+(overlap.daily_and_prior||0):null;
+  const reasons=Object.entries(a.rejected||{}).map(([k,v])=>esc(k)+' '+esc(v)).join(' · ');
+  const outcomes=Object.entries(a.page_outcomes||{}).map(([k,v])=>esc(k.replaceAll('_',' '))+' '+esc(v)).join(' · ');
+  const gapDetails=p=>[p.outcome.replaceAll('_',' '),...Object.entries(p.rejected||{}).map(([k,v])=>k+' '+v),...Object.entries(p.skipped_leads||{}).map(([k,v])=>k+' '+v),p.detail_links==null?'':p.detail_links+' links'].filter(Boolean).join(' · ');
   return `<h2>Weekly scrub</h2><article>
     <p>Last successful refresh · ${esc(scrub.scrub_date||'No date')} · ${freshness}</p>
     <p>Latest attempt · ${esc(scrub.status||'Unknown')} ${a.at?'· '+esc(new Date(a.at).toLocaleString()):''}</p>
@@ -65,12 +71,18 @@ function scrubHealth(scrub,metric){
       ${metric('Upcoming listings verified',a.verified??'Unknown')}
       ${metric('New discoveries',a.discoveries??'Unknown')}
       ${metric('Page failures',a.failures??'Unknown')}
-      ${metric('Pages with event data',a.checked==null?'Unknown':a.structured+' / '+a.checked)}
+      ${metric('Pages with event data',a.checked==null?'Unknown':(a.event_data_pages??a.structured)+' / '+a.checked)}
+      ${a.assessed_hosts?metric('Assessable sources',a.assessed_hosts.length):''}
+      ${existing==null?'':metric('Already known listings',existing)}
+      ${a.within_pass_duplicates==null?'':metric('Repeat listings merged',a.within_pass_duplicates)}
       ${metric('Active in feed',scrub.active??0)}
     </div>
     <p>${groups||'No category coverage reported'}</p>
+    ${outcomes?'<p>Page outcomes · '+outcomes+'</p>':''}
+    ${reasons?'<p>Rejected records · '+reasons+'</p>':''}
     <p>${esc(scrub.added??0)} added · ${esc(scrub.matched??0)} matched · ${esc(scrub.duplicates_removed??0)} duplicates merged · ${esc(scrub.invalid??0)} invalid</p>
-    ${failures.length?`<details><summary>Failed pages</summary>${failures.map(p=>`<p style="overflow-wrap:anywhere">${esc(p.url)} · ${esc(p.error)}</p>`).join('')}</details>`:''}
+    ${failures.length?`<details><summary>Failed pages</summary>${failures.map(p=>`<p style="overflow-wrap:anywhere">${esc(p.url)} · ${esc(p.error)}${p.http_status?' '+esc(p.http_status):''}${p.error_detail?' · '+esc(p.error_detail):''}</p>`).join('')}</details>`:''}
+    ${gaps.length?`<details><summary>Coverage and extraction gaps</summary>${gaps.map(p=>`<p style="overflow-wrap:anywhere">${esc(p.url)} · ${esc(gapDetails(p))}</p>`).join('')}</details>`:''}
   </article>`;
 }
 function healthView(){const f=healthFeed;if(!f)return '<h2>System Health</h2><p>Live feed unavailable. Reopen Radar when connected.</p>';const n=f.events.length,p=f.photography||{},a=f.ai||{},b=f.ai_budget||{},c=f.coverage||[],stamp=new Date(f.generated_at),age=(Date.now()-stamp.getTime())/3600000;const metric=(name,value)=>`<div><small>${esc(name)}</small><strong>${esc(value)}</strong></div>`;const engines=[['Scout',Array.isArray(f.coverage)],['Explorer',!!f.explorer],['Investigator',!!f.investigator],['Discovery',!!f.discovery],['Personality',f.events.every(e=>e.personality)],['Storyteller',!!f.storyteller],['Photography',!!f.photography],['Strategist',!!f.strategist]];const money=v=>typeof v==='number'?'$'+v.toFixed(3):'Unknown';return `<div class="hero memory-hero"><small>RADAR CONTROL ROOM</small><h2>System Health</h2><p>${esc(stamp.toLocaleString())} · ${!Number.isFinite(age)?'Unknown freshness':age>36?'Feed older than 36 hours':'Recent published feed'}</p><p>Daily scan scheduled 13:15 UTC (5:15 AM PST / 6:15 AM PDT).</p></div><article class="health-grid">${metric('Published events',n)}${metric('Event images',f.events.filter(e=>e.image_url||e.image).length+' / '+n)}${metric('Stories',f.events.filter(e=>e.story).length+' / '+n)}${metric('AI requests (last run)',a.requests??'Unknown')}${metric('Estimated monthly AI spend',money(b.estimated_month_usd))}${metric('Estimated remaining budget',money(b.remaining_month_usd))}</article>${scrubHealth(f.weekly_scrub,metric)}<h2>Engine outputs</h2><article>${engines.map(([name,ok])=>`<p>${esc(name)} · ${ok?'Output present':'Output missing'}</p>`).join('')}<p>AI Analyst · ${esc(a.status||'Unknown')} · ${esc(a.added??'Unknown')} events added</p><p>Zero requests may mean cache reuse or no eligible sources; not proof of failure.</p><p>Photography · ${esc(p.checked??'Unknown')} pages checked · ${esc(p.errors??'Unknown')} errors</p><small>Published output is not a live workflow status check. Spending is estimated, not provider billing.</small></article><h2>Source coverage</h2><article>${c.map(x=>`<p><strong>${esc(x.venue)}</strong><br>${esc(x.state)} · ${esc(x.count??0)} events${x.ai_state?' · AI: '+esc(x.ai_state):''}</p>`).join('')}</article>`}
