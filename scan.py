@@ -96,8 +96,28 @@ def event_key(e):
     return token(e['name']), e['date'], e['time'], token(e['venue'])
 
 
+# Exact, reviewed physical-venue alias: both source listings give
+# 15275 Alder Creek Road, Truckee. Do not apply it to generic ski centers
+# elsewhere, or use venue fuzzy matching to merge distinct performances.
+TAHOE_DONNER_VENUES = {'crosscountryskicenter','tahoedonnercrosscountrycenter'}
+
+
+def venue_identity(e):
+    name = token(e['venue'])
+    if name in TAHOE_DONNER_VENUES:
+        try:
+            u = urllib.parse.urlsplit(e.get('url',''))
+        except ValueError:
+            return name
+        local = (clean(e.get('region')).casefold()=='truckee'
+                 or (u.hostname=='hometownpost.events' and u.path.startswith('/truckee/events/')))
+        if local:
+            return 'tahoedonnercrosscountrycenter'
+    return name
+
+
 def matches(a, b):
-    if event_key(a)[1:] != event_key(b)[1:]:
+    if event_key(a)[1:3] != event_key(b)[1:3] or venue_identity(a) != venue_identity(b):
         return False
     if token(a['name']) == token(b['name']):
         return True
@@ -105,6 +125,28 @@ def matches(a, b):
     x, y = sorted((re.findall(r'\w+', e['name'].casefold()) for e in (a,b)), key=len)
     return (len(x) >= 3 and len(''.join(x)) >= 12 and y[:len(x)] == x
             and not any(word.isdigit() for word in y[len(x):]))
+
+
+def blocked_performance(e, blocked):
+    """Exact tombstones plus the reviewed Tahoe Donner physical-venue alias.
+    Existing stored event keys/IDs remain unchanged. The alternate spelling
+    must have the same time and title (or the same conservative title prefix).
+    """
+    key = event_key(e)
+    if key in blocked:
+        return True
+    if venue_identity(e) != 'tahoedonnercrosscountrycenter':
+        return False
+    words = re.findall(r'\w+',e['name'].casefold())
+    prefixes = {''.join(words[:i]) for i in range(3,len(words)+1)
+                if len(''.join(words[:i]))>=12 and not any(w.isdigit() for w in words[i:])}
+    for name, date, time, venue in blocked:
+        if (date,time) != key[1:3] or venue not in TAHOE_DONNER_VENUES:
+            continue
+        if name == key[0] or name in prefixes or (len(words)>=3 and len(key[0])>=12
+                and name.startswith(key[0]) and not any(ch.isdigit() for ch in name[len(key[0]):])):
+            return True
+    return False
 
 
 def quality(e):
@@ -202,6 +244,11 @@ def merge_weekly_scrub(events, now, path=None, previous=()):
             if not best.get('weekly_scrub'):
                 report['matched'] += 1
             best.update(weekly_scrub=True, verification=e['verification'])
+            # The old Hometown investigator labels this Truckee venue Reno.
+            # Keep the surviving ID/feedback but use the verified locality.
+            if (venue_identity(best)==venue_identity(e)=='tahoedonnercrosscountrycenter'
+                    and clean(e.get('region')).casefold()=='truckee'):
+                best['region']=e['region']
             if best.get('url') == best.get('source') and e.get('url') != best.get('url'):
                 best['url'] = e['url']
     surviving = {e["id"] for e in merged}

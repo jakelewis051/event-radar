@@ -33,6 +33,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run offline regression tests
+        run: |
+          python -m unittest -v
+          node test_health.js
+
       - name: Scan and validate
         id: scan
         env:

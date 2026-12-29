@@ -1,26 +1,27 @@
-"""Weekly local discovery using only public structured listings, plus daily reconciliation."""
+"""Bounded weekly discovery from public dated evidence, plus daily reconciliation."""
 import json
 import os
 import re
 import urllib.request
+import urllib.error
 from collections import Counter, defaultdict
 from datetime import date, datetime
-from itertools import islice
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import investigator
-from discovery import Links, fetch
+from discovery import Links
 from extraction import microdata
-from scan import (ROOT, TZ, REGIONS, Parser, clean, combine, matches, merge_weekly_scrub,
-                  normalize, quality, scrub_event, walk, event_key, withdrawn_status)
+from weekly_sources import locality, html_events, explicit_status, kunr_calendar_links
+from scan import (ROOT, TZ, Parser, clean, combine, matches, merge_weekly_scrub,
+                  normalize, quality, scrub_event, walk, event_key, withdrawn_status, blocked_performance)
 from storyteller import story
 
 CALENDARS = (
     'https://renonr.com/calendar',
     'https://renobrewerydistrict.com/events/',
-    'https://hometownpost.events/reno/events-today',
-    'https://hometownpost.events/truckee/events-today',
+    'https://hometownpost.events/reno',
+    'https://hometownpost.events/truckee',
     'https://business.truckee.com/events/search',
     'https://www.visitrenotahoe.com/events',
     'https://www.kunr.org/community-calendar',
@@ -28,16 +29,23 @@ CALENDARS = (
     'https://www.renolittletheater.org/',
     'https://www.goodluckmacbeth.org/',
     'https://www.bruka.org/',
-    'https://truckeecommunitytheater.com/',
+    'https://truckeetheatre.org/shows/',
     'https://www.nevadaart.org/calendar/',
     'https://www.cordillerafilmfestival.com/',
     'https://skirose.com/calendar-events/',
     'https://events.unr.edu/',
     'https://www.crystalbaycasino.com/entertainment/events/',
-    'https://blackrabbitmeads.com/',
+    'https://www.blackrabbitmeads.com/',
+    'https://hollandreno.org/calendar/list/',
+    'https://breweryarts.org/events/',
+    'https://www.renopublicmarket.com/community-events',
+    'https://www.therenogenerator.com/workshops',
+    'https://www.kunr.org/community-calendar?p=2',
 )
 HOSTS = investigator.HOSTS | {urlsplit(url).hostname for url in CALENDARS}
 HOSTS |= {host.removeprefix('www.') for host in HOSTS}
+# Verified redirects from the old calendar URLs; no wildcard host additions.
+HOSTS |= {'truckeecommunitytheater.com'}
 
 
 class WeeklyRedirect(investigator.Redirect):
@@ -45,6 +53,10 @@ class WeeklyRedirect(investigator.Redirect):
 
 
 DETAIL_LIMIT = 32
+MAX_BYTES = 3_000_000
+COVERAGE_VERSION = 2
+MIN_USABLE_HOSTS = 4
+MIN_ASSESSED_HOSTS = 6
 INTERESTS = {
     'Unusual': r'immersive|taxiderm|oddities|cabaret|burlesque|heist|magic|pinning|blacksmith|murder mystery',
     'Theater': r'theat(er|re)|musical|playhouse|stage production|pantomime|shakespeare',
@@ -59,86 +71,173 @@ INTERESTS = {
 
 
 def interest(text, fallback=""):
-    text = text.lower().replace('-', ' ')
+    text = str(text or '').lower().replace('-', ' ')
     for group, pattern in INTERESTS.items():
         if re.search(pattern, text):
             return group
     return interest(fallback) if fallback else 'Other'
 
 
-def select(leads):
+def host(url):
+    try:
+        return (urlsplit(url).hostname or '').removeprefix('www.')
+    except (ValueError,TypeError,AttributeError):
+        return ''
+
+
+def detail_id(url):
+    """Canonical comparison only; preserve original fetchable URL."""
+    try:
+        u = urlsplit(url)
+        return (host(url), u.path.rstrip('/'))
+    except ValueError:
+        return ('','')
+
+
+def detail_link(url):
+    if not investigator.allowed(url, HOSTS):
+        return False
+    p = urlsplit(url).path.rstrip('/')
+    h = host(url)
+    # NPR radio programme links are navigation, not calendar event pages.
+    if h == 'kunr.org':
+        return bool(re.fullmatch(r'/community-calendar/event/[^/]+', p))
+    if h == 'visittruckeetahoe.com':
+        return bool(re.fullmatch(r'/things-to-do/events/[^/]+', p))
+    if h == 'hometownpost.events':
+        return bool(re.fullmatch(r'/(reno|sparks|truckee)/events/[^/]+', p))
+    if not re.search(r'/(events?|shows?|workshops?|performances?|productions?|plays?|films?|screenings?|festivals?|trails?|calendar-events|rose-events|concerts?)/[^/]+$',p,re.I):
+        return False
+    return p.split('/')[-1].lower() not in (
+        'create','search','list','month','calendar','today','submit','venues','photo','category','ical')
+
+
+def select(leads, known=(), current=()):
+    """Category rotation plus global host fairness, with novel URLs first.
+    Known URLs remain eligible for re-verification, not silently suppressed.
+    """
+    known, current = set(known), set(current)
     groups = defaultdict(list)
-    for url, label in leads.items():
-        if not investigator.allowed(url, HOSTS):
+    seen = set()
+    for url,label in leads.items():
+        if not detail_link(url) or detail_id(url) in seen:
             continue
-        path = urlsplit(url).path.rstrip('/')
-        if not re.search(r'/(events?|shows?|workshops?|performances?|productions?|plays?|films?|screenings?|festivals?|trails?|calendar-events|concerts?)/[^/]+$', path, re.I):
-            continue
-        if path.split('/')[-1] in ('create','search','list','month','calendar','today','submit','venues'):
-            continue
-        groups[interest(label, path.split('/')[-1])].append(url)
-    # First give each venue a chance within its category, even for unlabeled shows.
-    for group, urls in groups.items():
-        first, rest, seen = [], [], set()
-        for url in urls:
-            host = urlsplit(url).hostname
-            (rest if host in seen else first).append(url)
-            seen.add(host)
-        groups[group] = first + rest
-    # Round robin prevents a prolific music calendar from filling the entire pass.
-    for i in range(DETAIL_LIMIT):
+        seen.add(detail_id(url))
+        groups[interest(label, urlsplit(url).path.split('/')[-1])].append(url)
+    served = Counter()
+    # Explicit withdrawal leads get checked first even if already published.
+    cancelled = [u for urls in groups.values() for u in urls
+                 if re.match(r'^\s*(?:event\s+)?(?:cancell?ed|postponed)\b',str(leads[u] or ''),re.I)]
+    for url in cancelled[:8]:
+        groups[interest(leads[url],urlsplit(url).path.split('/')[-1])].remove(url)
+        served[host(url)] += 1
+        yield url
+    while any(groups.values()):
         for group in (*INTERESTS, 'Other'):
-            if i < len(groups[group]):
-                yield groups[group][i]
+            urls = groups[group]
+            if not urls:
+                continue
+            # Prefer the current calendar over old Explorer leads only
+            # after balancing hosts and novelty.
+            url = min(urls, key=lambda u:(served[host(u)],detail_id(u) in known,detail_id(u) not in current))
+            urls.remove(url)
+            served[host(url)] += 1
+            yield url
 
 
-def listings(html, url, now, withdrawn):
+def fetch_weekly(opener, url):
+    if not investigator.allowed(url, HOSTS):
+        raise ValueError('host blocked')
+    req = urllib.request.Request(url,headers={'User-Agent':'PersonalEventRadar/0.8.6 (low frequency calendar reader)'})
+    with opener.open(req,timeout=12) as response:
+        data = response.read(MAX_BYTES+1)
+        if len(data)>MAX_BYTES:
+            raise ValueError('response exceeds weekly byte limit')
+        return data.decode('utf-8','replace')
+
+
+def listings(html, url, now, withdrawn, diagnostics=None):
     parser = Parser()
     parser.feed(html)
     items = []
+    rejected = Counter()
     for block in parser.blocks:
         try:
             items.extend(walk(json.loads(block)))
         except ValueError:
-            continue
+            rejected['malformed JSON-LD'] += 1
     items.extend(microdata(html))
+    raw = len(items)
+    extra, adapter_rejected = html_events(html,url) if not items else ([],{})
+    items.extend(extra)
+    rejected.update(adapter_rejected)
     rows = []
+    assessed = 0
     for item in items:
         loc = item.get('location')
+        if isinstance(loc,dict) and 'VirtualLocation' in str(loc.get('@type','')):
+            rejected['online'] += 1
+            assessed += 1
+            continue
         if not isinstance(loc, dict) or not clean(loc.get('name')):
+            rejected['missing venue'] += 1
             continue
-        address = loc.get('address')
-        city = clean(address.get('addressLocality')) if isinstance(address, dict) else ''
-        if city.casefold() not in REGIONS:
+        city, reason = locality(loc.get('address'))
+        if reason:
+            rejected[reason] += 1
+            if reason=='outside locality':
+                assessed += 1
             continue
+        title = item.get('name')
+        if isinstance(title,str):
+            title,status=explicit_status(title)
+            if status:
+                item=dict(item,name=title,eventStatus=status)
         source = (loc['name'], city, url)
-        event, _ = normalize(item, source, now, withdrawn)
+        event, reason = normalize(item, source, now, withdrawn)
         if not event or not event['name']:
+            rejected[reason or 'missing title'] += 1
+            if reason in ('date window','weekday hours','outside region','low relevance','online','status'):
+                assessed += 1
             continue
+        assessed += 1
         # Use the fetched evidence page, never follow arbitrary schema.org links.
         if not investigator.allowed(event['url'], HOSTS):
             event['url'] = url
         if not quality(event):
             event['description'] = 'See source for details.'
         rows.append(event)
-    return rows, len(items)
+    if diagnostics is not None:
+        diagnostics.update(structured=raw, html_listings=len(extra), qualifying=len(rows),
+                           assessed=assessed, rejected=dict(rejected))
+    return rows, raw
 
 
 def adequate(attempt):
-    return (isinstance(attempt,dict) and attempt.get('verified',0) >= 2
-            and len(set(attempt.get('usable_hosts',[]))) >= 2
+    # New schema intentionally retries legacy "complete" reports immediately.
+    return (isinstance(attempt,dict) and attempt.get('coverage_version')==COVERAGE_VERSION
+            and attempt.get('verified',0) >= 2
+            and len(set(attempt.get('usable_hosts',[]))) >= MIN_USABLE_HOSTS
+            and len(set(attempt.get('assessed_hosts',[]))) >= MIN_ASSESSED_HOSTS
             and attempt.get('calendars_reached',0)*2 >= len(CALENDARS))
 
 
 def validate_publication(data, feed):
     blocked = {tuple(key) for key in data['withdrawn']}
     for row in data['events'] + feed['events']:
-        if withdrawn_status(row) or event_key(row) in blocked:
+        if withdrawn_status(row) or blocked_performance(row, blocked):
             raise ValueError('Withdrawn performance in publication')
     if data['status'] == 'complete' and not adequate(data['attempt']):
         raise ValueError('Insufficient weekly coverage')
     if data['status'] != feed['weekly_scrub']['status']:
         raise ValueError('Inconsistent weekly status')
+    attempt=data.get('attempt') or {}
+    if attempt.get('coverage_version')==COVERAGE_VERSION:
+        if attempt != feed['weekly_scrub'].get('attempt'):
+            raise ValueError('Inconsistent weekly diagnostics')
+        if (sum(attempt.get('overlap',{}).values()) != attempt.get('verified')
+                or attempt.get('overlap',{}).get('new') != attempt.get('discoveries')):
+            raise ValueError('Inconsistent discovery accounting')
 
 
 def due(old, today):
@@ -173,43 +272,85 @@ def refresh(old, feed, now, read):
     fresh = []
     withdrawn = withdrawals(old,feed,now)
     evidence = defaultdict(set)
+    within_pass_duplicates = 0
+    current_leads = set()
+    current_card_hosts = set()
 
     def visit(url, calendar=False):
+        nonlocal within_pass_duplicates
         page = dict(url=url, kind='calendar' if calendar else 'detail')
         pages.append(page)
         try:
             html = read(url)
             if calendar:
-                links = Links()
-                links.feed(html)
-                for href, label in links.links:
-                    if href:
-                        target = urljoin(url, href).split('#')[0].split('?')[0]
+                # KUNR page 1 repeats old recurring entries; only an exact
+                # one-off card can be verified by our detail adapter.
+                candidates, skipped = kunr_calendar_links(html,url)
+                if candidates is not None:
+                    current_card_hosts.add(host(url))
+                if candidates is None:
+                    links = Links()
+                    links.feed(html)
+                    candidates = links.links
+                if skipped:
+                    page['skipped_leads'] = skipped
+                for href, label in candidates:
+                    if not href:
+                        continue
+                    target = urljoin(url, href).split('#')[0].split('?')[0]
+                    if not detail_link(target):
+                        continue
+                    label = ' '.join(label.split())
+                    previous_label = leads.get(target,'')
+                    if label and label.lower() not in ('more info','read more','info','rsvp','register','tickets','save'):
                         leads[target] = label
-            rows, raw = listings(html, url, now, withdrawn)
-            page.update(structured=raw, qualifying=len(rows))
+                    elif not previous_label:
+                        leads[target] = urlsplit(target).path.rstrip('/').split('/')[-1]
+                    current_leads.add(detail_id(target))
+                page['detail_links'] = len({detail_id(urljoin(url,h)) for h,l in candidates
+                                           if h and detail_link(urljoin(url,h))})
+            rows, _ = listings(html, url, now, withdrawn, page)
+            page['outcome'] = ('qualifying' if rows else 'filtered' if page['assessed']
+                               else 'unparsed' if page['structured'] or page['html_listings'] or page['rejected']
+                               else 'links_only' if page.get('detail_links') or page.get('skipped_leads') else 'no_event_data')
             for e in rows:
-                evidence[event_key(e)].add(urlsplit(url).hostname.removeprefix("www."))
                 existing = next((v for v in fresh if matches(v,e)), None)
                 if existing:
+                    within_pass_duplicates += 1
+                    # Evidence belongs to the retained canonical performance,
+                    # including title variants matched by scan.matches().
+                    evidence[event_key(existing)].add(host(url))
                     combine(existing,e)
                 else:
                     fresh.append(e)
+                    evidence[event_key(e)].add(host(url))
         except Exception as exc:
-            page['error'] = type(exc).__name__
+            page.update(error=type(exc).__name__, outcome='fetch_or_parse_error')
+            # Safe public diagnostics differentiate blocked redirects, HTTP
+            # status and oversized responses without dumping page bodies.
+            if isinstance(exc,urllib.error.HTTPError):
+                page['http_status'] = exc.code
+            elif isinstance(exc,ValueError) and str(exc) in ('redirect blocked','host blocked','response exceeds weekly byte limit'):
+                page['error_detail'] = str(exc)
 
     for url in CALENDARS:
         visit(url, True)
     for candidate in feed.get('explorer', {}).get('candidates', []):
-        leads.setdefault(candidate['url'], candidate.get('label',''))
-    for url in islice(select(leads), DETAIL_LIMIT):
+        if host(candidate['url']) not in current_card_hosts:
+            leads.setdefault(candidate['url'], candidate.get('label',''))
+    known = {detail_id(e['url']) for e in [*old.get('events',[]), *feed['events'], *fresh]
+             if isinstance(e,dict) and isinstance(e.get('url'),str)}
+    for index,url in enumerate(select(leads,known,current_leads)):
+        if index >= DETAIL_LIMIT:
+            break
         visit(url)
 
     blocked = {tuple(k) for k in withdrawn}
 
     def active(event):
-        return event_key(event) not in blocked
+        return not blocked_performance(event, blocked)
 
+    withdrawn_fresh = sum(not active(e) for e in fresh)
     fresh = [e for e in fresh if active(e)]
     previous = []
     for row in old.get('events', []):
@@ -217,7 +358,11 @@ def refresh(old, feed, now, read):
         if event and active(event):
             event['checked_at'] = event['checked_at'] or old.get('scrub_date')
             previous.append(event)
-    discovered = sum(not any(matches(e,v) for v in previous + feed['events']) for e in fresh)
+    overlap = Counter()
+    for e in fresh:
+        daily = any(matches(e,v) for v in feed['events'])
+        prior = any(matches(e,v) for v in previous)
+        overlap['daily_and_prior' if daily and prior else 'daily_only' if daily else 'prior_only' if prior else 'new'] += 1
     coverage = Counter(interest(e['name'], e['description']) for e in fresh)
     events = fresh.copy()
     for e in previous:
@@ -228,11 +373,21 @@ def refresh(old, feed, now, read):
             combine(existing,e)
     failures = sum('error' in p for p in pages)
     structured = sum(bool(p.get('structured')) for p in pages)
-    hosts = {host for e in fresh for host in evidence[event_key(e)]}
+    hosts = {h for e in fresh for h in evidence[event_key(e)]}
+    assessed_hosts = {host(p['url']) for p in pages if p.get('assessed')}
     reached = sum(p['kind']=='calendar' and 'error' not in p for p in pages)
-    attempt = dict(at=now.isoformat(), discoveries=discovered, verified=len(fresh),
+    counts = Counter(p['outcome'] for p in pages)
+    rejection_counts = Counter()
+    for p in pages:
+        rejection_counts.update(p.get('rejected',{}))
+    attempt = dict(at=now.isoformat(), coverage_version=COVERAGE_VERSION,
+                   discoveries=overlap['new'], verified=len(fresh),
+                   overlap={key:overlap[key] for key in ('new','daily_only','prior_only','daily_and_prior')},
+                   within_pass_duplicates=within_pass_duplicates, withdrawn_fresh=withdrawn_fresh,
                    retained=len(events)-len(fresh), failures=failures, checked=len(pages),
-                   structured=structured, usable_hosts=sorted(hosts), calendars_reached=reached,
+                   structured=structured, event_data_pages=sum(bool(p.get('structured') or p.get('html_listings')) for p in pages),
+                   usable_hosts=sorted(hosts), assessed_hosts=sorted(assessed_hosts), calendars_reached=reached,
+                   page_outcomes=dict(counts), rejected=dict(rejection_counts),
                    coverage=dict(coverage), pages=pages)
     status = 'complete' if adequate(attempt) else 'partial' if fresh else 'failed'
     fields = ('name','date','time','venue','region','description','url','checked_at')
@@ -261,13 +416,13 @@ def run(root, now, previous, force=False, read=None):
         old = {'events': [e for e in previous.get('events', []) if e.get('weekly_scrub')]}
     if force or due(old, now.date()):
         opener = urllib.request.build_opener(WeeklyRedirect())
-        data = refresh(old, feed, now, read or (lambda url: fetch(opener,url,HOSTS)))
+        data = refresh(old, feed, now, read or (lambda url: fetch_weekly(opener,url)))
     else:
         data = dict(old, withdrawn=withdrawals(old,feed,now))
     blocked = {tuple(k) for k in data['withdrawn']}
 
     def active(e):
-        return (e['date'],e['time']) > (now.date().isoformat(),now.strftime('%H:%M')) and event_key(e) not in blocked
+        return (e['date'],e['time']) > (now.date().isoformat(),now.strftime('%H:%M')) and not blocked_performance(e, blocked)
 
     data['events'] = [e for e in data['events'] if scrub_event(e,now)[0] and active(e)]
     if data != old or not path.exists():

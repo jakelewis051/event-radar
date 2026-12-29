@@ -31,3 +31,17 @@ for(const expected of ['Due for refresh','New discoveries 2','Page failures 1','
 assert.match(render({scrub_date:'2027-01-10'}),/Today/);
 assert.match(html,/Retrying on the next daily scan/);
 assert.match(render({status:'complete',attempt:{usable_hosts:['a','b']}}),/Usable sources 2/);
+
+// A negative vote alone must continue hiding the migrated performance.
+context.feedback.current.hidden=false;
+assert.equal(context.hidden(context.events[0]),true);
+const v2=render({status:'complete',attempt:{
+  verified:8,discoveries:2,usable_hosts:['a','b','c','d'],assessed_hosts:['a','b','c','d','e','f'],
+  checked:12,structured:4,event_data_pages:7,within_pass_duplicates:3,
+  overlap:{new:2,daily_only:3,prior_only:1,daily_and_prior:2},
+  page_outcomes:{unparsed:1},rejected:{'missing city':4},
+  pages:[{url:'https://a.example',outcome:'unparsed',rejected:{'missing city':4}}]
+}});
+for(const expected of ['7 / 12','Assessable sources 6','Already known listings 6','Repeat listings merged 3','missing city 4','Coverage and extraction gaps']){
+  assert.ok(v2.includes(expected),expected);
+}
