@@ -342,7 +342,6 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                 if error:
                     reason='source fetch failed'
                     outcome['failure_type']=error
-                    retry_leads.append(lead)
                     try:
                         alternate,actual=alternative(lead,read_alternate,now,blocked)
                     except Exception as exc:
@@ -356,12 +355,27 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                             reason='duplicate intake'
                         else:
                             outcome['state']='verified';verified.append(alternate);reason=None;report['alternate_verified']+=1
+                    elif blocked_performance(lead,blocked):
+                        reason='withdrawn source event'
+                    elif actual:
+                        reason='alternate no matching dated evidence'
+                        outcome['alternate_url']=actual
+                    else:
+                        retry_leads.append(lead)
                 elif blocked_performance(lead,blocked):
                     reason='withdrawn source event'
                 else:
                     candidates=[e for e in rows if e['region'].casefold()==lead['region'].casefold() and matches(e,lead)]
+                    # Identical copies of the same physical performance are
+                    # duplicate source records, not conflicting evidence.
+                    # Distinct keys still fail closed.
+                    unique={}
+                    for candidate in candidates:
+                        key=event_key(candidate)
+                        if key in unique: combine(unique[key],candidate)
+                        else: unique[key]=candidate
                     # Don't override explicit structured evidence with a quote.
-                    row=candidates[0] if len(candidates)==1 else None
+                    row=next(iter(unique.values())) if len(unique)==1 else None
                     if not row and not candidates and not withdrawn and not diagnostics.get('rejected',{}).get('status'):
                         row=magique_listing(html,lead,now) or gsr_listing(html,lead,now)
                         # Incomplete schema.org metadata (e.g., missing venue
