@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
 import investigator
+import reviewed_sources as reviewed
 from discovery import Links
 from extraction import microdata
 from weekly_sources import locality, html_events, explicit_status, kunr_calendar_links
@@ -41,20 +42,27 @@ CALENDARS = (
     'https://www.renopublicmarket.com/community-events',
     'https://www.therenogenerator.com/workshops',
     'https://www.kunr.org/community-calendar?p=2',
-)
+) + reviewed.CALENDAR_URLS
 HOSTS = investigator.HOSTS | {urlsplit(url).hostname for url in CALENDARS}
 HOSTS |= {host.removeprefix('www.') for host in HOSTS}
 # Verified redirects from the old calendar URLs; no wildcard host additions.
 HOSTS |= {'truckeecommunitytheater.com'}
+HOSTS |= {'www.'+host for host in reviewed.DETAIL_PATHS if host in HOSTS or 'www.'+host in HOSTS}
 
 
 class WeeklyRedirect(investigator.Redirect):
     hosts = HOSTS
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if host(newurl) in reviewed.DETAIL_PATHS and not (reviewed.detail(newurl) or any(detail_id(newurl)==detail_id(c) for c in reviewed.CALENDAR_URLS)):
+            raise ValueError('redirect blocked')
+        if host(req.full_url) in reviewed.DETAIL_PATHS and host(req.full_url)!=host(newurl):
+            raise ValueError('redirect blocked')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 
 DETAIL_LIMIT = 32
 MAX_BYTES = 3_000_000
-COVERAGE_VERSION = 2
+COVERAGE_VERSION = 3
 MIN_USABLE_HOSTS = 4
 MIN_ASSESSED_HOSTS = 6
 INTERESTS = {
@@ -100,6 +108,8 @@ def detail_link(url):
     p = urlsplit(url).path.rstrip('/')
     h = host(url)
     # NPR radio programme links are navigation, not calendar event pages.
+    if h in reviewed.DETAIL_PATHS:
+        return reviewed.detail(url)
     if h == 'kunr.org':
         return bool(re.fullmatch(r'/community-calendar/event/[^/]+', p))
     if h == 'visittruckeetahoe.com':
@@ -121,6 +131,8 @@ def select(leads, known=(), current=()):
     seen = set()
     for url,label in leads.items():
         if not detail_link(url) or detail_id(url) in seen:
+            continue
+        if re.search(r'\b(trivia|karaoke|bingo|quiz night)\b',str(label or ''),re.I) and not re.match(r'^\s*(?:event\s+)?(?:cancell?ed|postponed)\b',str(label or ''),re.I):
             continue
         seen.add(detail_id(url))
         groups[interest(label, urlsplit(url).path.split('/')[-1])].append(url)
@@ -148,6 +160,8 @@ def select(leads, known=(), current=()):
 def fetch_weekly(opener, url):
     if not investigator.allowed(url, HOSTS):
         raise ValueError('host blocked')
+    if host(url) in reviewed.DETAIL_PATHS and not (reviewed.detail(url) or any(detail_id(url)==detail_id(c) for c in reviewed.CALENDAR_URLS)):
+        raise ValueError('host blocked')
     req = urllib.request.Request(url,headers={'User-Agent':'PersonalEventRadar/0.8.6 (low frequency calendar reader)'})
     with opener.open(req,timeout=12) as response:
         data = response.read(MAX_BYTES+1)
@@ -168,9 +182,17 @@ def listings(html, url, now, withdrawn, diagnostics=None):
             rejected['malformed JSON-LD'] += 1
     items.extend(microdata(html))
     raw = len(items)
+    # Ticketing and promoter calendars may expose door-time or incomplete
+    # event summaries. Verify through specific detail pages instead.
+    if host(url) in ('tickettailor.com','lastchancepresents.com') and not reviewed.detail(url):
+        items=[]
     extra, adapter_rejected = html_events(html,url) if not items else ([],{})
     items.extend(extra)
+    reviewed_extra=reviewed.records(html,url)
+    items,repaired=reviewed.reconcile_records(items,reviewed_extra,html,url)
     rejected.update(adapter_rejected)
+    if not items and (reviewed_extra or (reviewed.detail(url) and host(url)=='lastchancepresents.com')):
+        rejected['conflicting or missing reviewed event fields'] += 1
     rows = []
     assessed = 0
     for item in items:
@@ -197,18 +219,22 @@ def listings(html, url, now, withdrawn, diagnostics=None):
         event, reason = normalize(item, source, now, withdrawn)
         if not event or not event['name']:
             rejected[reason or 'missing title'] += 1
-            if reason in ('date window','weekday hours','outside region','low relevance','online','status'):
+            if reason in ('date window','weekday hours','outside region','low relevance','online','status','unconfirmed midnight','preference exclusion'):
                 assessed += 1
             continue
         assessed += 1
         # Use the fetched evidence page, never follow arbitrary schema.org links.
         if not investigator.allowed(event['url'], HOSTS):
             event['url'] = url
+        if item.get('_door_start') and reviewed.detail(url) and host(url)=='lastchancepresents.com':
+            door=datetime.fromisoformat(item['_door_start']).astimezone(TZ)
+            if door.date().isoformat()==event['date'] and door.strftime('%H:%M')<event['time']:
+                event['_reviewed_door_time']=door.strftime('%H:%M')
         if not quality(event):
             event['description'] = 'See source for details.'
         rows.append(event)
     if diagnostics is not None:
-        diagnostics.update(structured=raw, html_listings=len(extra), qualifying=len(rows),
+        diagnostics.update(structured=raw, html_listings=len(extra)+repaired, qualifying=len(rows),
                            assessed=assessed, rejected=dict(rejected))
     return rows, raw
 
@@ -319,8 +345,11 @@ def refresh(old, feed, now, read):
                     within_pass_duplicates += 1
                     # Evidence belongs to the retained canonical performance,
                     # including title variants matched by scan.matches().
-                    evidence[event_key(existing)].add(host(url))
+                    old_key=event_key(existing)
                     combine(existing,e)
+                    new_key=event_key(existing)
+                    if old_key!=new_key: evidence[new_key].update(evidence.pop(old_key,set()))
+                    evidence[new_key].add(host(url))
                 else:
                     fresh.append(e)
                     evidence[event_key(e)].add(host(url))
@@ -369,8 +398,11 @@ def refresh(old, feed, now, read):
         existing = next((v for v in events if matches(v,e)), None)
         if not existing:
             events.append(e)
-        elif not quality(existing):
+        else:
+            old_key=event_key(existing)
             combine(existing,e)
+            new_key=event_key(existing)
+            if old_key!=new_key: evidence[new_key].update(evidence.pop(old_key,set()))
     failures = sum('error' in p for p in pages)
     structured = sum(bool(p.get('structured')) for p in pages)
     hosts = {h for e in fresh for h in evidence[event_key(e)]}
@@ -395,7 +427,7 @@ def refresh(old, feed, now, read):
     return dict(scrub_date=now.date().isoformat() if status == 'complete' else last_success,
                 withdrawn=[list(key) for key in sorted(blocked)],
                 status=status, attempt=attempt,
-                events=[{k:e[k] for k in fields} for e in sorted(events,key=lambda e:(e['date'],e['time']))])
+                events=[{k:e[k] for k in (*fields,'_reviewed_door_time') if k in e} for e in sorted(events,key=lambda e:(e['date'],e['time']))])
 
 
 def save(path, data):

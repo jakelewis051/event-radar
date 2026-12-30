@@ -34,10 +34,11 @@ def extract(html,c,now,withdrawn=None):
         for x in walk(data):
             raw+=1
             loc=x.get('location'); addr=loc.get('address',{}) if isinstance(loc,dict) else {}
-            city=addr.get('addressLocality','') if isinstance(addr,dict) else str(addr)
-            if not re.search(r'\b(reno|sparks|truckee|carson city|incline village|crystal bay|tahoe city|south lake tahoe|olympic valley|kings beach|verdi|minden|gardnerville|soda springs)\b',city,re.I): continue
+            from weekly_sources import locality
+            city,reason=locality(addr)
+            if reason: continue
             if not isinstance(loc,dict) or not loc.get('name'): continue
-            e,_=normalize(x,(c.get('label','Explorer'),c.get('region_hint','Reno'),c['url']),now,withdrawn)
+            e,_=normalize(x,(c.get('label','Explorer'),city,c['url']),now,withdrawn)
             if e:
                 e['verification']='Explorer structured source; recheck organizer'; rows.append(e)
     return rows,raw

@@ -131,7 +131,8 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(data['status'],'complete')
         self.assertEqual(data['attempt']['discoveries'],0)
         self.assertEqual(data['attempt']['overlap'],{'new':0,'daily_only':0,'prior_only':0,'daily_and_prior':2})
-        self.assertEqual(data['attempt']['within_pass_duplicates'],2*len(scrub.CALENDARS)-2)
+        eligible=[u for u in scrub.CALENDARS if scrub.host(u) not in ('tickettailor.com','lastchancepresents.com')]
+        self.assertEqual(data['attempt']['within_pass_duplicates'],2*len(eligible)-2)
         self.assertFalse(scrub.due(data,NOW.date()))
 
     def test_duplicate_buckets_and_cross_host_evidence_title_variant(self):
