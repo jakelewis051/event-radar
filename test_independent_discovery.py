@@ -100,6 +100,15 @@ class HybridTest(unittest.TestCase):
                 r=ind.reconcile(f,s,batch(l),'digest',NOW,{},lambda _:html)
                 self.assertEqual(r['verified'],0)
 
+    def test_incomplete_metadata_can_use_verified_detail_quote(self):
+        html=structured(FLORAL,location={})+FLORAL['evidence']
+        f,s=state()
+        self.assertEqual(ind.reconcile(f,s,batch(FLORAL),'digest',NOW,{},lambda _:html)['verified'],1)
+        # Contradictory locality and status cannot use this escape hatch.
+        html=structured(FLORAL,location={'name':FLORAL['venue'],'address':{'addressLocality':'Denver','addressRegion':'CO'}})+FLORAL['evidence']
+        f,s=state()
+        self.assertEqual(ind.reconcile(f,s,batch(FLORAL),'digest',NOW,{},lambda _:html)['verified'],0)
+
     def test_end_time_cannot_be_used_as_start(self):
         f,s=state()
         r=ind.reconcile(f,s,batch(dict(FLORAL,time='20:00')),'digest',NOW,{},pages().__getitem__)
@@ -123,6 +132,14 @@ class HybridTest(unittest.TestCase):
         self.assertEqual(enrich(row(BACHATA),p)['category'],'Workshop')
         self.assertEqual(enrich(row(FLORAL),p)['category'],'Workshop')
         self.assertEqual(enrich(row(MAGIQUE),p)['category'],'Theater')
+        self.assertGreaterEqual(enrich(row(MAGIQUE),p)['personality']['score'],65)
+        cowboy=dict(row(COWBOY),name='Cowboy Christmas: A Wild & Whimsical Holiday Show',
+                    description='A theatrical adventure with world-class circus performers.')
+        self.assertEqual(enrich(cowboy,p)['category'],'Theater')
+        self.assertNotIn('Interactive workshops',cowboy['personality']['interests'])
+        painting=dict(row(COWBOY),name='Wine Wednesday | Cheers!',category='Other',
+                      description='Our artist will guide you step-by-step. No painting experience needed!')
+        self.assertEqual(enrich(painting,p)['category'],'Workshop')
         self.assertGreaterEqual(enrich(row(FLORAL),p)['personality']['score'],65)
 
     def test_stale_and_invalid_batches(self):
