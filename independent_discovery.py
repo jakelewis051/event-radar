@@ -17,7 +17,7 @@ import ai_analyst
 import investigator
 import reviewed_sources as reviewed
 from scan import (ROOT, TZ, REGIONS, blocked_performance, clean, combine,
-                  event_key, matches, normalize, scrub_event, publication_rejection, repair_locality)
+                  event_key, matches, normalize, scrub_event, publication_rejection, repair_locality, promoter_alias, promoter_door, chalet_alias)
 from storyteller import story
 from weekly_scrub import HOSTS as WEEKLY_HOSTS, listings, save
 from weekly_sources import CITY_STATE
@@ -279,11 +279,16 @@ def alternative(lead, read, now, blocked):
     return row,actual
 
 
-def chalet_correction(html,lead,read,now):
+def chalet_correction(html,lead,read,now,blocked):
     if lead['url']!=reviewed.CHALET_URL: return None
     r=reviewed.chalet_record(html,lead,read(reviewed.CHALET_DMO))
     if not r: return None
-    return normalize(r,(lead['venue'],lead['region'],lead['url']),now)[0]
+    withdrawn=[]
+    row,_=normalize(r,(lead['venue'],lead['region'],lead['url']),now,withdrawn)
+    blocked.update(tuple(k) for k in withdrawn)
+    if withdrawn:
+        blocked.add(('chaletdinnersnowshoetouratalpine',lead['date'],'16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows'))
+    return row
 
 def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
     # All producers, including cached same-day discovery rows, must pass
@@ -365,7 +370,7 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                 elif blocked_performance(lead,blocked):
                     reason='withdrawn source event'
                 else:
-                    candidates=[e for e in rows if e['region'].casefold()==lead['region'].casefold() and matches(e,lead)]
+                    candidates=[e for e in rows if e['region'].casefold()==lead['region'].casefold() and e['time']==lead['time'] and matches(e,lead)]
                     # Identical copies of the same physical performance are
                     # duplicate source records, not conflicting evidence.
                     # Distinct keys still fail closed.
@@ -385,9 +390,13 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                         conflicting={'status','date window','weekday hours','outside locality','outside region','online','conflicting or missing reviewed event fields'}
                         if not row and not rows and not (conflicting & set(diagnostics.get('rejected',{}))):
                             row=text_fallback(html,lead,now)
-                            if not row and url==reviewed.CHALET_URL:
-                                try: row=chalet_correction(html,lead,read_alternate,now)
-                                except Exception as exc: outcome['corroboration_failure_type']=type(exc).__name__
+                    if url==reviewed.CHALET_URL and (row or (not rows and not withdrawn and not diagnostics.get('rejected',{}).get('status') and not ({'date window','weekday hours','outside locality','outside region','online'} & set(diagnostics.get('rejected',{}))))):
+                        # The two exact sources must agree for a positive
+                        # dinner correction, or produce a dated withdrawal.
+                        try: row=chalet_correction(html,lead,read_alternate,now,blocked)
+                        except Exception as exc:
+                            row=None
+                            outcome['corroboration_failure_type']=type(exc).__name__
 
                     if row and not blocked_performance(row,blocked):
                         row.update(independent_discovery=True,source=url,url=url,
@@ -398,13 +407,20 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                             outcome['state']='verified'
                             verified.append(row)
                     else:
-                        reason='no matching dated evidence'
+                        reason='withdrawn source event' if blocked_performance(lead,blocked) else 'no matching dated evidence'
                         outcome['extraction']=diagnostics
         if reason:
             rejects[reason]+=1
             outcome['state']=reason
         report['outcomes'].append(outcome)
     # Cancellation evidence wins across both feeds, including existing events.
+    # An explicit structured withdrawal can arrive before the corroboration
+    # branch; persist both reviewed identities regardless of its source.
+    for key in tuple(blocked):
+        if key==('chaletdinneratalpine',key[1],'17:00','thechaletatalpine'):
+            blocked.add(('chaletdinnersnowshoetouratalpine',key[1],'16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows'))
+        elif key==('chaletdinnersnowshoetouratalpine',key[1],'16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows'):
+            blocked.add(('chaletdinneratalpine',key[1],'17:00','thechaletatalpine'))
     scrub['withdrawn']=[list(k) for k in sorted(blocked)]
     feed['withdrawn']=scrub['withdrawn']
     scrub['events']=[e for e in map(repair_locality,scrub['events']) if not blocked_performance(e,blocked) and not publication_rejection(e,now)]
@@ -424,12 +440,16 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
         if blocked_performance(row,blocked):
             rejects['withdrawn source event']+=1
             continue
-        existing=next((e for e in merged if matches(e,row) and e['region'].casefold()==row['region'].casefold()),None)
+        matched=[e for e in merged if matches(e,row) and e['region'].casefold()==row['region'].casefold()]
+        existing=matched[0] if matched else None
         if existing:
             combine(existing,row)
-            from scan import chalet_alias
             if chalet_alias(existing,row):
                 existing.update(name=row['name'],time=row['time'],venue=row['venue'],region=row['region'],description=row['description'])
+            # Merge all obsolete copies of the same confirmed occurrence.
+            for duplicate in matched[1:]:
+                combine(existing,duplicate)
+                merged.remove(duplicate)
             existing.update(independent_discovery=True,source=row['source'],url=row['url'],
                             checked_at=row['checked_at'],verification=row['verification'])
             report['matched']+=1
@@ -445,11 +465,17 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                 aliases.difference_update(live_ids)
                 if aliases: e['aliases']=sorted(aliases)
         if e.get('independent_discovery'): e['story']=story(e)
-    from scan import chalet_alias
     for e in merged:
         for old in scrub['events']:
-            if chalet_alias(e,old) and e['time']=='17:00':
+            if (chalet_alias(e,old) and e['time']=='17:00') or (promoter_alias(e,old) and promoter_door(e)):
                 old.update(name=e['name'],time=e['time'],venue=e['venue'],region=e['region'],description=e['description'],url=e['url'],checked_at=e['checked_at'])
+                if promoter_door(e): old['_reviewed_door_time']=e['_reviewed_door_time']
+    # Corrected cache rows may now have identical performance keys.
+    cache_rows={}
+    for e in scrub['events']:
+        key=(event_key(e),e['region'].casefold())
+        if key not in cache_rows or promoter_door(e): cache_rows[key]=e
+    scrub['events']=list(cache_rows.values())
     feed['events']=sorted(merged,key=lambda e:(e['date'],e['time'],e['name']))
     feed['weekly_scrub']['active']=sum(bool(e.get('weekly_scrub')) for e in merged)
     if 'storyteller' in feed:
