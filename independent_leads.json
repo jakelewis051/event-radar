@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "submitted_at": "2026-12-29T17:23:31.685622-08:00",
+  "leads": [
+    {
+      "name": "Magique - The Show of Shows",
+      "date": "2026-12-30",
+      "time": "20:00",
+      "venue": "Nugget Casino Resort",
+      "region": "Sparks",
+      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
+    },
+    {
+      "name": "Magique - The Show of Shows",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "venue": "Nugget Casino Resort",
+      "region": "Sparks",
+      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
+    },
+    {
+      "name": "Cowboy Christmas: A Wild & Whimsical Holiday Show",
+      "date": "2026-12-30",
+      "time": "19:00",
+      "venue": "Grand Theatre",
+      "region": "Reno",
+      "url": "https://www.grandsierraresort.com/entertainment/concerts-and-shows/cowboy-christmas"
+    },
+    {
+      "name": "Alex Ramon Magic",
+      "date": "2026-12-30",
+      "time": "19:30",
+      "venue": "South Shore Room at Harrah's Lake Tahoe",
+      "region": "Stateline",
+      "url": "https://www.ticketmaster.com/event/3900655AB94DA060"
+    },
+    {
+      "name": "Wine Wednesday | Cheers!",
+      "date": "2026-12-30",
+      "time": "18:30",
+      "venue": "Picasso and Wine Midtown",
+      "region": "Reno",
+      "url": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/"
+    },
+    {
+      "name": "Magic After Dark starring Robert Hall (18+)",
+      "date": "2027-01-01",
+      "time": "21:00",
+      "venue": "The Loft Tahoe",
+      "region": "South Lake Tahoe",
+      "url": "https://www.tixr.com/groups/thelofttahoe/events/magic-after-dark-starring-robert-hall-18--215181",
+      "evidence": "Magic After Dark starring Robert Hall (18+) is held at The Loft Tahoe, located at 1001 Heavenly Village Way, South Lake Tahoe, CA, 96150. When is Magic After Dark starring Robert Hall (18+)? Magic After Dark starring Robert Hall (18+) takes place on Fri, Jan 1, 2027 at 9:00 PM PST."
+    },
+    {
+      "name": "Petals and Possibilities New Year Yoga Flow and Pressed Flower Intention Journal Workshop",
+      "date": "2027-01-02",
+      "time": "10:00",
+      "venue": "Awesome Blossom Floral Design",
+      "region": "Reno",
+      "url": "https://www.awesomeblossomfloraldesign.com/workshops/petals-and-possibilities",
+      "evidence": "Petals and Possibilities New Year Yoga Flow and Pressed Flower Intention Journal Workshop Saturday, January 2, 2027 10:00 AM 12:00 PM Awesome Blossom Floral Design 542 Plumas Street Reno, Nevada, 89509 United States"
+    }
+  ]
+}
