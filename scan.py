@@ -148,8 +148,31 @@ def chalet_alias(a,b):
         ('chaletdinnersnowshoetouratalpine','16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows','www.visittruckeetahoe.com','/things-to-do/events/chalet-dinner-snowshoe-tour-at-alpine'),
         ('chaletdinneratalpine','17:00','thechaletatalpine','www.palisadestahoe.com','/events-and-activities/activity-finder/chalet-dinner')}
 
+def promoter_door(e):
+    """A showtime alias may only originate in the reviewed promoter parser
+    or a previously verified cache row, never from independent lead data."""
+    try:
+        u=urllib.parse.urlsplit(e.get('url',''))
+        door=e.get('_reviewed_door_time','')
+        if (u.scheme=='https' and u.hostname in ('lastchancepresents.com','www.lastchancepresents.com')
+                and re.fullmatch(r'/events/[^/]+/?',u.path)
+                and e.get('region','').casefold()=='reno' and token(e.get('venue'))=='clubundergroundreno'
+                and isinstance(door,str) and re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',door)
+                and door<e['time']):
+            return door
+    except (ValueError,TypeError,KeyError,AttributeError): pass
+    return ''
+
+
+def promoter_alias(a,b):
+    if a.get('date')!=b.get('date') or token(a.get('name'))!=token(b.get('name')) or token(a.get('venue'))!=token(b.get('venue')) or a.get('region','').casefold()!=b.get('region','').casefold(): return False
+    if a.get('time')==b.get('time'): return False
+    if a.get('url')!=b.get('url'): return False
+    return promoter_door(a)==b.get('time') or promoter_door(b)==a.get('time')
+
+
 def matches(a, b):
-    if chalet_alias(a,b): return True
+    if chalet_alias(a,b) or promoter_alias(a,b): return True
     if event_key(a)[1:3] != event_key(b)[1:3] or venue_identity(a) != venue_identity(b):
         return False
     if token(a['name']) == token(b['name']) or folk_punk_alias(a,b):
@@ -203,6 +226,10 @@ def combine(best, other):
     aliases.discard(best['id'])
     if aliases:
         best['aliases'] = sorted(aliases)
+    if promoter_alias(best,other) and promoter_door(other):
+        best.update(time=other['time'],_reviewed_door_time=other['_reviewed_door_time'])
+    elif event_key(best)==event_key(other) and best.get('url')==other.get('url') and promoter_door(other):
+        best['_reviewed_door_time']=other['_reviewed_door_time']
     if quality(other) > quality(best):
         best['description'] = clean(other['description'])[:400]
     return best
@@ -290,6 +317,7 @@ def scrub_event(row, now):
     e, _ = normalize(listing, (row['venue'],row['region'],row['url']), now)
     if not e or not e['name'] or not e['venue'] or 'MovedOnline' in str(row.get('eventStatus')):
         return None, 'invalid'
+    if promoter_door(row): e['_reviewed_door_time']=row['_reviewed_door_time']
     e.update(weekly_scrub=True, verification='Weekly scrub dated listing · recheck organizer',
              checked_at=row.get('checked_at'))
     return e, None
@@ -341,6 +369,16 @@ def merge_weekly_scrub(events, now, path=None, previous=()):
                 best['region']=e['region']
             if best.get('url') == best.get('source') and e.get('url') != best.get('url'):
                 best['url'] = e['url']
+    # A later verified correction may collapse two rows that had already
+    # been emitted in the same merge (door and actual showtime).
+    distinct_by_key={}
+    for e in merged:
+        key=(event_key(e),e['region'].casefold())
+        if key in distinct_by_key: combine(distinct_by_key[key],e)
+        else: distinct_by_key[key]=e
+    distinct=list(distinct_by_key.values())
+    report['duplicates_removed']+=len(merged)-len(distinct)
+    merged=distinct
     surviving = {e["id"] for e in merged}
     events.clear()
     for e in merged:
