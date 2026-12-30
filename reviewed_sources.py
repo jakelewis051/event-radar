@@ -274,7 +274,7 @@ def reconcile_records(items, extra, html='', url=''):
             if isinstance(r.get('location',{}).get('address'),dict):
                 location['address']=dict(r['location']['address'],**location['address'])
             replacement=dict(r,name=a['name'],location=location)
-            if a.get('_door_start'): replacement['startDate']=a['startDate']
+            if a.get('_door_start'): replacement.update(startDate=a['startDate'],_door_start=a['_door_start'])
             if a.get('eventStatus') and not r.get('eventStatus'): replacement['eventStatus']=a['eventStatus']
             if a.get('eventStatus') and r.get('eventStatus') and not re.search('cancel|postpon|reschedul|movedonline',str(r['eventStatus']),re.I):
                 replacement['eventStatus']=a['eventStatus']
@@ -342,7 +342,7 @@ def chalet_record(html,lead,other):
     # second year of the displayed 2026/27 season, no recurrence expansion.
     if lead['url']!=CHALET_URL or lead['name']!='Chalet Dinner at Alpine' or lead['venue']!='The Chalet at Alpine' or lead['region']!='Olympic Valley' or lead['time']!='17:00': return None
     s=visible(html); d=visible(other); dt=datetime.strptime(lead['date'],'%Y-%m-%d')
-    if re.search(r'(?i)\b(?:this|the) (?:event|dinner) (?:has been|is|was) (?:cancell?ed|postponed|rescheduled)\b',s+' '+d): return None
+    status='EventCancelled' if re.search(r'(?i)\b(?:this|the) (?:event|dinner) (?:has been|is|was) (?:cancell?ed|postponed|rescheduled)\b',s+' '+d) else ''
     section=re.search(r'\b(20\d{2})/(\d{2}) Chalet Dinner Dates\s+(.{1,500}?)Your Evening at The Chalet\b',s,re.I)
     if not section or dt.year!=int(section[1])+(dt.month<7) or int(section[2])!=(int(section[1])+1)%100: return None
     if not re.search(r'\b'+dt.strftime('%B')+r'\s+'+str(dt.day)+r'\b',section[3],re.I): return None
@@ -350,4 +350,4 @@ def chalet_record(html,lead,other):
     full=dt.strftime('%B')+' '+str(dt.day)+', '+str(dt.year)
     if not re.search(re.escape(full)+r'\s+4:45\s*[-–—]\s*8:30\s*pm',d,re.I): return None
     if not re.search(r'Last Chair Bar base lodge, then guided walk to The Chalet at Alpine Meadows\s+2600 Alpine Meadows Rd\.?\s+Olympic Valley,?\s+CA\s+96145',d,re.I): return None
-    return make(lead['name'],dt.replace(hour=17,tzinfo=TZ).isoformat(),lead['venue'],'Olympic Valley','CA',CHALET_URL,'Guided winter walk and dinner at The Chalet. Check in by 4:45 PM at Last Chair Bar.')
+    return make(lead['name'],dt.replace(hour=17,tzinfo=TZ).isoformat(),lead['venue'],'Olympic Valley','CA',CHALET_URL,'Guided winter walk and dinner at The Chalet. Check in by 4:45 PM at Last Chair Bar.',status)
