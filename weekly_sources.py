@@ -38,13 +38,13 @@ def locality(address):
         # but reject a contradictory explicit state.
         if state and city.casefold() in CITY_STATE and not re.fullmatch(CITY_STATE[city.casefold()],state,re.I):
             return '', 'outside locality'
-        return city, None
+        return city.title(), None
     if isinstance(address, str):
         m = ADDRESS_TAIL.search(clean(address))
         if m:
             city, state = m.group('city','state')
             if re.fullmatch(CITY_STATE[city.casefold()],state,re.I):
-                return city, None
+                return city.title(), None
             return '', 'outside locality'
         if rejection('', '', address)=='outside region':
             return '', 'outside locality'
