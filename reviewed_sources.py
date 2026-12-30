@@ -200,7 +200,6 @@ def compatible(raw, alt):
     One exception is the reviewed promoter's explicitly labeled door time.
     """
     if token(raw.get('name')) not in {token(alt['name']),token(alt.get('_source_title') or alt['name'])}: return False
-    if raw.get('eventStatus') and re.search('cancel|postpon|reschedul|movedonline',str(raw['eventStatus']),re.I): return False
     try:
         dt=datetime.fromisoformat(raw['startDate'].replace('Z','+00:00'))
         dt=dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
@@ -263,25 +262,35 @@ def reconcile_records(items, extra, html='', url=''):
             items=[r for r in items if re.search('cancel|postpon|reschedul|movedonline',str(r.get('eventStatus')),re.I)]
         return items,0
     if not items: return extra,len(extra)
-    out=list(items); repaired=0; contradicted=set()
+    out=list(items); repaired=0; contradicted=set(); extra_withdrawals=[]
     for a in extra:
         same=[i for i,r in enumerate(items) if compatible(r,a)]
-        if len(same)==1:
-            i=same[0]; r=items[i]
+        # For compatible schema copies of the exact same performance,
+        # repair every copy; withdrawal evidence wins over positive copies.
+        withdrawals=[i for i in same if re.search('cancel|postpon|reschedul|movedonline',str(items[i].get('eventStatus')),re.I)]
+        for i in same:
+            r=items[i]
             location=dict(a['location'])
             if isinstance(r.get('location',{}).get('address'),dict):
                 location['address']=dict(r['location']['address'],**location['address'])
             replacement=dict(r,name=a['name'],location=location)
             if a.get('_door_start'): replacement['startDate']=a['startDate']
-            if a.get('eventStatus'): replacement['eventStatus']=a['eventStatus']
+            if a.get('eventStatus') and not r.get('eventStatus'): replacement['eventStatus']=a['eventStatus']
+            if a.get('eventStatus') and r.get('eventStatus') and not re.search('cancel|postpon|reschedul|movedonline',str(r['eventStatus']),re.I):
+                replacement['eventStatus']=a['eventStatus']
+            if re.search('cancel|postpon|movedonline',str(replacement.get('eventStatus')),re.I) and a.get('_door_start') and r['startDate']!=replacement['startDate']:
+                # Also retire the formerly published door-time identity.
+                extra_withdrawals.append(dict(r,eventStatus=replacement['eventStatus'],location=location,name=a['name']))
             if not r.get('description'): replacement['description']=a['description']
             out[i]=replacement; repaired+=1
+        if withdrawals and a.get('_door_start'):
+            contradicted.update(i for i in same if i not in withdrawals)
         # Conflicting records for the *same* named event detail are not
         # positive evidence. Keep explicit status records for withdrawal.
         for i,r in enumerate(items):
             if i not in same and token(r.get('name')) in {token(a['name']),token(a.get('_source_title') or a['name'])} and not re.search('cancel|postpon|reschedul|movedonline',str(r.get('eventStatus')),re.I):
                 contradicted.add(i)
-    return [r for i,r in enumerate(out) if i not in contradicted],repaired
+    return [r for i,r in enumerate(out) if i not in contradicted]+extra_withdrawals,repaired
 
 # Alternate public evidence for two ticket URLs whose direct retrieval failed.
 # Only these exact relationships are reviewed; never follow links supplied by
