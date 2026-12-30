@@ -94,7 +94,9 @@ class DiscoveryAuditTests(unittest.TestCase):
 
     def test_cancellation_corrects_both_door_and_performance_tombstones(self):
         door=dict(DOP,time='18:00')
-        for html in (schema(door,eventStatus='EventCancelled')+PAGES[DOP['url']],
+        for html in (PAGES[DOP['url']]+' This event has been cancelled.',
+                     PAGES[DOP['url']]+' This event has been postponed.',
+                     schema(door,eventStatus='EventCancelled')+PAGES[DOP['url']],
                      schema(door)+PAGES[DOP['url']]+' This event has been cancelled.',
                      schema(door)+schema(door,eventStatus='EventCancelled')+PAGES[DOP['url']]):
             f,s,r=run([DOP],{DOP['url']:html},events=[row(DOP),row(door)])
@@ -178,6 +180,21 @@ class DiscoveryAuditTests(unittest.TestCase):
         self.assertFalse(matches(dict(old,time='16:30'),row(CHALET)))
         self.assertEqual(run([CHALET],{rev.CHALET_URL:PAGES[rev.CHALET_URL]})[2]['verified'],0)
         self.assertEqual(run([CHALET],dict(PAGES,**{rev.CHALET_DMO:PAGES[rev.CHALET_DMO].replace('2027','2028')}))[2]['verified'],0)
+
+    def test_chalet_shared_weekly_merge_corrects_both_orders_without_intake(self):
+        import tempfile
+        from scan import merge_weekly_scrub
+        for daily,weekly_row in ((row(CHECKIN),row(CHALET)),(row(CHALET),row(CHECKIN))):
+            with tempfile.TemporaryDirectory() as root:
+                path=Path(root)/'weekly_scrub.json'
+                path.write_text(json.dumps({'events':[weekly_row],'status':'complete'}))
+                events={daily['id']:daily.copy()}
+                merge_weekly_scrub(events,NOW,path,[daily,weekly_row])
+                self.assertEqual(len(events),1)
+                result=list(events.values())[0]
+                self.assertEqual(result['id'],daily['id'])
+                self.assertIn(weekly_row['id'],result['aliases'])
+                self.assertEqual((result['name'],result['time'],result['venue'],result['url']),(CHALET['name'],'17:00',CHALET['venue'],rev.CHALET_URL))
 
     def test_publication_quality_and_locality(self):
         base=row(MUSE)
