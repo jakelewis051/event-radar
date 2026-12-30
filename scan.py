@@ -116,10 +116,19 @@ def venue_identity(e):
     return name
 
 
+def folk_punk_alias(a, b):
+    # Reviewed Dec 29 performance; don't treat arbitrary two-word prefixes
+    # or simultaneous events at the same venue as interchangeable.
+    return (a['date']==b['date']=='2026-12-29' and a['time']==b['time']=='18:00'
+            and token(a['venue'])==token(b['venue'])=='leaddogbrewing'
+            and {token(a['name']),token(b['name'])} <=
+                {'folkpunk','folkpunknightwithlasttoleave'})
+
+
 def matches(a, b):
     if event_key(a)[1:3] != event_key(b)[1:3] or venue_identity(a) != venue_identity(b):
         return False
-    if token(a['name']) == token(b['name']):
+    if token(a['name']) == token(b['name']) or folk_punk_alias(a,b):
         return True
     # A shared calendar URL alone does not identify a performance.
     x, y = sorted((re.findall(r'\w+', e['name'].casefold()) for e in (a,b)), key=len)
@@ -135,6 +144,10 @@ def blocked_performance(e, blocked):
     key = event_key(e)
     if key in blocked:
         return True
+    if (e['date'],e['time'],token(e['venue']))==('2026-12-29','18:00','leaddogbrewing') and token(e['name']) in {'folkpunk','folkpunknightwithlasttoleave'}:
+        if any((n,d,t,v) in blocked for n in ('folkpunk','folkpunknightwithlasttoleave')
+               for d,t,v in [key[1:]]):
+            return True
     if venue_identity(e) != 'tahoedonnercrosscountrycenter':
         return False
     words = re.findall(r'\w+',e['name'].casefold())

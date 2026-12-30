@@ -7,6 +7,9 @@ on:
         description: Refresh weekly listings early
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths: [independent_leads.json]
   schedule:
     - cron: '15 13 * * *'
 
@@ -28,6 +31,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +58,7 @@ jobs:
           python discovery.py
           python storyteller.py
           FORCE_SCRUB="${{ inputs.force_scrub }}" python weekly_scrub.py
+          python independent_discovery.py
           python personality.py
           python strategist.py
           python photography.py
@@ -76,6 +82,9 @@ jobs:
           validate_publication(scrub, new)
           assert new['weekly_scrub']['status'] in ('complete','partial','failed')
           assert new['weekly_scrub']['scrub_date'] == scrub.get('scrub_date')
+          audit = new['independent_discovery']
+          assert audit['verified'] == audit['matched'] + audit['added']
+          assert audit['intake_sha256'] or audit['status'] == 'pending'
           assert 'explorer' in new
           assert 'investigator' in new
           assert 'ai_budget' in new
