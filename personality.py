@@ -8,13 +8,13 @@ CATS={'Outdoor adventures':'Outdoor','Interactive workshops':'Workshop','Undergr
 TITLE_CATEGORIES=[
     ('Trivia',r'\b(?:trivia|quiz(?: show| night)?|karaoke|bingo)\b'),
     ('Outdoor',r'\b(?:trail run|mountain challenge|snowshoe|guided hike|hiking|ski tour|mountain biking|snowboard clinic)\b'),
-    ('Workshop',r'\b(?:workshop|class|bachata|west coast swing|dance lesson|paint\s*&\s*sip|ceramics|hand building|printmaking|cookie decorating|photo walk|tufting)\b'),
+    ('Workshop',r'\b(?:workshop|class|bachata|west coast swing|dance lesson|paint\s*&\s*sip|ceramics|hand building|printmaking|cookie decorating|photo walk|tufting|acrylic pendants?)\b'),
     ('Games',r'\b(?:skate party|nye skate|roller skat|game night|board games|escape room)\b'),
     ('Film',r'\b(?:film screening|film festival|film premiere|documentary|mountain film)\b'),
     ('Comedy',r'\b(?:comedy|stand.up|improv)\b'),
     ('Art',r'\b(?:art in conversation|art walk|exhibition|gallery|art show|winter pull toys)\b'),
     ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|magic fusion|illusion spectacular|holiday show|circus|magique|alex ramon magic|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
-    ('Music',r'\b(?:rock anthems|she.rock|folk punk|punk|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
+    ('Music',r'\b(?:rock anthems|she.rock|folk punk|punk|live music|concert|band|jazz|quartet|quintet|recital|orchestra|ensemble|album release|the sponges|dopethrone|go 4 brrroque)\b'),
     ('Nightlife',r'\b(?:goth night|tiki trader|dance party|unholy night|house music|ritmo|the last dance|new year.s eve at dead ringer)\b'),
     ('Sports',r'\b(?:basketball|football|hockey)\b'),
     ('Culture',r'\b(?:festival|first friday)\b'),
@@ -34,7 +34,7 @@ def classify(title,desc,original):
     desc=re.sub(r'\b(?:world|first|top|high)[ -]class\b','',desc)
     for cat,pattern in TITLE_CATEGORIES:
         if cat in ('Outdoor','Workshop','Games','Film','Art','Trivia') and re.search(pattern,desc): return cat
-    if re.search(r'\b(?:live performance|performing live|live music|rock band|disc jockey|dj set)\b',desc): return 'Music'
+    if re.search(r'\b(?:live performance|performing live|live music|rock band|disc jockey|dj set|post.rock|local bands|live concert|brass quintet)\b',desc): return 'Music'
     return original or 'Other'
 
 def enrich(e,p):
