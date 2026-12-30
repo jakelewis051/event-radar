@@ -10,19 +10,19 @@
   ],
   "status": "complete",
   "attempt": {
-    "at": "2026-12-29T12:49:39.370984-08:00",
+    "at": "2026-12-29T16:37:01.329766-08:00",
     "coverage_version": 2,
-    "discoveries": 7,
-    "verified": 47,
+    "discoveries": 5,
+    "verified": 46,
     "overlap": {
-      "new": 7,
-      "daily_only": 34,
-      "prior_only": 0,
-      "daily_and_prior": 6
+      "new": 5,
+      "daily_only": 0,
+      "prior_only": 1,
+      "daily_and_prior": 40
     },
     "within_pass_duplicates": 7,
     "withdrawn_fresh": 0,
-    "retained": 0,
+    "retained": 6,
     "failures": 3,
     "checked": 55,
     "structured": 27,
@@ -51,11 +51,11 @@
     "calendars_reached": 20,
     "page_outcomes": {
       "no_event_data": 12,
-      "qualifying": 19,
+      "qualifying": 18,
       "links_only": 8,
       "fetch_or_parse_error": 3,
       "filtered": 8,
-      "unparsed": 5
+      "unparsed": 6
     },
     "rejected": {
       "weekday hours": 12,
@@ -65,14 +65,14 @@
       "online": 28,
       "missing venue": 15,
       "date window": 25,
-      "missing date or title": 3
+      "missing date or title": 4
     },
     "coverage": {
       "Music": 7,
       "Interactive": 7,
       "Comedy": 3,
       "Other": 11,
-      "Outdoor": 5,
+      "Outdoor": 4,
       "Workshops": 9,
       "Theater": 5
     },
@@ -209,7 +209,7 @@
       {
         "url": "https://www.nevadaart.org/calendar/",
         "kind": "calendar",
-        "detail_links": 25,
+        "detail_links": 28,
         "structured": 0,
         "html_listings": 0,
         "qualifying": 0,
@@ -426,7 +426,7 @@
         "outcome": "unparsed"
       },
       {
-        "url": "https://www.visittruckeetahoe.com/things-to-do/events/new-years-eve-guided-snowshoe-tour-at-tahoe-donner",
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/hands-on-cross-country-ski-wax-clinic-at-tahoe-donner",
         "kind": "detail",
         "structured": 0,
         "html_listings": 1,
@@ -468,7 +468,7 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.renopublicmarket.com/events/turned-up-tuesday-karaoke-at-rpm-2026-12-29-19-00",
+        "url": "https://www.renopublicmarket.com/events/thursday-night-dj-trivia-2027-01-07-19-00",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -524,14 +524,16 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.visittruckeetahoe.com/things-to-do/events/chalet-dinner-snowshoe-tour-at-alpine",
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/kids-ski-free-week-at-palisades-tahoe",
         "kind": "detail",
         "structured": 0,
         "html_listings": 1,
-        "qualifying": 1,
-        "assessed": 1,
-        "rejected": {},
-        "outcome": "qualifying"
+        "qualifying": 0,
+        "assessed": 0,
+        "rejected": {
+          "missing date or title": 1
+        },
+        "outcome": "unparsed"
       },
       {
         "url": "https://www.nevadaart.org/event/art-afternoon-workshop-and-social-for-seniors-183/",
@@ -554,7 +556,7 @@
         "outcome": "no_event_data"
       },
       {
-        "url": "https://hometownpost.events/reno/events/comedy-at-otc",
+        "url": "https://hometownpost.events/reno/events/level-1-intro-to-short-form-improv-comedy",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -564,7 +566,7 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.renopublicmarket.com/events/monday-night-dj-trivia-2027-01-04-19-00",
+        "url": "https://www.renopublicmarket.com/events/monday-night-dj-trivia-2027-01-11-19-00",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -618,7 +620,7 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.visittruckeetahoe.com/things-to-do/events/start-haus-free-ski-tuning-clinic-series",
+        "url": "https://www.visittruckeetahoe.com/things-to-do/events/new-years-eve-guided-snowshoe-tour-at-tahoe-donner",
         "kind": "detail",
         "structured": 0,
         "html_listings": 1,
@@ -648,7 +650,7 @@
         "outcome": "no_event_data"
       },
       {
-        "url": "https://hometownpost.events/reno/events/level-1-intro-to-short-form-improv-comedy",
+        "url": "https://hometownpost.events/reno/events/comedy-at-otc",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -658,7 +660,7 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.renopublicmarket.com/events/turned-up-tuesdays-karaoke-at-rpm-2027-01-05-19-00",
+        "url": "https://www.renopublicmarket.com/events/turned-up-tuesdays-karaoke-at-rpm-2027-01-12-19-00",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -668,7 +670,7 @@
         "outcome": "qualifying"
       },
       {
-        "url": "https://www.renopublicmarket.com/events/latin-social-an-evening-of-music-dance-24",
+        "url": "https://www.renopublicmarket.com/events/red-flannel-flashback-live-at-rpm-2",
         "kind": "detail",
         "structured": 1,
         "html_listings": 0,
@@ -700,7 +702,7 @@
       "region": "Reno",
       "description": "Folk punk night at Lead Dog Brewing in Reno with Last to Leave, Meta for the Metaphor, and Christian McNamara. Free admission, all ages, with a raffle and a chance to design the setlists. 6 to 9 PM.Hosted by Lead Dog Brewing in the Reno Brewery District.Price: FreeDetails and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/folk-punk-night-with-last-to-leave/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Taco + Trivia Tuesdays",
@@ -710,7 +712,7 @@
       "region": "Reno",
       "description": "Mary\\'s Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
       "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Turned Up Tuesday - Karaoke at RPM",
@@ -730,7 +732,7 @@
       "region": "Reno",
       "description": "Trivium Trivia with host Matt at Pigeon Head Brewery in Reno. Free to play. Top teams win bar tabs and packaged beer. Hosted by Pigeon Head Brewery in the Reno Brewery District. Price: Free Details and tickets: pigeonheadbrewery.com Also posted at instagram.com. \\n",
       "url": "https://renobrewerydistrict.com/event/trivia-night-at-pigeon-head-brewery-3-2/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Charity Trivia with Conor Mcquivey",
@@ -740,7 +742,7 @@
       "region": "Reno",
       "description": "Charity trivia night with Conor Mcquivey at Black Rabbit Mead Co. in Reno. Close out the year with friendly competition, raffles, and prizes, all in support of Eddy House. 7 PM.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Details and tickets: hometownpost.events \\n",
       "url": "https://renobrewerydistrict.com/event/charity-trivia-with-conor-mcquivey/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Comedy Night Open Mic at Abby’s Highway 40",
@@ -750,7 +752,7 @@
       "region": "Reno",
       "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "New Year’s Eve Guided Snowshoe Tour at Tahoe Donner",
@@ -760,7 +762,7 @@
       "region": "Truckee",
       "description": "Trade the usual New Year’s Eve crowds for a peaceful night in the snow during Tahoe Donner’s New Year’s Eve Guided Snowshoe Tour. Explore the Cross Country Ski Center trail system after dark, winding through snow-covered pine forests under the night sky. Along the way, enjoy views of the Tahoe Donner Downhill Ski Resort fireworks before continuing through the winter landscape to welcome the new ye",
       "url": "https://www.visittruckeetahoe.com/things-to-do/events/new-years-eve-guided-snowshoe-tour-at-tahoe-donner",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "NYE Anarchy",
@@ -770,7 +772,7 @@
       "region": "Reno",
       "description": "NYE Anarchy at Black Rabbit Mead Co. in Reno, presented with Reno Punk Rock Flea Market, with Sparkle Pony, Treedom, and Gülb. Doors 6 PM, music 6:30 PM. All ages. $5 presale, $10 at the door.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: $5Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/nye-anarchy/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "New Year’s Eve at The Jesse",
@@ -780,7 +782,7 @@
       "region": "Reno",
       "description": "New Year\\'s Eve at The Jesse in Reno. Dinner reservations are sold out, and the bar is open for walk-ins with live guitar and saxophone. Sax joins at 10 PM, and the bar stays open late.Hosted by The Jesse Hotel & Bar in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/new-years-eve-at-the-jesse/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "DJ Trivia at Lead Dog Brewing",
@@ -790,7 +792,7 @@
       "region": "Reno",
       "description": "Hosted DJ Trivia night at Lead Dog Brewing\\'s downtown taproom on East 4th in Reno. Bring a team.Hosted by Lead Dog Brewing in the Reno Brewery District.Details and tickets: leaddogbrewing.com \\n",
       "url": "https://renobrewerydistrict.com/event/dj-trivia-at-lead-dog-brewing-9/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Adult Paint & Sip | Moon Sliver",
@@ -800,7 +802,7 @@
       "region": "Carson City",
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270101-ps-moon-sliver/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Chalet Dinner + Snowshoe Tour at Alpine",
@@ -840,7 +842,7 @@
       "region": "CARSON CITY",
       "description": "Buy Tickets! 6-Week Ceramics Class | All Levels Welcome Discover the endless possibilities of clay in this six-week, hands-on hand building course. Whether you’re brand new to ceramics or looking to expand your creative skills, this class will guide you through the foundations of hand building while encouraging you to explore your own artistic voice. […] \\n",
       "url": "https://breweryarts.org/event/20270104-artistic-expression-ceramics/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "MFA-IA Visiting Artist Lecture Series: tamara saurez porras",
@@ -850,7 +852,7 @@
       "region": "Incline Village",
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! tamara suarez porras (they/she) is an artist, writer, and educator from (south) Brooklyn, NY, and based in the San Francisco Bay Area, working across photography, filmmaking, and writing. tamara examines dynamics of seeing, remembering, forgetting, and how photography at",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tamara-saurez-porras",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Monday Night DJ Trivia!",
@@ -870,7 +872,7 @@
       "region": "Reno",
       "description": "In 8 weekly sessions, students learn short improvised scenes and games while exploring character, object work and environment.",
       "url": "https://hometownpost.events/reno/events/level-1-intro-to-short-form-improv-comedy",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Art with Dana Childs | Acrylic Pendants",
@@ -880,7 +882,7 @@
       "region": "Carson City",
       "description": "Register Here! Wearable Art – Three Pendants, Endless Possibilities! A little paint, a splash of color, and a whole lot of personality! Who says your artwork has to hang on a wall? Why not wear it? Join us for a fabulously fun creative adventure where you\\'ll design and paint three one-of-a- kind pendants that are […] \\n",
       "url": "https://breweryarts.org/event/20270105-acrylic-pendant/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Turned Up Tuesdays - Karaoke at RPM",
@@ -900,7 +902,7 @@
       "region": "CARSON CITY",
       "description": "Register Here! Discover the art of wheel throwing and experience the transformation of a simple ball of clay into a beautiful, functional work of art. This six-week, hands-on ceramics course introduces students to the fundamentals of pottery on the wheel while encouraging creativity, experimentation, and personal expression. Students will learn the essential techniques of preparing […] \\n",
       "url": "https://breweryarts.org/event/20270106-intro-to-wheel-throwing/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "MFA-IA Visiting Artist Lecture Series: Krystal Ramirez",
@@ -910,7 +912,7 @@
       "region": "Incline Village",
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! Krystal Ramirez is an artist based in Las Vegas, Nevada, who specializes in sculpture, photography, installation, and fiber arts. She earned her Bachelor of Fine Arts (BFA) in photography from the University of Nevada, Las Vegas, and a Master of Fine Arts (MFA) in Art Pr",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-krystal-ramirez",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Open Mic Night",
@@ -920,7 +922,17 @@
       "region": "Reno",
       "description": "These nights welcome musicians, performers, poets, and writers – whatever you’re into, we’re into! The only ‘rules’ are: you have to be over 18 years old, your performance has to […] \\n",
       "url": "https://hollandreno.org/events/open-mic-jan27/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
+    },
+    {
+      "name": "Thursday Night DJ Trivia!",
+      "date": "2027-01-07",
+      "time": "19:00",
+      "venue": "Reno Public Market",
+      "region": "Reno",
+      "description": "See source for details.",
+      "url": "https://www.renopublicmarket.com/events/thursday-night-dj-trivia-2027-01-07-19-00",
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Adult Paint & Sip | Pinecones Hanging",
@@ -930,7 +942,7 @@
       "region": "Carson City",
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270108-ps-pinecones-hanging/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Screenshot, Frank Futility, Rotten Heights, Cat Warriors (solo)",
@@ -940,7 +952,7 @@
       "region": "Reno",
       "description": "Screenshot, pdx post rock. With locals Frank Futility, Rotten Heights, and Cat Warriors (solo). ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/screenshot/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Blues Cruz Challenge",
@@ -950,7 +962,7 @@
       "region": "Reno",
       "description": "January 9th – For kids 13 and under | Part of Kids Fest Weekend HOW TO CRUZ Hey kids! There are 14 blue runs at Mt. Rose. How many can you check off? Grab a card, ski or ride the blues, and mark each one as you go. Do just one and you get a ... Read more \\n",
       "url": "https://skirose.com/rose-events/blues-cruz-challenge/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "German Biergarten",
@@ -960,7 +972,7 @@
       "region": "Reno",
       "description": "Saturday Jan. 9th | 10:30am – 3pm Winters Creek Lodge Brats, Beer, and German Cheer Challenge your friends to the Stein Holding Contest! \\n",
       "url": "https://skirose.com/rose-events/german-biergarten/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Cabin Fever 2027",
@@ -970,7 +982,7 @@
       "region": "Reno",
       "description": "Cabin Fever makes it\\'s chilling return, featuring your favorite local bands across two stages, from chill rock n roll, to ice cold electronic, to bone-chilling hardcore, we\\'ll have a little […] \\n",
       "url": "https://hollandreno.org/events/cabin-fever/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "MFA-IA Visiting Artist Lecture Series: Tariku Shiferaw",
@@ -980,7 +992,27 @@
       "region": "Incline Village",
       "description": "The Low Residency MFA-IA program at UNR Lake Tahoe with The Lilley Museum are proud to support artist Tariku Shiferaw in his upcoming lecture at Prim Library. Tariku Shiferaw (b. Addis Ababa, Ethiopia) is a New York-based artist who explores the concept of ‘mark-making’ to address the physical, social, and political spaces of art and societal constructs. A select list of institutions where Shifera",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tariku-shiferaw",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
+    },
+    {
+      "name": "Monday Night DJ Trivia!",
+      "date": "2027-01-11",
+      "time": "19:00",
+      "venue": "Reno Public Market",
+      "region": "Reno",
+      "description": "Trivia Night in Reno, Nevada",
+      "url": "https://www.renopublicmarket.com/events/monday-night-dj-trivia-2027-01-11-19-00",
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
+    },
+    {
+      "name": "Turned Up Tuesdays - Karaoke at RPM",
+      "date": "2027-01-12",
+      "time": "19:00",
+      "venue": "Reno Public Market",
+      "region": "Reno",
+      "description": "Karaoke in Reno, Nevada",
+      "url": "https://www.renopublicmarket.com/events/turned-up-tuesdays-karaoke-at-rpm-2027-01-12-19-00",
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Researcher - Clinician Networking Series",
@@ -990,7 +1022,7 @@
       "region": "Reno",
       "description": "Researcher - Clinician Networking Series: Connecting Researchers and Clinicians Connect, Collaborate & Explore Wednesday, January 13, 2027 | 5:30–7:00 p.m. | The Brewer’s CabinetJoin us for an evening bringing together biomedical researchers, clinician investigators, and clinicians interested in research to build connections, explore collaborative opportunities, and learn about available research ",
       "url": "https://events.unr.edu/event/researcher-clinician-networking-series",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Art with Dana Childs | Winter Sunset",
@@ -1000,7 +1032,7 @@
       "region": "Carson City",
       "description": "Register Here! Landscape Studies in Watercolor – Brilliant Color & Shadow Who says winter has to be gray and gloomy? Let\\'s set the sky on fire—with watercolor, of course! Join professional watercolor artist Dana Childs for a colorful creative adventure as we explore the breathtaking beauty of a winter sunset. Imagine brilliant golden hues, fiery […] \\n",
       "url": "https://breweryarts.org/event/20270113-winter-sunset/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "6RAV3YAR9, Trapboi Alejandro, TRVSHBXVT, foxparkk, AWESOMEFACEXD, $PACE-FUNERAL",
@@ -1010,7 +1042,7 @@
       "region": "Reno",
       "description": "ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/6rav3yar9/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Adult Paint & Sip | Snow Owl",
@@ -1020,7 +1052,7 @@
       "region": "Carson City",
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270115-ps-snow-owl/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Hand Building/Sculpture Workshop with Debbie Corona | 6 Week Series | Beginning Saturday, January 16th 2027",
@@ -1030,7 +1062,27 @@
       "region": "CARSON CITY",
       "description": "Register Here! You’ve seen the clay class listed and you’ve hesitated, still not sure it’s for you, and here we are again. It’s calling to your inner creative to come explore the amazing world of clay and hand building. No experience necessary and if you have some great even if it’s been years since you […] \\n",
       "url": "https://breweryarts.org/event/20270116-hand-building-sculpture/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
+    },
+    {
+      "name": "Hands-On Cross Country Ski Wax Clinic at Tahoe Donner",
+      "date": "2027-01-16",
+      "time": "15:00",
+      "venue": "Tahoe Donner Cross Country Center",
+      "region": "Truckee",
+      "description": "Get more out of your time on the trails by learning the art of ski waxing. Join waxing expert Roger Chaney for a hands-on indoor clinic covering the techniques and basics of glide waxing your cross-country skis. Bring a pair of your own skis to wax during the clinic and take home practical skills to keep your skis gliding smoothly throughout the winter. 2026/27 Clinic Dates Sunday, December 27, 20",
+      "url": "https://www.visittruckeetahoe.com/things-to-do/events/hands-on-cross-country-ski-wax-clinic-at-tahoe-donner",
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
+    },
+    {
+      "name": "Red Flannel Flashback LIVE at RPM",
+      "date": "2027-01-16",
+      "time": "19:00",
+      "venue": "Reno Public Market",
+      "region": "Reno",
+      "description": "See source for details.",
+      "url": "https://www.renopublicmarket.com/events/red-flannel-flashback-live-at-rpm-2",
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Comedy at OTC",
@@ -1040,7 +1092,7 @@
       "region": "Reno",
       "description": "Get ready to laugh your socks off with some killer stand-up and good vibes at COMEDY AT OTC!",
       "url": "https://hometownpost.events/reno/events/comedy-at-otc",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "January Photo Walk",
@@ -1050,7 +1102,7 @@
       "region": "Reno",
       "description": "Join us for the January Photo Walk with Dia Dorado and Tyreek Hitt! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with […] \\n",
       "url": "https://hollandreno.org/events/january-photo-walk/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Adult Paint & Sip | Spirit Stag",
@@ -1060,7 +1112,7 @@
       "region": "Carson City",
       "description": "Register Here! Enjoy a fun and easy acrylic painting class as you follow along with instructor Debbie Corona in a relaxed and friendly atmosphere. Includes two complimentary beverages and all materials. Please arrive through 2nd St entrance. Registration is $45. \\n",
       "url": "https://breweryarts.org/event/20270122-ps-spirit-stag/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Moonriver Theater Company presents: The Women in Theatre Project",
@@ -1070,7 +1122,7 @@
       "region": "Carson City",
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270122-moonriver-women-in-theatre/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Safety Awareness Day",
@@ -1080,7 +1132,7 @@
       "region": "Reno",
       "description": "Ski California – Safety Awareness Day This Day is designed to highlight all aspects winter ski & snowboard safety to all ages and users of the mountains. \\n",
       "url": "https://skirose.com/rose-events/safety-awareness-day/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Moonriver Theater Company presents: The Women in Theatre Project",
@@ -1090,7 +1142,7 @@
       "region": "Carson City",
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270123-moonriver-women/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Art with Dana Childs | Abstract Watercolor Workshop",
@@ -1100,7 +1152,7 @@
       "region": "Carson City",
       "description": "Register Here! 🌈 Calling All Creative Rebels, Budding Picassos & Watercolor Adventurers! Ever looked at an abstract painting and thought, \"Heck, I could do THAT!\"? Well, grab your paintbrush, Picasso, because we\\'re about to find out! 😂 Welcome to the wonderful, wacky, and surprisingly sophisticated world of ABSTRACT WATERCOLOR, where trees don\\'t have to be […] \\n",
       "url": "https://breweryarts.org/event/20270123-abstract-watercolors/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Welcome to the Paradox: Thrashmob Z, young arima, Jay-Heem + Banquon, Sequoyah Fox",
@@ -1110,7 +1162,7 @@
       "region": "Reno",
       "description": "Biggest Little Bands presents a rap and R&B showcase, bringing together incredible talent from Reno\\'s local music scene, including Thrashmob Z, young arima, and Sequoyah Fox, alongside two Maryland artists, […] \\n",
       "url": "https://hollandreno.org/events/paradox/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Moonriver Theater Company presents: The Women in Theatre Project",
@@ -1120,7 +1172,7 @@
       "region": "Carson City",
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270123-moonriver-women-in-theatre-2/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Critters and Creations: Barn and Coop Expo",
@@ -1130,7 +1182,7 @@
       "region": "Gardnerville",
       "description": "Small animal and static 4-H open show in Douglas County.",
       "url": "https://events.unr.edu/event/critters-and-creations-barn-and-coop-expo",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Moonriver Theater Company presents: The Women in Theatre Project",
@@ -1140,7 +1192,7 @@
       "region": "Carson City",
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270124-moonriver-women-in-theatre/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Moonriver Theater Company presents: The Women in Theatre Project",
@@ -1150,7 +1202,7 @@
       "region": "Carson City",
       "description": "Buy Tickets! Book, Music and Lyrics by Jen Coogan When composer Jen Coogan loses her father and starts questioning the artist’s life she’s chosen, she reaches out to her heroes. What begins as a moonshot project - interviewing eight groundbreaking women working in theatre - turns into an unexpected lifeline. From Broadway historian to a […] \\n",
       "url": "https://breweryarts.org/event/20270124-moonriver-women-in-theatre-2/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
       "name": "Tax Workshop for Artists & Creatives",
@@ -1160,7 +1212,7 @@
       "region": "Reno",
       "description": "Demystify your taxes get organized for the upcoming filing season! This workshop is led by local tax professional Adela Quiroz of AQP Mobile Tax and includes a presentation focusing on key […] \\n",
       "url": "https://hollandreno.org/events/tax-workshop/",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
+      "checked_at": "2026-12-29T16:37:01.329766-08:00"
     }
   ]
 }
