@@ -13,7 +13,7 @@ TITLE_CATEGORIES=[
     ('Film',r'\b(?:film screening|film festival|film premiere|documentary|mountain film)\b'),
     ('Comedy',r'\b(?:comedy|stand.up|improv)\b'),
     ('Art',r'\b(?:art in conversation|art walk|exhibition|gallery|art show|winter pull toys)\b'),
-    ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|magic fusion|illusion spectacular|magique|alex ramon magic|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
+    ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|magic fusion|illusion spectacular|holiday show|circus|magique|alex ramon magic|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
     ('Music',r'\b(?:rock anthems|she.rock|folk punk|punk|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
     ('Nightlife',r'\b(?:goth night|tiki trader|dance party|unholy night|house music|ritmo|the last dance|new year.s eve at dead ringer)\b'),
     ('Sports',r'\b(?:basketball|football|hockey)\b'),
@@ -24,14 +24,21 @@ PRIMARY_INTEREST={'Outdoor':'Outdoor adventures','Workshop':'Interactive worksho
 def classify(title,desc,original):
     for cat,pattern in TITLE_CATEGORIES:
         if re.search(pattern,title): return cat
+    # Dated production/participation evidence is more probative than incidental
+    # "world-class" language in a stage show's marketing description.
+    if re.search(r'\b(?:theatrical (?:adventure|production|performance)|circus performers|grand illusion performance)\b',desc):
+        return 'Theater'
+    if re.search(r'\bpainting\b',desc) and re.search(r'\b(?:artist|instructor) will guide you\b|\bpainting experience (?:needed|required)\b',desc):
+        return 'Workshop'
     # Description fallback deliberately excludes incidental venue/music words.
+    desc=re.sub(r'\b(?:world|first|top|high)[ -]class\b','',desc)
     for cat,pattern in TITLE_CATEGORIES:
         if cat in ('Outdoor','Workshop','Games','Film','Art','Trivia') and re.search(pattern,desc): return cat
     if re.search(r'\b(?:live performance|performing live|live music|rock band|disc jockey|dj set)\b',desc): return 'Music'
     return original or 'Other'
 
 def enrich(e,p):
-    title=e.get('name','').lower(); desc=e.get('description','').lower(); s=title+' '+desc
+    title=e.get('name','').lower(); desc=e.get('description','').lower(); s=re.sub(r'\b(?:world|first|top|high)[ -]class\b','',title+' '+desc)
     primary=classify(title,desc,e.get('category','Other'))
     matches=[k for k,r in RULES if re.search(r,s)]
     if re.search(r'\bday hike\b',title) and re.search(r'punk|band|music',s):
@@ -63,7 +70,7 @@ def enrich(e,p):
     if primary=='Art':
         matches=[k for k in matches if k!='Comedy & storytelling']
     if primary in PRIMARY_INTEREST: matches.append(PRIMARY_INTEREST[primary])
-    if primary=='Theater' and re.search(r'(?:magique|magic show|magic fusion|illusion spectacular|alex ramon magic)', title):
+    if primary=='Theater' and re.search(r'\b(?:magique|magic show|magic fusion|illusion spectacular|alex ramon magic)\b', title):
         matches.append('Unusual experiences')
     if primary in ('Games','Trivia','Film'): matches.append('Interactive workshops' if primary=='Games' else 'Cultural festivals' if primary=='Film' else 'Trivia & karaoke')
     if routine: matches=[]

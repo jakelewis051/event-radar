@@ -98,7 +98,7 @@ def parse_lead(x, now):
         return None,'invalid date or URL'
     if dt.strftime('%Y-%m-%d %H:%M') != x['date']+' '+x['time']:
         return None,'invalid date or URL'
-    if x['region'].casefold() not in REGIONS:
+    if x['region'].casefold() not in CITY_STATE:
         return None,'outside locality'
     if dt<=now or dt.date()>now.date()+timedelta(days=30):
         return None,'outside window'
@@ -267,12 +267,13 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                         html=read(url); withdrawn=[]; diagnostics={}
                         rows,_=listings(html,url,now,withdrawn,diagnostics)
                         cache[url]=(html,rows,withdrawn,diagnostics,None)
-                    except (OSError,ValueError,TypeError,RuntimeError) as exc:
+                    except Exception as exc:  # isolate a failed source, not the full feed
                         cache[url]=('',[],[],{},type(exc).__name__)
                 html,rows,withdrawn,diagnostics,error=cache[url]
                 blocked.update(tuple(k) for k in withdrawn)
                 if error:
                     reason='source fetch failed'
+                    outcome['failure_type']=error
                     retry_leads.append(lead)
                 elif blocked_performance(lead,blocked):
                     reason='withdrawn source event'
@@ -282,8 +283,14 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                     row=candidates[0] if len(candidates)==1 else None
                     if not row and not candidates and not withdrawn and not diagnostics.get('rejected',{}).get('status'):
                         row=magique_listing(html,lead,now) or gsr_listing(html,lead,now)
-                        if not row and not rows and not diagnostics.get('structured') and not diagnostics.get('html_listings'):
+                        # Incomplete schema.org metadata (e.g., missing venue
+                        # or city) is not contradictory evidence. A live exact
+                        # event-detail quote can repair it. Never override a
+                        # valid but different performance or a status/date conflict.
+                        conflicting={'status','date window','weekday hours','outside locality','outside region','online'}
+                        if not row and not rows and not (conflicting & set(diagnostics.get('rejected',{}))):
                             row=text_fallback(html,lead,now)
+
                     if row and not blocked_performance(row,blocked):
                         row.update(independent_discovery=True,source=url,url=url,
                                    verification='Independent search; live source evidence matched; recheck organizer')
@@ -294,6 +301,7 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                             verified.append(row)
                     else:
                         reason='no matching dated evidence'
+                        outcome['extraction']=diagnostics
         if reason:
             rejects[reason]+=1
             outcome['state']=reason
