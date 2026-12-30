@@ -2,6 +2,12 @@
   "scrub_date": "2026-12-29",
   "withdrawn": [
     [
+      "newyearseveguidedsnowshoetour",
+      "2026-12-31",
+      "17:30",
+      "crosscountryskicenter"
+    ],
+    [
       "tikitraderthursdays",
       "2026-12-31",
       "20:00",
@@ -695,36 +701,6 @@
   },
   "events": [
     {
-      "name": "Folk Punk Night with Last to Leave",
-      "date": "2026-12-29",
-      "time": "18:00",
-      "venue": "Lead Dog Brewing",
-      "region": "Reno",
-      "description": "Folk punk night at Lead Dog Brewing in Reno with Last to Leave, Meta for the Metaphor, and Christian McNamara. Free admission, all ages, with a raffle and a chance to design the setlists. 6 to 9 PM.Hosted by Lead Dog Brewing in the Reno Brewery District.Price: FreeDetails and tickets: www.instagram.com \\n",
-      "url": "https://renobrewerydistrict.com/event/folk-punk-night-with-last-to-leave/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00"
-    },
-    {
-      "name": "Taco + Trivia Tuesdays",
-      "date": "2026-12-29",
-      "time": "19:00",
-      "venue": "Black Rabbit Mead Company",
-      "region": "Reno",
-      "description": "Mary\\'s Tacos El Llano street food plus DJ Trivia at Black Rabbit Mead Co. in Reno, with Tuesday drink specials. All ages, no cover.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: FreeDetails and tickets: hometownpost.events \\n",
-      "url": "https://renobrewerydistrict.com/event/taco-trivia-tuesdays-4/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00"
-    },
-    {
-      "name": "Turned Up Tuesday - Karaoke at RPM",
-      "date": "2026-12-29",
-      "time": "19:00",
-      "venue": "Reno Public Market",
-      "region": "Reno",
-      "description": "Karaoke in Reno, Nevada",
-      "url": "https://www.renopublicmarket.com/events/turned-up-tuesday-karaoke-at-rpm-2026-12-29-19-00",
-      "checked_at": "2026-12-29T12:49:39.370984-08:00"
-    },
-    {
       "name": "Trivia Night at Pigeon Head Brewery",
       "date": "2026-12-30",
       "time": "18:00",
@@ -752,16 +728,6 @@
       "region": "Reno",
       "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00"
-    },
-    {
-      "name": "New Year’s Eve Guided Snowshoe Tour at Tahoe Donner",
-      "date": "2026-12-31",
-      "time": "17:30",
-      "venue": "Tahoe Donner Cross Country Center",
-      "region": "Truckee",
-      "description": "Trade the usual New Year’s Eve crowds for a peaceful night in the snow during Tahoe Donner’s New Year’s Eve Guided Snowshoe Tour. Explore the Cross Country Ski Center trail system after dark, winding through snow-covered pine forests under the night sky. Along the way, enjoy views of the Tahoe Donner Downhill Ski Resort fireworks before continuing through the winter landscape to welcome the new ye",
-      "url": "https://www.visittruckeetahoe.com/things-to-do/events/new-years-eve-guided-snowshoe-tour-at-tahoe-donner",
       "checked_at": "2026-12-29T16:37:01.329766-08:00"
     },
     {
