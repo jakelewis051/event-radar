@@ -261,7 +261,10 @@ def reconcile_records(items, extra, html='', url=''):
         if url and host(url)=='lastchancepresents.com':
             items=[r for r in items if re.search('cancel|postpon|reschedul|movedonline',str(r.get('eventStatus')),re.I)]
         return items,0
-    if not items: return extra,len(extra)
+    if not items:
+        # Visible-only promoter pages must retire both identities too.
+        door_withdrawals=[dict(a,startDate=a['_door_start']) for a in extra if a.get('_door_start') and a['_door_start']!=a['startDate'] and re.search('cancel|postpon|movedonline',str(a.get('eventStatus')),re.I)]
+        return extra+door_withdrawals,len(extra)
     out=list(items); repaired=0; contradicted=set(); extra_withdrawals=[]
     for a in extra:
         same=[i for i,r in enumerate(items) if compatible(r,a)]
