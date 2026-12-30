@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:52:03.980142-08:00",
+  "generated_at": "2026-12-30T12:14:39.832414-08:00",
   "events": [
     {
       "id": "e74bc155361dc819e7493592",
@@ -15,7 +15,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-30T08:52:19.918671-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Chris Costa — December 30, 2026 at 06:30 PM — Midtown Spirits Wine & Bites — Reno",
@@ -52,8 +52,8 @@
       "description": "Let\\'s raise a glass to a fabulous year ahead! Join us for a fun and festive painting featuring a sparkling champagne flute surrounded by beautiful golden lights. Our artist will guide you step-by-step as you create this dazzling masterpiece, perfect for ringing in the New Year! Grab your friends, sip something bubbly, and let\\'s celebrate with a little creativity. No painting experience needed!\\n",
       "url": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/",
       "source": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/",
-      "checked_at": "2026-12-30T07:40:38.801636-08:00",
-      "verification": "stale; independent source recheck failed",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Reno NV 89502",
       "independent_discovery": true,
       "story": {
@@ -93,7 +93,7 @@
       "description": "This holiday season, saddle up for Cowboy Christmas, an all-new theatrical adventure at Grand Sierra Resort! When Santa unexpectedly crash-lands at Dusty’s Grand Sierra Ranch, the whimsical singing cowboy and his colorful friends must work together to get Christmas back on track. Filled with country-western charm, whimsical comedy, world-class circus performers, dynamic singers and dancers, and br",
       "url": "https://www.grandsierraresort.com/entertainment/concerts-and-shows/cowboy-christmas",
       "source": "https://www.grandsierraresort.com/entertainment/concerts-and-shows/cowboy-christmas",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Reno NV 89595",
       "independent_discovery": true,
@@ -136,7 +136,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-30T08:52:19.918671-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "RITMO: El Último Baile at Jupiter Red — December 30, 2026 at 07:00 PM — Jupiter Red — Reno",
@@ -176,7 +176,7 @@
       "url": "https://hometownpost.events/",
       "source": "https://hometownpost.events/",
       "checked_at": "2026-12-30T08:52:19.918671-08:00",
-      "verification": "AI extracted; source quote matched; recheck organizer",
+      "verification": "stale; recheck source",
       "address": "Reno",
       "story": {
         "summary": "Reno Swing — December 30, 2026 at 07:00 PM — American Legion Hall — Reno",
@@ -213,7 +213,7 @@
       "description": "Alex Ramon Magic Returns to Harrah\\'s Lake Tahoe, with shows Tuesday–Saturday! Over 1,000 five-star reviews. Starring Alex and MJ the Magic Doxie, the first and only dog ever to fool […] \\n",
       "url": "https://visitlaketahoe.com/event/master-of-illusion-alex-ramon-magic-show-at-harrahs-lake-tahoe/2026-12-30/",
       "source": "https://visitlaketahoe.com/event/master-of-illusion-alex-ramon-magic-show-at-harrahs-lake-tahoe/2026-12-30/",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; alternate live source evidence matched; recheck organizer",
       "address": "Stateline NV 89449",
       "independent_discovery": true,
@@ -255,7 +255,7 @@
       "description": "Comedy Night Open Mic at Abby\\'s Highway 40 in Reno, hosted by Jackie Gordon. Wednesdays at 8 PM, with signups at 7:30 PM.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -299,7 +299,7 @@
       "description": "Live theatrical grand illusion performance at the Nugget.",
       "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december",
       "source": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Sparks NV ",
       "independent_discovery": true,
@@ -341,7 +341,7 @@
       "description": "NYE Anarchy at Black Rabbit Mead Co. in Reno, presented with Reno Punk Rock Flea Market, with Sparkle Pony, Treedom, and Gülb. Doors 6 PM, music 6:30 PM. All ages. $5 presale, $10 at the door.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: $5Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/nye-anarchy/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -383,7 +383,7 @@
       "description": "New Year\\'s Eve at The Jesse in Reno. Dinner reservations are sold out, and the bar is open for walk-ins with live guitar and saxophone. Sax joins at 10 PM, and the bar stays open late.Hosted by The Jesse Hotel & Bar in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/new-years-eve-at-the-jesse/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -425,7 +425,7 @@
       "description": "All ages New Year\\'s Eve skate party at Roller Kingdom in Reno, 7:30 PM to 12:30 AM, with a balloon drop at midnight. $20 per person, skate or blade rental included.Hosted by Roller Kingdom in the Reno Brewery District.Price: $20 per personDetails and tickets: hometownpost.events \\n",
       "url": "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -466,7 +466,7 @@
       "description": "Live theatrical grand illusion performance at the Nugget.",
       "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december",
       "source": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Sparks NV ",
       "independent_discovery": true,
@@ -548,7 +548,7 @@
       "description": "New Year\\'s Eve bash at Abby\\'s Highway 40 in Reno, with karaoke hosted by the John and Rylee Show starting at 8 PM, special cocktails, and a toast at midnight. 21 and over, no cover.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Price: FreeDetails and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/new-years-eve-bash-at-abbys-highway-40/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -580,6 +580,47 @@
       }
     },
     {
+      "id": "6390dab7ea4b843f9f753cd2",
+      "name": "New Year’s Eve Party with Charity Kiss, No One Good, and Next Question",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "venue": "Midnight Coffee Roasting",
+      "region": "Reno",
+      "category": "Music",
+      "rating": 1,
+      "side": false,
+      "description": "Join us on 12/31/26 for our first ever New Years Eve Party with local artists and friends Charity Kiss, No One Good, and Next Question! Doors open at 8pm, Music […]",
+      "url": "https://midnightcoffeeroasting.com/event/nye/",
+      "source": "https://midnightcoffeeroasting.com/event/nye/",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV 89502",
+      "independent_discovery": true,
+      "story": {
+        "summary": "Join us on 12/31/26 for our first ever New Years Eve Party with local artists and friends Charity Kiss, No One Good, and Next Question! Doors open at 8pm, Music […]",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 58,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 85,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Local live music"
+        ],
+        "why": "Matched: Local live music",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
+    },
+    {
       "id": "03e8aca4e6bc8e71a542b98f",
       "name": "Haus of Vertigo New Year’s Eve Drag Show",
       "date": "2026-12-31",
@@ -592,7 +633,7 @@
       "description": "Haus of Vertigo leads a New Year\\'s Eve drag show at Black Rabbit Mead Co. in Reno, 9 PM to late. 21 and over. An all-night bundle with NYE Anarchy is $40 presale or $50 at the door.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
       "url": "https://renobrewerydistrict.com/event/haus-of-vertigo-new-years-eve-drag-show/",
       "source": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89512",
       "story": {
@@ -807,7 +848,6 @@
       "aliases": [
         "cfb8fcbae2fdd65caebcff54"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -825,7 +865,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "ffdd947a05485cc040990c43",
@@ -840,8 +881,8 @@
       "description": "Petals and Possibilities New Year Yoga Flow and Pressed Flower Intention Journal Workshop Saturday, January 2, 2027 10:00 AM 12:00 PM Awesome Blossom Floral Design 542 Plumas Street Reno, Nevada, 89509 United States",
       "url": "https://www.awesomeblossomfloraldesign.com/workshops/petals-and-possibilities",
       "source": "https://www.awesomeblossomfloraldesign.com/workshops/petals-and-possibilities",
-      "checked_at": "2026-12-30T07:40:38.801636-08:00",
-      "verification": "stale; independent source recheck failed",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Reno",
       "independent_discovery": true,
       "story": {
@@ -881,7 +922,7 @@
       "description": "Nevada Wolf Pack Women's Basketball takes on Wyoming in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-wyoming",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -964,7 +1005,7 @@
       "description": "Brass quintet and organ concert",
       "url": "https://givebutter.com/1227-a-warm-winter-welcome-st-johns-reno",
       "source": "https://givebutter.com/1227-a-warm-winter-welcome-st-johns-reno",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Reno NV ",
       "independent_discovery": true,
@@ -1300,7 +1341,6 @@
       "aliases": [
         "21e602cf8fdf0ac0998ba1e4"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -1318,7 +1358,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "88c250e261a3a4dea3cae42e",
@@ -1333,7 +1374,7 @@
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! tamara suarez porras (they/she) is an artist, writer, and educator from (south) Brooklyn, NY, and based in the San Francisco Bay Area, working across photography, filmmaking, and writing. tamara examines dynamics of seeing, remembering, forgetting, and how photography at",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tamara-saurez-porras",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1404,7 +1445,7 @@
       "image_source": "event JSON-LD"
     },
     {
-      "id": "70a6bebb8c6aab194fd44e27",
+      "id": "819c5a68e678730e062a8062",
       "name": "Art with Dana Childs | Acrylic Pendants",
       "date": "2027-01-05",
       "time": "18:15",
@@ -1416,19 +1457,18 @@
       "description": "Register Here! Wearable Art – Three Pendants, Endless Possibilities! A little paint, a splash of color, and a whole lot of personality! Who says your artwork has to hang on a wall? Why not wear it? Join us for a fabulously fun creative adventure where you\\'ll design and paint three one-of-a- kind pendants that are […] \\n",
       "url": "https://breweryarts.org/event/20270105-acrylic-pendant/",
       "source": "https://breweryarts.org/event/20270105-acrylic-pendant/",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
-      "verification": "Independent search; live source evidence matched; recheck organizer",
-      "address": "Carson City NV 89703",
+      "checked_at": "2026-12-30T08:54:51.884040-08:00",
+      "verification": "Weekly scrub dated listing · recheck organizer",
+      "address": "Carson City",
+      "weekly_scrub": true,
+      "aliases": [
+        "70a6bebb8c6aab194fd44e27"
+      ],
       "story": {
         "summary": "Register Here! Wearable Art – Three Pendants, Endless Possibilities! A little paint, a splash of color, and a whole lot of personality! Who says your artwork has to hang on a wall? Why not wear it? Join us for a fabulously fun creative adventure where you\\'ll design and paint three one-of-a- kind pendants that are […] \\n",
         "why": "",
         "quality": "source-based"
       },
-      "aliases": [
-        "819c5a68e678730e062a8062"
-      ],
-      "weekly_scrub": true,
-      "independent_discovery": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -1461,7 +1501,7 @@
       "description": "Nevada Wolf Pack Women's Basketball takes on Air Force in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-air-force",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -1503,7 +1543,7 @@
       "description": "We are welcoming 2027 with the upcoming Low Residency MFA-IA Artist Lecture Series. Please join us on the UNR Lake Tahoe Campus! Krystal Ramirez is an artist based in Las Vegas, Nevada, who specializes in sculpture, photography, installation, and fiber arts. She earned her Bachelor of Fine Arts (BFA) in photography from the University of Nevada, Las Vegas, and a Master of Fine Arts (MFA) in Art Pr",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-krystal-ramirez",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1544,7 +1584,7 @@
       "description": "These nights welcome musicians, performers, poets, and writers – whatever you’re into, we’re into! The only ‘rules’ are: you have to be over 18 years old, your performance has to […] \\n",
       "url": "https://hollandreno.org/events/open-mic-jan27/",
       "source": "https://hollandreno.org/",
-      "checked_at": "2026-12-30T07:38:46.999420-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89502",
       "story": {
@@ -1552,6 +1592,7 @@
         "why": "",
         "quality": "source-based"
       },
+      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -1569,8 +1610,7 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      },
-      "weekly_scrub": true
+      }
     },
     {
       "id": "fa51ba96065ffc901492d10b",
@@ -1585,7 +1625,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Hawai'i in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-hawaii",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -1638,7 +1678,6 @@
       "aliases": [
         "8025f71f8793ac2e94ab50bd"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -1653,6 +1692,50 @@
           "Interactive workshops"
         ],
         "why": "Matched: Interactive workshops",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      },
+      "weekly_scrub": true
+    },
+    {
+      "id": "606ec4c9a191b0995edecc48",
+      "name": "Dopethrone",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "Club Underground Reno",
+      "region": "Reno",
+      "category": "Music",
+      "rating": 1,
+      "side": false,
+      "description": "Live concert at Club Underground Reno",
+      "url": "https://lastchancepresents.com/events/dopethrone/",
+      "source": "https://lastchancepresents.com/events/dopethrone/",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV ",
+      "_reviewed_door_time": "18:00",
+      "independent_discovery": true,
+      "story": {
+        "summary": "Live concert at Club Underground Reno",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 58,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 90,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Underground culture",
+          "Local live music"
+        ],
+        "why": "Matched: Underground culture, Local live music",
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
@@ -1671,15 +1754,16 @@
       "description": "Screenshot, pdx post rock. With locals Frank Futility, Rotten Heights, and Cat Warriors (solo). ALWAYS ALL AGES \\n",
       "url": "https://hollandreno.org/events/screenshot/",
       "source": "https://hollandreno.org/events/screenshot/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00",
-      "verification": "Weekly scrub dated listing · recheck organizer",
-      "address": "Reno",
-      "weekly_scrub": true,
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV 89502",
       "story": {
         "summary": "Screenshot, pdx post rock. With locals Frank Futility, Rotten Heights, and Cat Warriors (solo). ALWAYS ALL AGES \\n",
         "why": "",
         "quality": "source-based"
       },
+      "weekly_scrub": true,
+      "independent_discovery": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -1700,6 +1784,47 @@
       }
     },
     {
+      "id": "082dea88f9606d9af55fa86f",
+      "name": "The Foundry – Improv Show",
+      "date": "2027-01-08",
+      "time": "20:00",
+      "venue": "Reno Improv",
+      "region": "Reno",
+      "category": "Comedy",
+      "rating": 1,
+      "side": false,
+      "description": "The Foundry is where Reno Improv’s newest show formats are forged. Join us for this experimental show where our actors and comedians bring their wildest ideas to life! Tickets are $10 and can be purchased at renoimprov.org/events or at the door thirty minutes before showtime....",
+      "url": "https://renoimprov.org/event/the-foundry-improv-show-36/",
+      "source": "https://renoimprov.org/event/the-foundry-improv-show-36/",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV 89502",
+      "independent_discovery": true,
+      "story": {
+        "summary": "The Foundry is where Reno Improv’s newest show formats are forged. Join us for this experimental show where our actors and comedians bring their wildest ideas to life! Tickets are $10 and can be purchased at renoimprov.org/events or at the door thirty minutes before showtime....",
+        "why": "A night where the performance can change every time.",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 56,
+        "tier": "Niche",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 45,
+          "alignment": 80,
+          "adventure": 25,
+          "culture": 90
+        },
+        "interests": [
+          "Comedy & storytelling"
+        ],
+        "why": "Matched: Comedy & storytelling",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      }
+    },
+    {
       "id": "5cfddd5d38491757fc512520",
       "name": "Hands ON! Second Saturday",
       "date": "2027-01-09",
@@ -1710,7 +1835,7 @@
       "description": "Join us this Hands ON! Second Saturday to embrace the “everyday” and the extraordinary. This month’s “Perspectives from the Playa” theme is inspired by Sacred Transformations: The Art of David Best now on view.",
       "url": "https://www.nevadaart.org/event/hands-on-second-saturday-67/",
       "source": "https://www.nevadaart.org/event/hands-on-second-saturday-67/",
-      "checked_at": "2026-12-30T08:54:16.737169-08:00",
+      "checked_at": "2026-12-30T12:16:08.676152-08:00",
       "verification": "Official venue listing; availability not checked",
       "rating": 2,
       "side": false,
@@ -1749,7 +1874,7 @@
       "description": "<p>Get ready to take advantage of the winter weather when you design and build your own sled out of cardboard and other available materials in The Shop. Please note: The Shop offers access to real tools and materials that can be dangerous if used improperly. Parents are encouraged to help young tinkerers use the tools […]</p>\\n",
       "url": "https://nvdm.org/event/diy-sleds-6/",
       "source": "https://nvdm.org/event/diy-sleds-6/",
-      "checked_at": "2026-12-30T08:54:16.737169-08:00",
+      "checked_at": "2026-12-30T12:16:08.676152-08:00",
       "verification": "Official venue listing; availability not checked",
       "rating": 1,
       "side": false,
@@ -1829,15 +1954,16 @@
       "description": "Cabin Fever makes it\\'s chilling return, featuring your favorite local bands across two stages, from chill rock n roll, to ice cold electronic, to bone-chilling hardcore, we\\'ll have a little […] \\n",
       "url": "https://hollandreno.org/events/cabin-fever/",
       "source": "https://hollandreno.org/events/cabin-fever/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00",
-      "verification": "Weekly scrub dated listing · recheck organizer",
-      "address": "Reno",
-      "weekly_scrub": true,
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV 89502",
       "story": {
         "summary": "Cabin Fever makes it\\'s chilling return, featuring your favorite local bands across two stages, from chill rock n roll, to ice cold electronic, to bone-chilling hardcore, we\\'ll have a little […] \\n",
         "why": "",
         "quality": "source-based"
       },
+      "weekly_scrub": true,
+      "independent_discovery": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -1912,7 +2038,7 @@
       "description": "The Low Residency MFA-IA program at UNR Lake Tahoe with The Lilley Museum are proud to support artist Tariku Shiferaw in his upcoming lecture at Prim Library. Tariku Shiferaw (b. Addis Ababa, Ethiopia) is a New York-based artist who explores the concept of ‘mark-making’ to address the physical, social, and political spaces of art and societal constructs. A select list of institutions where Shifera",
       "url": "https://events.unr.edu/event/mfa-ia-visiting-artist-lecture-series-tariku-shiferaw",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "999 Lake Tahoe Boulevard, Incline Village, Nevada 89451",
       "story": {
@@ -1953,7 +2079,7 @@
       "description": "Researcher - Clinician Networking Series: Connecting Researchers and Clinicians Connect, Collaborate & Explore Wednesday, January 13, 2027 | 5:30–7:00 p.m. | The Brewer’s CabinetJoin us for an evening bringing together biomedical researchers, clinician investigators, and clinicians interested in research to build connections, explore collaborative opportunities, and learn about available research ",
       "url": "https://events.unr.edu/event/researcher-clinician-networking-series",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "475 S. Arlington, Reno, NV 89501",
       "story": {
@@ -2005,45 +2131,6 @@
       "aliases": [
         "2ab99351815518a572fab5f5"
       ],
-      "weekly_scrub": true,
-      "personality": {
-        "score": 38,
-        "tier": "Low priority",
-        "dimensions": {
-          "uniqueness": 35,
-          "interactivity": 35,
-          "alignment": 50,
-          "adventure": 25,
-          "culture": 50
-        },
-        "interests": [],
-        "why": "Limited evidence of a preference match",
-        "method": "contextual heuristic; not AI judgment",
-        "review_needed": true,
-        "context": "recreation or unknown"
-      }
-    },
-    {
-      "id": "ed37fdc2a27a9d7149b02c5a",
-      "name": "6RAV3YAR9, Trapboi Alejandro, TRVSHBXVT, foxparkk, AWESOMEFACEXD, $PACE-FUNERAL",
-      "date": "2027-01-14",
-      "time": "19:00",
-      "venue": "The Holland Project",
-      "region": "Reno",
-      "category": "Other",
-      "rating": 1,
-      "side": false,
-      "description": "ALWAYS ALL AGES \\n",
-      "url": "https://hollandreno.org/events/6rav3yar9/",
-      "source": "https://hollandreno.org/",
-      "checked_at": "2026-12-30T07:38:46.999420-08:00",
-      "verification": "Weekly scrub dated listing · recheck organizer",
-      "address": "Reno NV 89502",
-      "story": {
-        "summary": "ALWAYS ALL AGES \\n",
-        "why": "",
-        "quality": "source-based"
-      },
       "personality": {
         "score": 38,
         "tier": "Low priority",
@@ -2061,6 +2148,45 @@
         "context": "recreation or unknown"
       },
       "weekly_scrub": true
+    },
+    {
+      "id": "ed37fdc2a27a9d7149b02c5a",
+      "name": "6RAV3YAR9, Trapboi Alejandro, TRVSHBXVT, foxparkk, AWESOMEFACEXD, $PACE-FUNERAL",
+      "date": "2027-01-14",
+      "time": "19:00",
+      "venue": "The Holland Project",
+      "region": "Reno",
+      "category": "Other",
+      "rating": 1,
+      "side": false,
+      "description": "ALWAYS ALL AGES \\n",
+      "url": "https://hollandreno.org/events/6rav3yar9/",
+      "source": "https://hollandreno.org/",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "verification": "Weekly scrub dated listing · recheck organizer",
+      "address": "Reno NV 89502",
+      "story": {
+        "summary": "ALWAYS ALL AGES \\n",
+        "why": "",
+        "quality": "source-based"
+      },
+      "weekly_scrub": true,
+      "personality": {
+        "score": 38,
+        "tier": "Low priority",
+        "dimensions": {
+          "uniqueness": 35,
+          "interactivity": 35,
+          "alignment": 50,
+          "adventure": 25,
+          "culture": 50
+        },
+        "interests": [],
+        "why": "Limited evidence of a preference match",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": true,
+        "context": "recreation or unknown"
+      }
     },
     {
       "id": "f6765b516388772bcd9900cf",
@@ -2086,7 +2212,6 @@
       "aliases": [
         "7445a5e9a6d1ddd8c26e6915"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -2104,7 +2229,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "8af6d63e36bbba44b25d3f01",
@@ -2119,7 +2245,7 @@
       "description": "Join Us For a Grand Unveiling 70 Years in the Making For the first time in 70 years, a family-favorite exhibit is getting an update! Join us as we celebrate […] \\n",
       "url": "https://www.carsonnvmuseum.org/event/mine-exhibit-expansion-grand-opening-event/",
       "source": "https://www.carsonnvmuseum.org/event/mine-exhibit-expansion-grand-opening-event/",
-      "checked_at": "2026-12-30T08:56:05.871812-08:00",
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
       "verification": "Independent search; live source evidence matched; recheck organizer",
       "address": "Carson City",
       "weekly_scrub": true,
@@ -2147,6 +2273,47 @@
       }
     },
     {
+      "id": "3e59322e08ebe2cd9e96683c",
+      "name": "Build a Space Shelter",
+      "date": "2027-01-16",
+      "time": "10:30",
+      "venue": "The Discovery",
+      "region": "Reno",
+      "category": "Art",
+      "description": "<p>Hands-on gets serious in The Shop! Using different materials tinkerers will design and build a model space shelter. They will considering challenges like extreme weather and structural stability. Please note: The Shop offers access to real tools and materials that can be dangerous if used improperly. Parents are encouraged to help young tinkerers use the […]</p>\\n",
+      "url": "https://nvdm.org/event/build-a-space-shelter/",
+      "source": "https://nvdm.org/event/build-a-space-shelter/",
+      "checked_at": "2026-12-30T12:16:08.676152-08:00",
+      "verification": "Official venue listing; availability not checked",
+      "rating": 2,
+      "side": false,
+      "story": {
+        "summary": "Hands-on gets serious in The Shop! Using different materials tinkerers will design and build a model space shelter. They will considering challenges like extreme weather and structural stability. Please note: The Shop offers access to real tools and materials that can be dangerous if used improperly.",
+        "why": "",
+        "quality": "source-based"
+      },
+      "personality": {
+        "score": 67,
+        "tier": "Worth Considering",
+        "dimensions": {
+          "uniqueness": 55,
+          "interactivity": 95,
+          "alignment": 90,
+          "adventure": 25,
+          "culture": 50
+        },
+        "interests": [
+          "Interactive workshops"
+        ],
+        "why": "Matched: Interactive workshops",
+        "method": "contextual heuristic; not AI judgment",
+        "review_needed": false,
+        "context": "recreation or unknown"
+      },
+      "image_url": "https://nvdm.org/wp-content/uploads/2026/12/LunarBase-580x400-1.jpg",
+      "image_source": "event JSON-LD"
+    },
+    {
       "id": "62d8b3892cc18845ded283e0",
       "name": "STEM Lab: Girl Coders",
       "date": "2027-01-16",
@@ -2157,7 +2324,7 @@
       "description": "<p>AI and computer technology is all around us. From industrial design, to creating the next hit video game, understanding how to use AI and coding is key to the careers of the future! In this hands-on STEM lab lead by experts from the technology sector, girls will explore the difference between AI and an LLM, […]</p>\\n",
       "url": "https://nvdm.org/event/girl-coders/",
       "source": "https://nvdm.org/event/girl-coders/",
-      "checked_at": "2026-12-30T08:54:16.737169-08:00",
+      "checked_at": "2026-12-30T12:16:08.676152-08:00",
       "verification": "Official venue listing; availability not checked",
       "rating": 2,
       "side": false,
@@ -2208,7 +2375,6 @@
         "why": "Worth a look if you prefer doing something to simply watching.",
         "quality": "source-based"
       },
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -2226,7 +2392,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "a8dfbbf684dcea69dc35109d",
@@ -2283,7 +2450,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Grand Canyon in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-grand-canyon",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2407,15 +2574,16 @@
       "description": "Join us for the January Photo Walk with Dia Dorado and Tyreek Hitt! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with […] \\n",
       "url": "https://hollandreno.org/events/january-photo-walk/",
       "source": "https://hollandreno.org/events/january-photo-walk/",
-      "checked_at": "2026-12-29T16:37:01.329766-08:00",
-      "verification": "Weekly scrub dated listing · recheck organizer",
-      "address": "Reno",
-      "weekly_scrub": true,
+      "checked_at": "2026-12-30T12:16:44.713127-08:00",
+      "verification": "Independent search; live source evidence matched; recheck organizer",
+      "address": "Reno NV 89503",
       "story": {
         "summary": "The January Photo Walk with Dia Dorado and Tyreek Hitt! Whether you’re a beginner or seasoned pro this is a great opportunity to meet and shoot with […] \\n",
         "why": "",
         "quality": "source-based"
       },
+      "weekly_scrub": true,
+      "independent_discovery": true,
       "personality": {
         "score": 85,
         "tier": "Must Go",
@@ -2449,7 +2617,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on Air Force in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball-vs-air-force",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2502,7 +2670,6 @@
       "aliases": [
         "9106fe0de46ae3d941cf6c67"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -2520,7 +2687,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "ce7d3a185d64dde70c747001",
@@ -2546,7 +2714,6 @@
       "aliases": [
         "86c442519ea1262963ffaca9"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2564,7 +2731,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "52db904c9c11e09f3f55b78c",
@@ -2579,7 +2747,7 @@
       "description": "Middle and high school teachers, join us on campus for a professional development opportunity! Earn 4 licensure credit hours while exploring the University of Nevada, Reno’s College of Engineering. Discover the fundamentals of Chemical Engineering, connect with a faculty member, participate in a hands-on engineering challenge, and enjoy an exclusive tour of our Chemical Engineering laboratory spac",
       "url": "https://events.unr.edu/event/teacher-epic-lab-chemical-engineering",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2621,7 +2789,7 @@
       "description": "Learn the full process of creating your own custom rug using a tufting gun! In this hands-on class for 1 to 2 people, you’ll design, tuft, and glue a rug up to 2x2 feet in size. We’ll guide you through threading and using the tufting gun, controlling your lines, and applying adhesive for a clean finish. You’ll also get to practice shaving techniques on a sample rug before finishing your own piece ",
       "url": "https://events.unr.edu/event/intro-to-rug-tufting",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2675,7 +2843,6 @@
       "aliases": [
         "f101132e6e592e303a5a1b27"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -2693,7 +2860,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "d38d4051660694b6822b4ad9",
@@ -2719,7 +2887,6 @@
       "aliases": [
         "360a36c651ea7c07c70a5c31"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2737,7 +2904,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "71d6cbff99be20bf2a52b7d2",
@@ -2763,7 +2931,6 @@
       "aliases": [
         "b526157fcdde035d61570fda"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2781,7 +2948,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "01b0b2c41540be8e5f90a642",
@@ -2796,7 +2964,7 @@
       "description": "Biggest Little Bands presents a rap and R&B showcase, bringing together incredible talent from Reno\\'s local music scene, including Thrashmob Z, young arima, and Sequoyah Fox, alongside two Maryland artists, […] \\n",
       "url": "https://hollandreno.org/events/paradox/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-30T07:38:46.999420-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89502",
       "story": {
@@ -2804,6 +2972,7 @@
         "why": "",
         "quality": "source-based"
       },
+      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2821,8 +2990,7 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      },
-      "weekly_scrub": true
+      }
     },
     {
       "id": "99ac2fa6ef56e48b70bb382a",
@@ -2837,7 +3005,7 @@
       "description": "Small animal and static 4-H open show in Douglas County.",
       "url": "https://events.unr.edu/event/critters-and-creations-barn-and-coop-expo",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "920 Dump Road, Gardnerville, NV",
       "story": {
@@ -2878,7 +3046,7 @@
       "description": "Nevada Wolf Pack Women's Basketball takes on UNLV in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-womens-basketball-vs-unlv",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -2931,7 +3099,6 @@
       "aliases": [
         "faaf87a4af98b351a263e6ca"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2949,7 +3116,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "34896c1456ef076727e62f46",
@@ -2975,7 +3143,6 @@
       "aliases": [
         "d684694e8273714c3be0ca19"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 58,
         "tier": "Niche",
@@ -2993,7 +3160,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "d6a6b35eb3a472d9c1341948",
@@ -3008,7 +3176,7 @@
       "description": "Demystify your taxes get organized for the upcoming filing season! This workshop is led by local tax professional Adela Quiroz of AQP Mobile Tax and includes a presentation focusing on key […] \\n",
       "url": "https://hollandreno.org/events/tax-workshop/",
       "source": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-30T07:38:46.999420-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "Weekly scrub dated listing · recheck organizer",
       "address": "Reno NV 89502",
       "story": {
@@ -3019,6 +3187,7 @@
       "aliases": [
         "ff6e75fe58b418ad3e08f028"
       ],
+      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -3036,8 +3205,7 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      },
-      "weekly_scrub": true
+      }
     },
     {
       "id": "2c8232ed23693b4c7f17dacc",
@@ -3052,7 +3220,7 @@
       "description": "Nevada Wolf Pack Men's Basketball takes on UTEP in Mountain West action at Lawlor Events Center.",
       "url": "https://events.unr.edu/event/nevada-mens-basketball",
       "source": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "verification": "structured source; not independently confirmed",
       "address": "",
       "story": {
@@ -3105,7 +3273,6 @@
       "aliases": [
         "348b6f53ee3b365a6862bca5"
       ],
-      "weekly_scrub": true,
       "personality": {
         "score": 67,
         "tier": "Worth Considering",
@@ -3123,7 +3290,8 @@
         "method": "contextual heuristic; not AI judgment",
         "review_needed": false,
         "context": "recreation or unknown"
-      }
+      },
+      "weekly_scrub": true
     },
     {
       "id": "6b0112508a73d6fbc0a6ebf6",
@@ -3171,7 +3339,7 @@
     {
       "venue": "Reno Little Theater",
       "url": "https://www.renolittletheater.org/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3184,7 +3352,7 @@
     {
       "venue": "Good Luck Macbeth",
       "url": "https://www.goodluckmacbeth.org/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -3192,7 +3360,7 @@
     {
       "venue": "Brüka Theatre",
       "url": "https://www.bruka.org/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3205,7 +3373,7 @@
     {
       "venue": "Pioneer Center",
       "url": "https://pioneercenter.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -3213,31 +3381,30 @@
     {
       "venue": "Brewery Arts Center",
       "url": "https://breweryarts.org/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "withdrawn": [],
-      "state": "parsed",
-      "count": 15,
-      "raw": 23,
-      "rejected": {
-        "weekday hours": 1,
-        "preference exclusion": 1,
-        "date window": 6
-      }
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "fetch or parse failed",
+      "detail": "TimeoutError",
+      "ai_state": "source fetch failed: TimeoutError"
     },
     {
       "venue": "Crystal Bay Casino",
       "url": "https://www.crystalbaycasino.com/entertainment/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "insufficient text"
+      "ai_state": "cached",
+      "ai_candidates": 1,
+      "ai_rejected": {
+        "venue or city not grounded": 1
+      },
+      "ai_added": 0
     },
     {
       "venue": "Brewery District",
       "url": "https://renobrewerydistrict.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "withdrawn": [],
       "state": "parsed",
       "count": 6,
@@ -3250,7 +3417,20 @@
     {
       "venue": "Black Rabbit Mead",
       "url": "https://blackrabbitmeads.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "no structured events; manual review needed",
+      "count": 0,
+      "raw": 0,
+      "rejected": {},
+      "ai_state": "cached",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
+    },
+    {
+      "venue": "Lead Dog",
+      "url": "https://leaddogbrewing.com/",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3261,19 +3441,9 @@
       "ai_added": 0
     },
     {
-      "venue": "Lead Dog",
-      "url": "https://leaddogbrewing.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "deferred: scan request limit"
-    },
-    {
       "venue": "The Alpine",
       "url": "https://thealpine.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError",
       "ai_state": "source fetch failed: URLError"
@@ -3281,7 +3451,7 @@
     {
       "venue": "Dead Ringer",
       "url": "https://deadringerreno.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "fetch or parse failed",
       "detail": "URLError",
       "ai_state": "source fetch failed: URLError"
@@ -3289,35 +3459,44 @@
     {
       "venue": "Reno Improv",
       "url": "https://renoimprov.org/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "insufficient text"
+      "ai_state": "cached",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
     },
     {
       "venue": "Potentialist Workshop",
       "url": "https://www.upside-down-universe.com/events",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "source fetch failed: RemoteDisconnected"
+      "ai_state": "cached",
+      "ai_candidates": 2,
+      "ai_rejected": {
+        "evidence length": 1,
+        "venue or city not grounded": 1
+      },
+      "ai_added": 0
     },
     {
       "venue": "UNR",
       "url": "https://events.unr.edu/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "withdrawn": [],
       "state": "parsed",
       "count": 24,
       "raw": 230,
       "rejected": {
-        "weekday hours": 86,
+        "weekday hours": 85,
         "missing date or title": 12,
-        "date window": 102,
+        "date window": 103,
         "outside locality": 4,
         "online": 1,
         "outside region": 1
@@ -3326,12 +3505,12 @@
     {
       "venue": "Reno News & Review",
       "url": "https://renonr.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 0,
       "ai_rejected": {},
       "ai_added": 0
@@ -3339,7 +3518,81 @@
     {
       "venue": "Truckee Community Theater",
       "url": "https://truckeecommunitytheater.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "no structured events; manual review needed",
+      "count": 0,
+      "raw": 0,
+      "rejected": {},
+      "ai_state": "cached",
+      "ai_candidates": 0,
+      "ai_rejected": {},
+      "ai_added": 0
+    },
+    {
+      "venue": "Holland Project",
+      "url": "https://hollandreno.org/",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "withdrawn": [],
+      "state": "parsed",
+      "count": 4,
+      "raw": 5,
+      "rejected": {
+        "online": 1
+      }
+    },
+    {
+      "venue": "PK Social Club",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Laika Press",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Other Brewery District venues",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Adult arts and nightlife",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Outdoor and maker events",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Tahoe theater companies",
+      "url": null,
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "manual source needed"
+    },
+    {
+      "venue": "Holland Project calendar",
+      "url": "https://hollandreno.org/calendar/list/",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "withdrawn": [],
+      "state": "parsed",
+      "count": 7,
+      "raw": 16,
+      "rejected": {
+        "online": 1,
+        "date window": 8
+      }
+    },
+    {
+      "venue": "Visit Reno Tahoe",
+      "url": "https://www.visitrenotahoe.com/events",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3350,117 +3603,63 @@
       "ai_added": 0
     },
     {
-      "venue": "Holland Project",
-      "url": "https://hollandreno.org/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "insufficient text"
-    },
-    {
-      "venue": "PK Social Club",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Laika Press",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Other Brewery District venues",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Adult arts and nightlife",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Outdoor and maker events",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Tahoe theater companies",
-      "url": null,
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "manual source needed"
-    },
-    {
-      "venue": "Holland Project calendar",
-      "url": "https://hollandreno.org/calendar/list/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "insufficient text"
-    },
-    {
-      "venue": "Visit Reno Tahoe",
-      "url": "https://www.visitrenotahoe.com/events",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "deferred: scan request limit"
-    },
-    {
       "venue": "VisitReno",
       "url": "https://www.visitreno.com/events",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "deferred: scan request limit"
+      "ai_state": "analyzed",
+      "ai_candidates": 10,
+      "ai_rejected": {
+        "venue or city not grounded": 8,
+        "year missing": 2
+      },
+      "ai_added": 0
     },
     {
       "venue": "The Hometown Post",
       "url": "https://hometownpost.events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "analyzed",
+      "ai_state": "cached",
       "ai_candidates": 12,
       "ai_rejected": {
+        "duplicate": 3,
         "preference exclusion": 3,
         "weekday hours": 5,
         "outside region": 1
       },
-      "ai_added": 3
+      "ai_added": 0
     },
     {
       "venue": "Loving Reno",
       "url": "https://www.lovingreno.com/2026/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
-      "state": "no structured events; manual review needed",
-      "count": 0,
-      "raw": 0,
-      "rejected": {},
-      "ai_state": "deferred: scan request limit"
-    },
-    {
-      "venue": "KUNR Community Calendar",
-      "url": "https://www.kunr.org/community-calendar",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
       "ai_state": "analyzed",
+      "ai_candidates": 2,
+      "ai_rejected": {
+        "venue or city not grounded": 2
+      },
+      "ai_added": 0
+    },
+    {
+      "venue": "KUNR Community Calendar",
+      "url": "https://www.kunr.org/community-calendar",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
+      "state": "no structured events; manual review needed",
+      "count": 0,
+      "raw": 0,
+      "rejected": {},
+      "ai_state": "cached",
       "ai_candidates": 7,
       "ai_rejected": {
         "evidence length": 2,
@@ -3472,17 +3671,23 @@
     {
       "venue": "Visit Truckee Tahoe",
       "url": "https://www.visittruckeetahoe.com/things-to-do/events-calendar",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
       "rejected": {},
-      "ai_state": "deferred: scan request limit"
+      "ai_state": "analyzed",
+      "ai_candidates": 2,
+      "ai_rejected": {
+        "year missing": 1,
+        "outside region": 1
+      },
+      "ai_added": 0
     },
     {
       "venue": "Truckee Chamber",
       "url": "https://chamber.truckee.com/events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "fetch or parse failed",
       "detail": "HTTPError",
       "ai_state": "source fetch failed: HTTPError"
@@ -3490,7 +3695,7 @@
     {
       "venue": "Truckee Cultural District",
       "url": "https://www.truckeeculturaldistrict.org/happening-now",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3500,7 +3705,7 @@
     {
       "venue": "TNT This Week",
       "url": "https://events.peakdigitalstudio.com/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3510,7 +3715,7 @@
     {
       "venue": "Nevada Museum of Art",
       "url": "https://www.nevadaart.org/calendar/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3520,7 +3725,7 @@
     {
       "venue": "Mt. Rose Ski Tahoe",
       "url": "https://skirose.com/calendar-events/",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "withdrawn": [],
       "state": "no qualifying events",
       "count": 0,
@@ -3534,7 +3739,7 @@
     {
       "venue": "The Reno Generator events",
       "url": "https://therenogenerator.squarespace.com/events",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3544,7 +3749,7 @@
     {
       "venue": "The Reno Generator workshops",
       "url": "https://www.therenogenerator.com/workshops",
-      "checked_at": "2026-12-30T08:52:03.980142-08:00",
+      "checked_at": "2026-12-30T12:14:39.832414-08:00",
       "state": "no structured events; manual review needed",
       "count": 0,
       "raw": 0,
@@ -3588,32 +3793,31 @@
       "2026-12-27": 2212,
       "2026-12-28": 7758,
       "2026-12-29": 26807,
-      "2026-12-30": 12039
+      "2026-12-30": 18602
     },
-    "estimated_month_usd": 0.242129,
-    "estimated_day_usd": 0.012039,
-    "estimated_run_usd": 0.008475,
-    "remaining_month_usd": 4.757871,
-    "remaining_day_usd": 0.137961,
-    "cost_per_added_event_usd": 0.002825,
+    "estimated_month_usd": 0.248692,
+    "estimated_day_usd": 0.018602,
+    "estimated_run_usd": 0.006563,
+    "remaining_month_usd": 4.751308,
+    "remaining_day_usd": 0.131398,
+    "cost_per_added_event_usd": null,
     "tracking": "estimated since installation; not provider billing",
     "status": "ready"
   },
   "ai": {
     "model": "gpt-4.1-mini",
     "requests": 5,
-    "added": 3,
-    "input_tokens": 9138,
-    "output_tokens": 3011,
+    "added": 0,
+    "input_tokens": 11179,
+    "output_tokens": 1306,
     "status": "ready",
     "source_states": {
-      "cached": 2,
+      "cached": 10,
       "source fetch failed: HTTPError": 3,
-      "insufficient text": 4,
+      "source fetch failed: TimeoutError": 1,
       "analyzed": 5,
-      "deferred: scan request limit": 10,
       "source fetch failed: URLError": 2,
-      "source fetch failed: RemoteDisconnected": 1
+      "deferred: scan request limit": 5
     }
   },
   "ai_cache": {
@@ -3776,45 +3980,10 @@
       ]
     },
     "https://www.visittruckeetahoe.com/things-to-do/events-calendar": {
-      "hash": "f991ea833556ab73972895050ad64a902d3d661298925ab1dbcb0045125c5a2c",
-      "day": "2026-12-29",
-      "attempt_day": "2026-12-29",
+      "hash": "d2f7f5e7d259825cdb5391946e6d5629f20cc22f5808d55e44e9cd200a129f68",
+      "day": "2026-12-30",
+      "attempt_day": "2026-12-30",
       "rows": [
-        {
-          "name": "Winter Wonderland Wine Tastings at Truckee River Winery",
-          "startDate": "2026-12-17T00:00:00",
-          "venue": "Truckee River Winery",
-          "city": "Truckee",
-          "evidence": "Winter Wonderland Wine Tastings at Truckee River Winery Dec 17 - Jan 2 Cozy up around a fire pit and enjoy a guided tasting of locally crafted wines paired with artisan cheeses, rich chocolates and fireside s'mores."
-        },
-        {
-          "name": "Winter Wonders at Northstar",
-          "startDate": "2026-12-18T00:00:00",
-          "venue": "The Village at Northstar",
-          "city": "Truckee",
-          "evidence": "Winter Wonders at Northstar Dec 18 - Jan 3 Celebrate the holidays in The Village at Northstar with daily live music, photos with Santa, ice skating performances, a tree lighting, fireworks and festive family activities."
-        },
-        {
-          "name": "New Year’s Eve Guided Snowshoe Tour at Tahoe Donner",
-          "startDate": "2026-12-31T17:30:00",
-          "venue": "Tahoe Donner",
-          "city": "Truckee",
-          "evidence": "New Year’s Eve Guided Snowshoe Tour at Tahoe Donner Dec 31 5:30pm - 8:00pm Celebrate the countdown with a moonlit snowshoe tour through Tahoe Donner’s trails, topped off with fireworks overhead."
-        },
-        {
-          "name": "New Year’s Eve Light Parade + Fireworks Show at Tahoe Donner",
-          "startDate": "2026-12-31T18:00:00",
-          "venue": "Tahoe Donner Downhill Ski Resort",
-          "city": "Truckee",
-          "evidence": "New Year’s Eve Light Parade + Fireworks Show at Tahoe Donner Dec 31 6:00pm - 10:30pm Ring in the new year with a glowing ski and snowboard parade, fireworks, music and après fun at Tahoe Donner Downhill Ski Resort."
-        },
-        {
-          "name": "New Year's Eve Celebration at Northstar",
-          "startDate": "2026-12-31T20:00:00",
-          "venue": "The Village at Northstar",
-          "city": "Truckee",
-          "evidence": "New Year's Eve Celebration at Northstar Dec 31 8:00pm - 10:00pm Ring in 2027 at The Village at Northstar with live music, fireworks and a festive New Year’s Eve celebration."
-        },
         {
           "name": "New Year's Eve Bash at FiftyFifty Brewing Co.",
           "startDate": "2026-12-31T20:00:00",
@@ -3898,104 +4067,97 @@
     },
     "https://leaddogbrewing.com/": {
       "hash": "561b8cc91527d3b7087d610db4ed1f148c8829f0acbd3eee1ac22ffda18f1385",
-      "day": "2026-12-29",
-      "attempt_day": "2026-12-29",
+      "day": "2026-12-30",
+      "attempt_day": "2026-12-30",
       "rows": []
     },
     "https://www.visitrenotahoe.com/events": {
       "hash": "05807c62bf593368c16cfbaaefd409cb1f68df57ae9a52742f6e9766aa7e9c23",
-      "day": "2026-12-29",
-      "attempt_day": "2026-12-29",
+      "day": "2026-12-30",
+      "attempt_day": "2026-12-30",
       "rows": []
     },
     "https://www.visitreno.com/events": {
-      "hash": "8fb580604c138a0bb8fa6bb629b8b7848904390ecd861684601924c2d624a4ce",
-      "day": "2026-12-29",
-      "attempt_day": "2026-12-29",
+      "hash": "8f575102a3ec29e5caf34b47bfabec0b6a387ffef6ee48c742661bdb9fb8d035",
+      "day": "2026-12-30",
+      "attempt_day": "2026-12-30",
       "rows": [
         {
           "name": "KIDS University Winter Break camps",
-          "startDate": "2026-12-29T09:00:00",
+          "startDate": "2026-12-30T09:00:00",
           "venue": "Nell J. Redfield Campus Building A (RCA)",
           "city": "Reno",
-          "evidence": "KIDS University Winter Break camps December 29–31 · Nell J. Redfield Campus Building A (RCA) 9am daily Family"
+          "evidence": "Today 2 days KIDS University Winter Break camps December 30–31 · Nell J. Redfield Campus Building A (RCA) 9am daily Family"
         },
         {
-          "name": "Cowboy Christmas",
-          "startDate": "2026-12-29T19:00:00",
-          "venue": "Grand Sierra Resort",
-          "city": "Reno",
-          "evidence": "Today 7pm Cowboy Christmas Grand Sierra Resort Community"
-        },
-        {
-          "name": "Nevada Men's Basketball vs. South Dakota State",
-          "startDate": "2026-12-29T19:00:00",
-          "venue": "Lawlor Events Center",
-          "city": "Reno",
-          "evidence": "Today 7pm Nevada Men's Basketball vs. South Dakota State Lawlor Events Center Sports"
-        },
-        {
-          "name": "Dance With Me",
+          "name": "Dance With Me Ballroom of Reno",
           "startDate": "2026-12-30T12:00:00",
           "venue": "Ballroom of Reno",
           "city": "Reno",
-          "evidence": "Tomorrow 12pm Dance With Me Ballroom of Reno Community"
+          "evidence": "Today 12pm Dance With Me Ballroom of Reno Community"
         },
         {
           "name": "Cowboy Christmas",
           "startDate": "2026-12-30T19:00:00",
           "venue": "Grand Sierra Resort",
           "city": "Reno",
-          "evidence": "Tomorrow 7pm Cowboy Christmas Grand Sierra Resort Community"
+          "evidence": "Today 7pm Cowboy Christmas Grand Sierra Resort Community"
         },
         {
           "name": "Laugh Factory Presents Greg Morton",
           "startDate": "2026-12-31T20:00:00",
           "venue": "Laugh Factory at the Silver Legacy Casino",
           "city": "Reno",
-          "evidence": "Friday Laugh Factory Presents Greg Morton Laugh Factory at the Silver Legacy Casino Comedy Arts & Culture"
+          "evidence": "Tomorrow Laugh Factory Presents Greg Morton Laugh Factory at the Silver Legacy Casino Comedy Arts & Culture"
         },
         {
           "name": "New Year's 2027 - Novi",
           "startDate": "2026-12-31T20:00:00",
           "venue": "Downtown After Dark",
           "city": "Reno",
-          "evidence": "Thursday 8pm New Year's 2027 - Novi Downtown After Dark Community"
+          "evidence": "Tomorrow 8pm New Year's 2027 - Novi Downtown After Dark Community"
         },
         {
           "name": "Gold ’N Silver Bar & Lounge NYE Celebration",
           "startDate": "2026-12-31T21:00:00",
           "venue": "Gold N Silver Bar & Lounge",
           "city": "Reno",
-          "evidence": "Thursday 9pm Gold ’N Silver Bar & Lounge NYE Celebration Gold N Silver Bar & Lounge Festivals Holidays"
+          "evidence": "Tomorrow 9pm Gold ’N Silver Bar & Lounge NYE Celebration Gold N Silver Bar & Lounge Festivals Holidays"
         },
         {
-          "name": "It's A 2000’s (NYE) Party: Reno",
+          "name": "It's A 2000’s (NYE) Party: Reno Cargo",
           "startDate": "2026-12-31T21:00:00",
-          "venue": "Cargo Concert Hall",
+          "venue": "Concert Hall",
           "city": "Reno",
-          "evidence": "Thursday 9pm It's A 2000’s (NYE) Party: Reno Cargo Concert Hall Community"
+          "evidence": "Tomorrow 9pm It's A 2000’s (NYE) Party: Reno Cargo Concert Hall Community"
         },
         {
           "name": "New Years's 2027- Rum Bullions Cover and Open Bar",
           "startDate": "2026-12-31T21:00:00",
           "venue": "Downtown After Dark",
           "city": "Reno",
-          "evidence": "Thursday 9pm New Years's 2027- Rum Bullions Cover and Open Bar Downtown After Dark Community"
+          "evidence": "Tomorrow 9pm New Years's 2027- Rum Bullions Cover and Open Bar Downtown After Dark Community"
         },
         {
           "name": "New Year's 2027 - El Jefe",
           "startDate": "2026-12-31T22:00:00",
           "venue": "Downtown After Dark",
           "city": "Reno",
-          "evidence": "Thursday 10pm New Year's 2027 - El Jefe Downtown After Dark Community"
+          "evidence": "Tomorrow 10pm New Year's 2027 - El Jefe Downtown After Dark Community"
+        },
+        {
+          "name": "Nevada Women's Basketball vs. Wyoming",
+          "startDate": "2027-01-02T14:00:00",
+          "venue": "Lawlor Events Center",
+          "city": "Reno",
+          "evidence": "Saturday 2pm Nevada Women's Basketball vs. Wyoming Lawlor Events Center Sports"
         }
       ]
     },
     "https://www.lovingreno.com/2026/": {
       "hash": "cfd356c2a41872c24969fff0ce42e3c4176521cd44b02f1eaf3a527a43d4ecca",
-      "day": "2026-12-29",
-      "attempt_day": "2026-12-29",
+      "day": "2026-12-30",
+      "attempt_day": "2026-12-30",
       "rows": [
         {
           "name": "Meet Santa & Penguin Pete",
@@ -7708,7 +7870,7 @@
       {
         "venue": "Nevada Museum of Art",
         "url": "https://www.nevadaart.org/calendar/",
-        "checked_at": "2026-12-30T08:54:16.737169-08:00",
+        "checked_at": "2026-12-30T12:16:08.676152-08:00",
         "added": 1,
         "detail_errors": 0,
         "pages": 13,
@@ -7718,24 +7880,24 @@
       {
         "venue": "The Discovery",
         "url": "https://nvdm.org/events/",
-        "checked_at": "2026-12-30T08:54:16.737169-08:00",
-        "added": 2,
+        "checked_at": "2026-12-30T12:16:08.676152-08:00",
+        "added": 3,
         "detail_errors": 0,
         "pages": 13,
-        "matched": 2,
+        "matched": 3,
         "state": "parsed"
       }
     ],
-    "enriched": 76
+    "enriched": 80
   },
   "weekly_scrub": {
     "active": 44,
-    "added": 14,
-    "matched": 30,
+    "added": 12,
+    "matched": 32,
     "expired": 0,
     "invalid": 0,
     "outside_window": 0,
-    "duplicates_removed": 30,
+    "duplicates_removed": 32,
     "status": "complete",
     "scrub_date": "2026-12-30",
     "attempt": {
@@ -8489,21 +8651,20 @@
   },
   "publication_quality": {
     "removed": {
-      "preference exclusion": 6,
-      "unconfirmed midnight": 3
+      "preference exclusion": 6
     },
-    "retained": 69
+    "retained": 70
   },
   "independent_discovery": {
     "version": 1,
     "submitted_at": "2026-12-30T07:38:30.000-08:00",
     "intake_sha256": "9e5bb593cef7b496bd93913b729fc85529e0bc03d42b1de52e1081bec12ab9bb",
-    "checked_at": "2026-12-30T08:56:05.871812-08:00",
+    "checked_at": "2026-12-30T12:16:44.713127-08:00",
     "status": "partial",
     "submitted": 22,
-    "verified": 7,
-    "matched": 2,
-    "added": 5,
+    "verified": 14,
+    "matched": 4,
+    "added": 10,
     "coverage_pct": 28.6,
     "outcomes": [
       {
@@ -8511,8 +8672,7 @@
         "date": "2026-12-30",
         "time": "18:30",
         "url": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/",
-        "failure_type": "HTTPError",
-        "state": "source fetch failed"
+        "state": "verified"
       },
       {
         "name": "Cowboy Christmas: A Wild & Whimsical Holiday Show",
@@ -8565,14 +8725,7 @@
         "date": "2026-12-31",
         "time": "20:00",
         "url": "https://midnightcoffeeroasting.com/event/nye/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {}
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       },
       {
         "name": "Magic After Dark starring Robert Hall (18+)",
@@ -8588,8 +8741,7 @@
         "date": "2027-01-02",
         "time": "10:00",
         "url": "https://www.awesomeblossomfloraldesign.com/workshops/petals-and-possibilities",
-        "failure_type": "TimeoutError",
-        "state": "source fetch failed"
+        "state": "verified"
       },
       {
         "name": "People vs. Politics | Reno Film Screening",
@@ -8633,7 +8785,8 @@
         "date": "2027-01-05",
         "time": "18:15",
         "url": "https://breweryarts.org/event/20270105-acrylic-pendant/",
-        "state": "verified"
+        "failure_type": "HTTPError",
+        "state": "source fetch failed"
       },
       {
         "name": "Go 4 BRRRoque | Incline Village | Jan 7th",
@@ -8656,44 +8809,21 @@
         "date": "2027-01-08",
         "time": "19:00",
         "url": "https://lastchancepresents.com/events/dopethrone/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {
-            "conflicting or missing reviewed event fields": 1
-          }
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       },
       {
         "name": "Screenshot, Frank Futility, Rotten Heights, Cat Warriors (solo)",
         "date": "2027-01-08",
         "time": "19:00",
         "url": "https://hollandreno.org/events/screenshot/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {}
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       },
       {
         "name": "The Foundry - Improv Show",
         "date": "2027-01-08",
         "time": "20:00",
         "url": "https://renoimprov.org/event/the-foundry-improv-show-36/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {}
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       },
       {
         "name": "Go 4 BRRRoque |Truckee | Jan 9th",
@@ -8716,14 +8846,7 @@
         "date": "2027-01-09",
         "time": "16:30",
         "url": "https://hollandreno.org/events/cabin-fever/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {}
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       },
       {
         "name": "Mine Exhibit Expansion Grand Opening Event",
@@ -8753,28 +8876,21 @@
         "date": "2027-01-17",
         "time": "15:00",
         "url": "https://hollandreno.org/events/january-photo-walk/",
-        "extraction": {
-          "structured": 0,
-          "html_listings": 0,
-          "qualifying": 0,
-          "assessed": 0,
-          "rejected": {}
-        },
-        "state": "no matching dated evidence"
+        "state": "verified"
       }
     ],
     "pending_hosts": [],
     "rejected": {
-      "source fetch failed": 2,
-      "no matching dated evidence": 12,
-      "alternate no matching dated evidence": 1
+      "no matching dated evidence": 6,
+      "alternate no matching dated evidence": 1,
+      "source fetch failed": 1
     },
     "alternate_verified": 1,
-    "retained_stale": 2
+    "retained_stale": 0
   },
   "personality_version": "0.8.5",
   "personality_summary": {
-    "count": 76,
+    "count": 80,
     "api_requests": 0
   },
   "strategist": {
@@ -24859,10 +24975,10 @@
         },
         "https://breweryarts.org/events/": {
           "name": "Brewery Arts Center",
-          "state": "parsed",
+          "state": "fetch or parse failed",
           "events": 14,
           "high_quality": 8,
-          "ai_state": "not used",
+          "ai_state": "source fetch failed: TimeoutError",
           "ai_added": 0
         },
         "https://www.crystalbaycasino.com/entertainment/events/": {
@@ -24870,7 +24986,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://renobrewerydistrict.com/events/": {
@@ -24886,7 +25002,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://leaddogbrewing.com/": {
@@ -24894,7 +25010,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://thealpine.com/": {
@@ -24918,7 +25034,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://www.upside-down-universe.com/events": {
@@ -24926,7 +25042,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "source fetch failed: RemoteDisconnected",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://events.unr.edu/": {
@@ -24942,7 +25058,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://truckeecommunitytheater.com/": {
@@ -24950,23 +25066,23 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://hollandreno.org/": {
           "name": "Holland Project",
-          "state": "no structured events; manual review needed",
+          "state": "parsed",
           "events": 2,
           "high_quality": 0,
-          "ai_state": "insufficient text",
+          "ai_state": "not used",
           "ai_added": 0
         },
         "https://hollandreno.org/calendar/list/": {
           "name": "Holland Project calendar",
-          "state": "no structured events; manual review needed",
+          "state": "parsed",
           "events": 2,
           "high_quality": 1,
-          "ai_state": "insufficient text",
+          "ai_state": "not used",
           "ai_added": 0
         },
         "https://www.visitrenotahoe.com/events": {
@@ -24974,7 +25090,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://www.visitreno.com/events": {
@@ -24982,23 +25098,23 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://hometownpost.events/": {
           "name": "The Hometown Post",
           "state": "no structured events; manual review needed",
-          "events": 3,
+          "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
-          "ai_added": 3
+          "ai_state": "cached",
+          "ai_added": 0
         },
         "https://www.lovingreno.com/2026/": {
           "name": "Loving Reno",
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://www.kunr.org/community-calendar": {
@@ -25006,7 +25122,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "analyzed",
+          "ai_state": "cached",
           "ai_added": 0
         },
         "https://www.visittruckeetahoe.com/things-to-do/events-calendar": {
@@ -25014,7 +25130,7 @@
           "state": "no structured events; manual review needed",
           "events": 0,
           "high_quality": 0,
-          "ai_state": "deferred: scan request limit",
+          "ai_state": "analyzed",
           "ai_added": 0
         },
         "https://chamber.truckee.com/events/": {
@@ -25618,7 +25734,7 @@
         "observed_days": 30,
         "productive_days": 30,
         "high_quality_event_day_count": 201,
-        "failed_days": 0,
+        "failed_days": 1,
         "latest_events": 14,
         "recommendation": "prioritize"
       },
@@ -25756,10 +25872,10 @@
         "url": "https://hometownpost.events/",
         "name": "The Hometown Post",
         "observed_days": 30,
-        "productive_days": 7,
+        "productive_days": 6,
         "high_quality_event_day_count": 2,
         "failed_days": 0,
-        "latest_events": 3,
+        "latest_events": 0,
         "recommendation": "maintain"
       },
       {
@@ -26615,10 +26731,10 @@
   },
   "photography": {
     "version": "0.7.3",
-    "checked": 4,
-    "cache_hits": 56,
+    "checked": 2,
+    "cache_hits": 60,
     "errors": 0,
-    "with_images": 24,
+    "with_images": 25,
     "cache": {
       "https://hollandreno.org/events/january-photo-walk/|January Photo Walk|2027-01-17": {
         "at": 1798500289.4720805,
@@ -26659,6 +26775,10 @@
       "https://breweryarts.org/event/20270115-ps-snow-owl/|Adult Paint & Sip | Snow Owl|2027-01-15": {
         "at": 1798500289.4720805,
         "image": null
+      },
+      "https://nvdm.org/event/build-a-space-shelter/|Build a Space Shelter|2027-01-16": {
+        "at": 1798661820.9158485,
+        "image": "https://nvdm.org/wp-content/uploads/2026/12/LunarBase-580x400-1.jpg"
       },
       "https://nvdm.org/event/girl-coders/|STEM Lab: Girl Coders|2027-01-16": {
         "at": 1798121447.1170945,
@@ -26738,6 +26858,10 @@
       },
       "https://renobrewerydistrict.com/event/comedy-night-open-mic-at-abbys-highway-40-4/|Comedy Night Open Mic at Abby’s Highway 40|2026-12-30": {
         "at": 1798577404.8790724,
+        "image": null
+      },
+      "https://renoimprov.org/event/the-foundry-improv-show-36/|The Foundry – Improv Show|2027-01-08": {
+        "at": 1798661820.9158485,
         "image": null
       },
       "https://hometownpost.events/reno/events/comedy-at-otc|Comedy at OTC|2027-01-16": {
