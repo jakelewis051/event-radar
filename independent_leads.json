@@ -1,22 +1,14 @@
 {
   "version": 1,
-  "submitted_at": "2026-12-30T01:29:38.228Z",
+  "submitted_at": "2026-12-30T07:38:30.000-08:00",
   "leads": [
     {
-      "name": "Magique - The Show of Shows",
+      "name": "Wine Wednesday | Cheers!",
       "date": "2026-12-30",
-      "time": "20:00",
-      "venue": "Nugget Casino Resort",
-      "region": "Sparks",
-      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
-    },
-    {
-      "name": "Magique - The Show of Shows",
-      "date": "2026-12-31",
-      "time": "20:00",
-      "venue": "Nugget Casino Resort",
-      "region": "Sparks",
-      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
+      "time": "18:30",
+      "venue": "Picasso and Wine Midtown",
+      "region": "Reno",
+      "url": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/"
     },
     {
       "name": "Cowboy Christmas: A Wild & Whimsical Holiday Show",
@@ -35,12 +27,36 @@
       "url": "https://www.ticketmaster.com/event/3900655AB94DA060"
     },
     {
-      "name": "Wine Wednesday | Cheers!",
+      "name": "Magique - The Show of Shows",
       "date": "2026-12-30",
-      "time": "18:30",
-      "venue": "Picasso and Wine Midtown",
+      "time": "20:00",
+      "venue": "Nugget Casino Resort",
+      "region": "Sparks",
+      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
+    },
+    {
+      "name": "Metalesque New Year",
+      "date": "2026-12-31",
+      "time": "19:00",
+      "venue": "Shim's Tavern",
       "region": "Reno",
-      "url": "https://picasso-wine.com/class/wine-wednesday-cheers-316014/"
+      "url": "https://www.tickettailor.com/events/metalesquereno/2525748"
+    },
+    {
+      "name": "Magique - The Show of Shows",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "venue": "Nugget Casino Resort",
+      "region": "Sparks",
+      "url": "https://www.visitrenotahoe.com/events/magique-the-show-of-shows-december"
+    },
+    {
+      "name": "New Year's Eve Party with Charity Kiss, No One Good, and Next Question",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "venue": "Midnight Coffee Roasting",
+      "region": "Reno",
+      "url": "https://midnightcoffeeroasting.com/event/nye/"
     },
     {
       "name": "Magic After Dark starring Robert Hall (18+)",
@@ -59,6 +75,110 @@
       "region": "Reno",
       "url": "https://www.awesomeblossomfloraldesign.com/workshops/petals-and-possibilities",
       "evidence": "Petals and Possibilities New Year Yoga Flow and Pressed Flower Intention Journal Workshop Saturday, January 2, 2027 10:00 AM 12:00 PM Awesome Blossom Floral Design 542 Plumas Street Reno, Nevada, 89509 United States"
+    },
+    {
+      "name": "People vs. Politics | Reno Film Screening",
+      "date": "2027-01-02",
+      "time": "13:00",
+      "venue": "Sierra View Library",
+      "region": "Reno",
+      "url": "https://www.eventbrite.com/e/people-vs-politics-reno-film-screening-tickets-2004988895760?aff=ebdssbcitybrowse"
+    },
+    {
+      "name": "A Warm Winter Welcome: Brass Quintet, Organ & New Year Sing-Alongs",
+      "date": "2027-01-02",
+      "time": "15:00",
+      "venue": "St. John's Presbyterian Church",
+      "region": "Reno",
+      "url": "https://givebutter.com/1227-a-warm-winter-welcome-st-johns-reno"
+    },
+    {
+      "name": "Chalet Dinner at Alpine",
+      "date": "2027-01-02",
+      "time": "17:00",
+      "venue": "The Chalet at Alpine",
+      "region": "Olympic Valley",
+      "url": "https://www.palisadestahoe.com/events-and-activities/activity-finder/chalet-dinner"
+    },
+    {
+      "name": "Art with Dana Childs | Acrylic Pendants",
+      "date": "2027-01-05",
+      "time": "18:15",
+      "venue": "Brewery Arts Center | South Building | Painting Studio",
+      "region": "Carson City",
+      "url": "https://breweryarts.org/event/20270105-acrylic-pendant/"
+    },
+    {
+      "name": "Go 4 BRRRoque | Incline Village | Jan 7th",
+      "date": "2027-01-07",
+      "time": "18:30",
+      "venue": "Saint Patrick's Episcopal Church",
+      "region": "Incline Village",
+      "url": "https://www.tickettailor.com/events/tahoephilharmonic/2597601"
+    },
+    {
+      "name": "Dopethrone",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "Club Underground Reno",
+      "region": "Reno",
+      "url": "https://lastchancepresents.com/events/dopethrone/"
+    },
+    {
+      "name": "Screenshot, Frank Futility, Rotten Heights, Cat Warriors (solo)",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "The Holland Project",
+      "region": "Reno",
+      "url": "https://hollandreno.org/events/screenshot/"
+    },
+    {
+      "name": "The Foundry - Improv Show",
+      "date": "2027-01-08",
+      "time": "20:00",
+      "venue": "Reno Improv",
+      "region": "Reno",
+      "url": "https://renoimprov.org/event/the-foundry-improv-show-36/"
+    },
+    {
+      "name": "Go 4 BRRRoque |Truckee | Jan 9th",
+      "date": "2027-01-09",
+      "time": "14:00",
+      "venue": "Assumption Catholic Church",
+      "region": "Truckee",
+      "url": "https://www.tickettailor.com/events/tahoephilharmonic/2597627"
+    },
+    {
+      "name": "Cabin Fever 2027",
+      "date": "2027-01-09",
+      "time": "16:30",
+      "venue": "The Holland Project",
+      "region": "Reno",
+      "url": "https://hollandreno.org/events/cabin-fever/"
+    },
+    {
+      "name": "Mine Exhibit Expansion Grand Opening Event",
+      "date": "2027-01-16",
+      "time": "10:00",
+      "venue": "Nevada State Museum, Carson City",
+      "region": "Carson City",
+      "url": "https://www.carsonnvmuseum.org/event/mine-exhibit-expansion-grand-opening-event/"
+    },
+    {
+      "name": "Fairy Fair: A Mystical Market .~* Pixilated *~.",
+      "date": "2027-01-16",
+      "time": "12:00",
+      "venue": "Potentialist Workshop / Savage Mystic Gallery",
+      "region": "Reno",
+      "url": "https://www.upside-down-universe.com/events/fairy-fair-a-mystical-market-pixilated-"
+    },
+    {
+      "name": "January Photo Walk",
+      "date": "2027-01-17",
+      "time": "15:00",
+      "venue": "Hub Coffee Roasters",
+      "region": "Reno",
+      "url": "https://hollandreno.org/events/january-photo-walk/"
     }
   ]
 }
