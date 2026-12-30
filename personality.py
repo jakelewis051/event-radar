@@ -8,13 +8,13 @@ CATS={'Outdoor adventures':'Outdoor','Interactive workshops':'Workshop','Undergr
 TITLE_CATEGORIES=[
     ('Trivia',r'\b(?:trivia|quiz(?: show| night)?|karaoke|bingo)\b'),
     ('Outdoor',r'\b(?:trail run|mountain challenge|snowshoe|guided hike|hiking|ski tour|mountain biking|snowboard clinic)\b'),
-    ('Workshop',r'\b(?:workshop|class|paint\s*&\s*sip|ceramics|hand building|printmaking|cookie decorating|photo walk|tufting)\b'),
+    ('Workshop',r'\b(?:workshop|class|bachata|west coast swing|dance lesson|paint\s*&\s*sip|ceramics|hand building|printmaking|cookie decorating|photo walk|tufting)\b'),
     ('Games',r'\b(?:skate party|nye skate|roller skat|game night|board games|escape room)\b'),
     ('Film',r'\b(?:film screening|film festival|film premiere|documentary|mountain film)\b'),
     ('Comedy',r'\b(?:comedy|stand.up|improv)\b'),
     ('Art',r'\b(?:art in conversation|art walk|exhibition|gallery|art show|winter pull toys)\b'),
-    ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
-    ('Music',r'\b(?:rock anthems|she.rock|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
+    ('Theater',r'\b(?:theater|theatre|musical|magic show|magic after dark|magic fusion|illusion spectacular|magique|alex ramon magic|robert hall|murder mystery|stage production|playhouse|the loft theater)\b'),
+    ('Music',r'\b(?:rock anthems|she.rock|folk punk|punk|live music|concert|band|jazz|quartet|recital|orchestra|ensemble|album release|the sponges)\b'),
     ('Nightlife',r'\b(?:goth night|tiki trader|dance party|unholy night|house music|ritmo|the last dance|new year.s eve at dead ringer)\b'),
     ('Sports',r'\b(?:basketball|football|hockey)\b'),
     ('Culture',r'\b(?:festival|first friday)\b'),
@@ -63,6 +63,8 @@ def enrich(e,p):
     if primary=='Art':
         matches=[k for k in matches if k!='Comedy & storytelling']
     if primary in PRIMARY_INTEREST: matches.append(PRIMARY_INTEREST[primary])
+    if primary=='Theater' and re.search(r'(?:magique|magic show|magic fusion|illusion spectacular|alex ramon magic)', title):
+        matches.append('Unusual experiences')
     if primary in ('Games','Trivia','Film'): matches.append('Interactive workshops' if primary=='Games' else 'Cultural festivals' if primary=='Film' else 'Trivia & karaoke')
     if routine: matches=[]
     matches=list(dict.fromkeys(matches)); affinity=max((p['interests'][k] for k in matches),default=50)
