@@ -15,8 +15,9 @@ from urllib.parse import urlsplit
 
 import ai_analyst
 import investigator
+import reviewed_sources as reviewed
 from scan import (ROOT, TZ, REGIONS, blocked_performance, clean, combine,
-                  event_key, matches, normalize, scrub_event)
+                  event_key, matches, normalize, scrub_event, publication_rejection, repair_locality)
 from storyteller import story
 from weekly_scrub import HOSTS as WEEKLY_HOSTS, listings, save
 from weekly_sources import CITY_STATE
@@ -34,7 +35,7 @@ EXTRA_HOSTS = {
     'picasso-wine.com', 'renopublicmarket.com', 'renotahoecarson.com',
 }
 BASE_HOSTS = {urlsplit(s[2]).hostname for s in json.loads((ROOT/'sources.json').read_text()) if s[2]}
-HOSTS = WEEKLY_HOSTS | BASE_HOSTS | EXTRA_HOSTS
+HOSTS = WEEKLY_HOSTS | BASE_HOSTS | EXTRA_HOSTS | set(reviewed.DETAIL_PATHS)
 HOSTS |= {h.removeprefix('www.') for h in HOSTS} | {'www.'+h.removeprefix('www.') for h in HOSTS}
 
 # Text validation only on narrow, reviewed single-event detail paths. A calendar,
@@ -58,6 +59,8 @@ def allowed(url):
     u = urlsplit(url)
     if u.fragment or not u.path or u.path == '/':
         return False
+    if u.hostname.removeprefix('www.') in reviewed.DETAIL_PATHS:
+        return reviewed.detail(url)
     if u.hostname.removeprefix('www.') in ('tixr.com','ticketmaster.com'):
         return bool(re.fullmatch(DETAIL_PATHS[u.hostname.removeprefix('www.')],u.path.rstrip('/')))
     return True
@@ -104,6 +107,9 @@ def parse_lead(x, now):
         return None,'outside window'
     if dt.weekday()<5 and (dt.hour,dt.minute)<(17,30):
         return None,'weekday hours'
+    from scan import rejection
+    if dt.hour==dt.minute==0: return None,'unconfirmed midnight'
+    if rejection(x['name'],x['venue']): return None,'preference exclusion'
     # The lead cannot specify a description, status, score, or identity.
     safe = {k:x[k] for k in fields}
     if isinstance(x.get('evidence'),str) and len(x['evidence'])<=1200:
@@ -236,8 +242,60 @@ def read_batch(path,now):
         return {},None,'invalid or stale intake'
 
 
+
+def alternative(lead, read, now, blocked):
+    """Only reviewed, deterministic alternates after retrieval failure. A
+    cancellation or wrong performance on the primary source is never bypassed."""
+    url=lead['url']; actual=None; row=None
+    if url==reviewed.ALEX_TICKET:
+        actual=reviewed.ALEX_ALT
+        try: html=read(actual)
+        except Exception:
+            # The visitor authority's exact dated detail is allowed only with
+            # a live corroborating artist venue listing. Structured dated
+            # evidence is mandatory here; no year inference from page prose.
+            actual=reviewed.ALEX_DMO
+            html=read(actual)
+            official=reviewed.visible(read(reviewed.ALEX_ORG))
+            if not re.search(r"Harrah['’]s Lake Tahoe,?\s+15 Highway 50,?\s+Stateline,?\s+NV\s+89449",official,re.I) or reviewed.CANCEL.search(official): return None,actual
+        withdrawn=[]; diag={}
+        rows,_=listings(html,actual,now,withdrawn,diag)
+        # AXS and Ticketmaster use two titles for the same exact showroom.
+        # Require the event-specific reviewed URL plus exact date/time/city.
+        from scan import token
+        candidates=[e for e in rows if token(e['name']) in ('alexramonmagic','alexramonmagicshowatharrahslaketahoe') and e['date']==lead['date'] and e['time']==lead['time'] and e['region'].casefold()=='stateline' and token(e['venue']) in ('southshoreshowroomharrahslaketahoe','southshoreroomatharrahslaketahoe','harrahslaketahoesouthshoreroom')]
+        if len(candidates)==1 and lead['region']=='Stateline' and lead['name']=='Alex Ramon Magic' and lead['venue']=="South Shore Room at Harrah's Lake Tahoe":
+            row=dict(candidates[0],name=lead['name'],venue=lead['venue'])
+        blocked.update(tuple(k) for k in withdrawn)
+        if any(k[0] in ('alexramonmagic','alexramonmagicshowatharrahslaketahoe') and tuple(k[1:3])==(lead['date'],lead['time']) and k[3] in ('southshoreshowroomharrahslaketahoe','southshoreroomatharrahslaketahoe','harrahslaketahoesouthshoreroom') for k in withdrawn):
+            blocked.add(event_key(lead))
+        if withdrawn or diag.get('rejected',{}).get('status'): return None,actual
+    elif reviewed.host(url)=='tixr.com':
+        actual=reviewed.LOFT_URL
+        record=reviewed.loft_record(read(actual),lead)
+        withdrawn=[]
+        if record: row,_=normalize(record,(lead['venue'],lead['region'],actual),now,withdrawn)
+        blocked.update(tuple(k) for k in withdrawn)
+    return row,actual
+
+
+def chalet_correction(html,lead,read,now):
+    if lead['url']!=reviewed.CHALET_URL: return None
+    r=reviewed.chalet_record(html,lead,read(reviewed.CHALET_DMO))
+    if not r: return None
+    return normalize(r,(lead['venue'],lead['region'],lead['url']),now)[0]
+
 def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
-    before=list(feed['events'])
+    # All producers, including cached same-day discovery rows, must pass
+    # current preference/time/location rules. Keep IDs and aliases unchanged.
+    removed=Counter()
+    before=[]
+    for e in feed['events']:
+        e=repair_locality(e)
+        reason=publication_rejection(e,now)
+        if reason: removed[reason]+=1
+        else: before.append(e)
+    feed['publication_quality']={'removed':dict(removed),'retained':len(before)}
     report=dict(version=VERSION,submitted_at=batch.get('submitted_at'),intake_sha256=digest,
                 checked_at=now.isoformat(),status='pending' if problem else 'complete',
                 submitted=len(batch.get('leads',[])),verified=0,matched=0,added=0,
@@ -249,6 +307,16 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
     # Keep the existing normal/weekly feed on failure; retry staged URLs next run.
     cache={}; blocked={tuple(k) for k in scrub.get('withdrawn',[])+feed.get('withdrawn',[])}
     verified=[]; pending=set(); retry_leads=[]
+    report['alternate_verified']=0
+    alternate_cache={}
+    def read_alternate(url):
+        if url not in alternate_cache:
+            if len(alternate_cache)>=6: raise ValueError('alternate fetch limit')
+            try: alternate_cache[url]=(read(url),None)
+            except Exception as exc: alternate_cache[url]=(None,exc)
+        html,error=alternate_cache[url]
+        if error: raise error
+        return html
     for raw in batch.get('leads',[]):
         lead,reason=parse_lead(raw,now)
         label={'name':raw.get('name','')[:200] if isinstance(raw,dict) and isinstance(raw.get('name'),str) else '',
@@ -275,6 +343,19 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                     reason='source fetch failed'
                     outcome['failure_type']=error
                     retry_leads.append(lead)
+                    try:
+                        alternate,actual=alternative(lead,read_alternate,now,blocked)
+                    except Exception as exc:
+                        alternate,actual=None,None
+                        outcome['alternate_failure_type']=type(exc).__name__
+                    if alternate and not blocked_performance(alternate,blocked):
+                        # Publication points to the evidence that was actually fetched.
+                        outcome['verified_url']=actual
+                        alternate.update(independent_discovery=True,source=actual,url=actual,verification='Independent search; alternate live source evidence matched; recheck organizer')
+                        if any(matches(alternate,e) and e['region'].casefold()==alternate['region'].casefold() for e in verified):
+                            reason='duplicate intake'
+                        else:
+                            outcome['state']='verified';verified.append(alternate);reason=None;report['alternate_verified']+=1
                 elif blocked_performance(lead,blocked):
                     reason='withdrawn source event'
                 else:
@@ -287,9 +368,12 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                         # or city) is not contradictory evidence. A live exact
                         # event-detail quote can repair it. Never override a
                         # valid but different performance or a status/date conflict.
-                        conflicting={'status','date window','weekday hours','outside locality','outside region','online'}
+                        conflicting={'status','date window','weekday hours','outside locality','outside region','online','conflicting or missing reviewed event fields'}
                         if not row and not rows and not (conflicting & set(diagnostics.get('rejected',{}))):
                             row=text_fallback(html,lead,now)
+                            if not row and url==reviewed.CHALET_URL:
+                                try: row=chalet_correction(html,lead,read_alternate,now)
+                                except Exception as exc: outcome['corroboration_failure_type']=type(exc).__name__
 
                     if row and not blocked_performance(row,blocked):
                         row.update(independent_discovery=True,source=url,url=url,
@@ -309,16 +393,16 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
     # Cancellation evidence wins across both feeds, including existing events.
     scrub['withdrawn']=[list(k) for k in sorted(blocked)]
     feed['withdrawn']=scrub['withdrawn']
-    scrub['events']=[e for e in scrub['events'] if not blocked_performance(e,blocked)]
+    scrub['events']=[e for e in map(repair_locality,scrub['events']) if not blocked_performance(e,blocked) and not publication_rejection(e,now)]
     before=[e for e in before if not blocked_performance(e,blocked)]
     merged=list(before)
     # A transient retrieval failure is different from a source disproving the
     # listing. Retain only previously verified, still-eligible rows for a
     # matching staged lead; mark stale, never count them as fresh evidence.
     for old in previous.get('events',[]):
-        if (old.get('independent_discovery') and scrub_event(old,now)[0] and
+        if (old.get('independent_discovery') and scrub_event(old,now)[0] and not publication_rejection(old,now) and
                 not blocked_performance(old,blocked) and
-                any(old.get('source')==lead['url'] and matches(old,lead) for lead in retry_leads)
+                any(matches(old,lead) and old['region'].casefold()==lead['region'].casefold() and (old.get('source')==lead['url'] or (lead['url']==reviewed.ALEX_TICKET and old.get('source') in (reviewed.ALEX_ALT,reviewed.ALEX_DMO)) or (reviewed.host(lead['url'])=='tixr.com' and old.get('source')==reviewed.LOFT_URL)) for lead in retry_leads)
                 and not any(matches(old,e) for e in merged)):
             merged.append(dict(old,verification='stale; independent source recheck failed'))
     report['retained_stale']=len(merged)-len(before)
@@ -329,6 +413,9 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
         existing=next((e for e in merged if matches(e,row) and e['region'].casefold()==row['region'].casefold()),None)
         if existing:
             combine(existing,row)
+            from scan import chalet_alias
+            if chalet_alias(existing,row):
+                existing.update(name=row['name'],time=row['time'],venue=row['venue'],region=row['region'],description=row['description'])
             existing.update(independent_discovery=True,source=row['source'],url=row['url'],
                             checked_at=row['checked_at'],verification=row['verification'])
             report['matched']+=1
@@ -344,6 +431,11 @@ def reconcile(feed,scrub,batch,digest,now,previous,read=fetch,problem=None):
                 aliases.difference_update(live_ids)
                 if aliases: e['aliases']=sorted(aliases)
         if e.get('independent_discovery'): e['story']=story(e)
+    from scan import chalet_alias
+    for e in merged:
+        for old in scrub['events']:
+            if chalet_alias(e,old) and e['time']=='17:00':
+                old.update(name=e['name'],time=e['time'],venue=e['venue'],region=e['region'],description=e['description'],url=e['url'],checked_at=e['checked_at'])
     feed['events']=sorted(merged,key=lambda e:(e['date'],e['time'],e['name']))
     feed['weekly_scrub']['active']=sum(bool(e.get('weekly_scrub')) for e in merged)
     if 'storyteller' in feed:
