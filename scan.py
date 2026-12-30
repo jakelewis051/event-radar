@@ -226,11 +226,18 @@ def combine(best, other):
     aliases.discard(best['id'])
     if aliases:
         best['aliases'] = sorted(aliases)
+    # Correct the known dinner/check-in alias in the shared merge, not
+    # only when an independently staged lead happens to be active.
+    chalet=chalet_alias(best,other)
+    if chalet and other['time']=='17:00':
+        best.update(name=other['name'],time=other['time'],venue=other['venue'],region=other['region'],
+                    description=other['description'],url=other['url'],source=other.get('source',other['url']),
+                    checked_at=other.get('checked_at',best.get('checked_at')))
     if promoter_alias(best,other) and promoter_door(other):
         best.update(time=other['time'],_reviewed_door_time=other['_reviewed_door_time'])
     elif event_key(best)==event_key(other) and best.get('url')==other.get('url') and promoter_door(other):
         best['_reviewed_door_time']=other['_reviewed_door_time']
-    if quality(other) > quality(best):
+    if not chalet and quality(other) > quality(best):
         best['description'] = clean(other['description'])[:400]
     return best
 
@@ -356,6 +363,7 @@ def merge_weekly_scrub(events, now, path=None, previous=()):
             if e.get('weekly_scrub'):
                 report['added'] += 1
             continue
+        was_chalet_alias=chalet_alias(best,e)
         combine(best,e)
         report['duplicates_removed'] += 1
         if e.get('weekly_scrub'):
@@ -367,7 +375,7 @@ def merge_weekly_scrub(events, now, path=None, previous=()):
             if (venue_identity(best)==venue_identity(e)=='tahoedonnercrosscountrycenter'
                     and clean(e.get('region')).casefold()=='truckee'):
                 best['region']=e['region']
-            if best.get('url') == best.get('source') and e.get('url') != best.get('url'):
+            if not was_chalet_alias and best.get('url') == best.get('source') and e.get('url') != best.get('url'):
                 best['url'] = e['url']
     # A later verified correction may collapse two rows that had already
     # been emitted in the same merge (door and actual showtime).
