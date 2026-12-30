@@ -257,7 +257,7 @@ def repair_locality(row):
         # comma. locality() accepts this form when it is the complete address.
         for c,state in CITY_STATE.items():
             if re.fullmatch(re.escape(c)+r'\s+(?:'+state+r')(?:\s+\d{5})?',address,re.I): city=c.title(); break
-    if city: row['region']=city
+    if city: row['region']=city.title()
     elif row.get('url'):
         try: u=urllib.parse.urlsplit(row['url'])
         except ValueError: return row
@@ -266,6 +266,7 @@ def repair_locality(row):
             # The city-scoped Truckee event URL alone is not physical locality
             # for arbitrary venues; only the exact downtown Truckee venue.
             if token(row['venue'])=='downtowntruckeemultiplevenues' and m[1]=='truckee': row['region']='Truckee'
+    if clean(row.get('region')).casefold() in REGIONS: row['region']=clean(row['region']).title()
     return row
 
 def scrub_event(row, now):
