@@ -226,6 +226,10 @@ def listings(html, url, now, withdrawn, diagnostics=None):
         # Use the fetched evidence page, never follow arbitrary schema.org links.
         if not investigator.allowed(event['url'], HOSTS):
             event['url'] = url
+        if item.get('_door_start') and reviewed.detail(url) and host(url)=='lastchancepresents.com':
+            door=datetime.fromisoformat(item['_door_start']).astimezone(TZ)
+            if door.date().isoformat()==event['date'] and door.strftime('%H:%M')<event['time']:
+                event['_reviewed_door_time']=door.strftime('%H:%M')
         if not quality(event):
             event['description'] = 'See source for details.'
         rows.append(event)
@@ -341,8 +345,11 @@ def refresh(old, feed, now, read):
                     within_pass_duplicates += 1
                     # Evidence belongs to the retained canonical performance,
                     # including title variants matched by scan.matches().
-                    evidence[event_key(existing)].add(host(url))
+                    old_key=event_key(existing)
                     combine(existing,e)
+                    new_key=event_key(existing)
+                    if old_key!=new_key: evidence[new_key].update(evidence.pop(old_key,set()))
+                    evidence[new_key].add(host(url))
                 else:
                     fresh.append(e)
                     evidence[event_key(e)].add(host(url))
@@ -391,7 +398,7 @@ def refresh(old, feed, now, read):
         existing = next((v for v in events if matches(v,e)), None)
         if not existing:
             events.append(e)
-        elif not quality(existing):
+        else:
             combine(existing,e)
     failures = sum('error' in p for p in pages)
     structured = sum(bool(p.get('structured')) for p in pages)
@@ -417,7 +424,7 @@ def refresh(old, feed, now, read):
     return dict(scrub_date=now.date().isoformat() if status == 'complete' else last_success,
                 withdrawn=[list(key) for key in sorted(blocked)],
                 status=status, attempt=attempt,
-                events=[{k:e[k] for k in fields} for e in sorted(events,key=lambda e:(e['date'],e['time']))])
+                events=[{k:e[k] for k in (*fields,'_reviewed_door_time') if k in e} for e in sorted(events,key=lambda e:(e['date'],e['time']))])
 
 
 def save(path, data):
