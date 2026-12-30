@@ -83,9 +83,37 @@ class DiscoveryAuditTests(unittest.TestCase):
         html=schema(dict(DOP,time='18:00'))+PAGES[DOP['url']]
         f,_,r=run([DOP],{DOP['url']:html})
         self.assertEqual(r['verified'],1,r['outcomes']); self.assertEqual(f['events'][0]['time'],'19:00')
+        f,_,r=run([DOP],{DOP['url']:schema(dict(DOP,time='18:00'))+schema(DOP)+PAGES[DOP['url']]})
+        # Multiple compatible records must resolve to one performance, not
+        # ambiguity from duplicate evidence rows.
+        self.assertEqual(r['verified'],1,r['outcomes'])
+        self.assertEqual(len(f['events']),1)
         for time in ('18:00','20:00'):
             self.assertEqual(run([dict(DOP,time=time)],{DOP['url']:html})[2]['verified'],0)
         self.assertEqual(run([dict(TRUCK,time='16:00')])[2]['verified'],0)
+
+    def test_cancellation_corrects_both_door_and_performance_tombstones(self):
+        door=dict(DOP,time='18:00')
+        for html in (schema(door,eventStatus='EventCancelled')+PAGES[DOP['url']],
+                     schema(door)+PAGES[DOP['url']]+' This event has been cancelled.',
+                     schema(door)+schema(door,eventStatus='EventCancelled')+PAGES[DOP['url']]):
+            f,s,r=run([DOP],{DOP['url']:html},events=[row(DOP),row(door)])
+            self.assertFalse(f['events'],r)
+            self.assertEqual(r['verified'],0)
+            self.assertIn(list(event_key(row(DOP))),s['withdrawn'])
+            self.assertIn(list(event_key(row(door))),s['withdrawn'])
+        # The promoter header alone cannot be labeled a confirmed showtime.
+        f,_,r=run([door],{DOP['url']:schema(door)})
+        self.assertEqual(r['verified'],0)
+        self.assertFalse(f['events'])
+
+    def test_alternate_success_not_counted_as_stale_match(self):
+        prior=dict(row(LOFT),independent_discovery=True,source=rev.LOFT_URL,url=rev.LOFT_URL)
+        f,_,r=run([LOFT],previous={'events':[prior]})
+        self.assertEqual((r['matched'],r['added'],r['retained_stale']),(0,1,0),r)
+        f,_,r=run([LOFT],{rev.LOFT_URL:PAGES[rev.LOFT_URL].replace('2027','2028')},previous={'events':[prior]})
+        self.assertEqual(r['retained_stale'],0)
+        self.assertFalse(f['events'])
 
     def test_alternates_confirm_exact_performance_not_calendar_recurrence(self):
         f,_,r=run([LOFT,ALEX])
@@ -113,6 +141,9 @@ class DiscoveryAuditTests(unittest.TestCase):
         self.assertEqual(sum(f['publication_quality']['removed'].values()),4)
         event,_=normalize(source(TRUCK),(TRUCK['venue'],'Reno',TRUCK['url']),NOW)
         self.assertEqual(event['region'],'Truckee')
+        event,_=normalize(source(MUSE,location={'name':MUSE['venue'],'address':{'addressLocality':'CARSON CITY','addressRegion':'NV'}}),(MUSE['venue'],'Reno',MUSE['url']),NOW)
+        self.assertEqual(event['region'],'Carson City')
+        self.assertEqual(repair_locality(dict(base,address='CARSON CITY NV 89701'))['region'],'Carson City')
         self.assertIsNone(normalize(source(TRUCK,location={'name':TRUCK['venue'],'address':{'addressLocality':'Denver','addressRegion':'CO'}}),(TRUCK['venue'],'Reno',TRUCK['url']),NOW)[0])
         p=json.loads((Path(__file__).parent/'personality.json').read_text())
         self.assertEqual(enrich(dict(base,name='Art with Dana Childs | Acrylic Pendants',description='Create jewelry',category='Other'),p)['category'],'Workshop')
