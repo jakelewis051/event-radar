@@ -399,7 +399,10 @@ def refresh(old, feed, now, read):
         if not existing:
             events.append(e)
         else:
+            old_key=event_key(existing)
             combine(existing,e)
+            new_key=event_key(existing)
+            if old_key!=new_key: evidence[new_key].update(evidence.pop(old_key,set()))
     failures = sum('error' in p for p in pages)
     structured = sum(bool(p.get('structured')) for p in pages)
     hosts = {h for e in fresh for h in evidence[event_key(e)]}
