@@ -115,6 +115,52 @@ class DiscoveryAuditTests(unittest.TestCase):
         self.assertEqual(r['retained_stale'],0)
         self.assertFalse(f['events'])
 
+    def test_promoter_live_showtime_retires_cached_door_and_preserves_ids(self):
+        door=row(dict(DOP,time='18:00')); show=row(DOP)
+        html=schema(dict(DOP,time='18:00'))+PAGES[DOP['url']]
+        f,s=state([door.copy(),show.copy()]); s['events']=[door.copy(),show.copy()]
+        r=ind.reconcile(f,s,{'leads':[DOP],'submitted_at':NOW.isoformat()},'digest',NOW,{'events':[door,show]}, {DOP['url']:html}.__getitem__)
+        self.assertEqual((r['verified'],r['matched'],r['added']),(1,1,0),r)
+        self.assertEqual(len(f['events']),1)
+        self.assertEqual(f['events'][0]['time'],'19:00')
+        self.assertEqual(f['events'][0]['id'],door['id'])
+        self.assertIn(show['id'],f['events'][0]['aliases'])
+        self.assertEqual([e['time'] for e in s['events']],['19:00'])
+        self.assertTrue(matches(f['events'][0],door))
+        self.assertFalse(matches(f['events'][0],dict(door,time='18:30')))
+        self.assertFalse(matches(f['events'][0],dict(door,url='https://lastchancepresents.com/events/different/')))
+        self.assertFalse(matches(f['events'][0],dict(door,region='Sparks')))
+        self.assertEqual(run([dict(DOP,time='18:00')],{DOP['url']:html})[2]['verified'],0)
+        # Weekly cache replay retains the verified door relation.
+        from scan import scrub_event
+        cached,_=scrub_event(s['events'][0],NOW)
+        self.assertTrue(matches(cached,door))
+        import tempfile
+        from scan import merge_weekly_scrub
+        with tempfile.TemporaryDirectory() as root:
+            path=Path(root)/'weekly_scrub.json'
+            path.write_text(json.dumps({'events':s['events'],'status':'complete'}))
+            events={door['id']:door.copy(),show['id']:show.copy()}
+            merge_weekly_scrub(events,NOW,path,[door,show])
+            self.assertEqual(len(events),1)
+            self.assertEqual(list(events.values())[0]['time'],'19:00')
+
+    def test_chalet_explicit_withdrawal_suppresses_dinner_and_checkin(self):
+        for url in (rev.CHALET_URL,rev.CHALET_DMO):
+            for word in ('cancelled','postponed'):
+                p=dict(PAGES);p[url]+=' This event has been '+word+'.'
+                for structured_primary in (False,True):
+                    pages=dict(p)
+                    if structured_primary:pages[rev.CHALET_URL]=schema(CHALET)+pages[rev.CHALET_URL]
+                    f,s=state([row(CHALET),row(CHECKIN)])
+                    s['events']=[row(CHALET),row(CHECKIN)]
+                    r=ind.reconcile(f,s,{'leads':[CHALET],'submitted_at':NOW.isoformat()},'digest',NOW,{'events':[row(CHALET)]},pages.__getitem__)
+                    self.assertEqual(r['verified'],0,r)
+                    self.assertFalse(f['events'],r)
+                    self.assertFalse(s['events'],r)
+                    self.assertIn(list(event_key(row(CHALET))),s['withdrawn'])
+                    self.assertIn(list(event_key(row(CHECKIN))),s['withdrawn'])
+
     def test_alternates_confirm_exact_performance_not_calendar_recurrence(self):
         f,_,r=run([LOFT,ALEX])
         self.assertEqual(r['alternate_verified'],2,r['outcomes']); self.assertEqual(r['verified'],2)
