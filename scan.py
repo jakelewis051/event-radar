@@ -31,7 +31,10 @@ def clean(v):
 
 def rejection(title,venue,address=''):
     if re.search(r'\b(las vegas|mesquite|henderson|clark county|pahrump|boulder city|elko|winnemucca|ely)\b',venue+' '+address,re.I) or re.search(r'\((?:[^)]*\b(?:las vegas|mesquite|henderson|mojave desert)\b[^)]*)\)',title,re.I): return 'outside region'
-    if re.search(r'\b(online|virtual only|webinar|commencement|convocation|student connect|conference|4-h)\b',title,re.I): return 'low relevance'
+    if re.search(r'\b(online|virtual only|webinar|commencement|convocation|student connect|conference|4-h)\b',title,re.I) or re.fullmatch(r'(?:online|virtual|zoom|virtual event)',clean(venue),re.I): return 'low relevance'
+    if re.search(r'\b(?:trivia|karaoke|bingo|quiz night|quiz show)\b|^no show(?: or playground)?\b', title,re.I): return 'preference exclusion'
+    # Explicit generic class series, not distinctive one-off workshops.
+    if re.search(r'\b(?:intro(?:duction)? to|beginner|level [1-9])\b',title,re.I) and re.search(r'\b(?:improv|yoga|fitness|dance|wheel throwing)\b',title,re.I) and not re.search(r'\b(?:workshop|immersive|special|one.night|hands.on)\b',title,re.I): return 'preference exclusion'
     return None
 
 def withdrawn_status(x):
@@ -52,11 +55,19 @@ def normalize(x,source,now,withdrawn=None):
         dt=datetime.fromisoformat(x['startDate'].replace('Z','+00:00')); dt=dt.replace(tzinfo=TZ) if dt.tzinfo is None else dt.astimezone(TZ)
     except ValueError: return None,'invalid date'
     if dt<now or dt.date()>now.date()+timedelta(days=30): return None,'date window'
+    if dt.hour==dt.minute==0 and not re.search(r'\b(?:starts?|begins?|showtime|start time)\s*(?:at|:)\s*(?:midnight|12:00\s*am)\b',clean(x.get('description')),re.I): return None,'unconfirmed midnight'
     if dt.weekday()<5 and (dt.hour,dt.minute)<(17,30): return None,'weekday hours'
     title=clean(x['name']); desc=clean(x.get('description')); loc=x.get('location'); venue=clean(loc.get('name') or name) if isinstance(loc,dict) else name
     address=loc.get('address','') if isinstance(loc,dict) else ''
+    # Explicit event locality outranks a calendar/venue's default city.
+    # Local import avoids the weekly_sources -> scan import cycle.
+    from weekly_sources import locality
+    explicit_city,where=locality(address)
+    if explicit_city: region=explicit_city
+    elif where=='outside locality': return None,'outside locality'
     if isinstance(address,dict): address=' '.join(str(address.get(k,'')) for k in ('addressLocality','addressRegion','postalCode'))
     if isinstance(loc,dict) and 'VirtualLocation' in str(loc.get('@type','')): return None,'online'
+    if re.fullmatch(r'(?i)(?:online|virtual|zoom|virtual event)',venue): return None,'online'
     reason=rejection(title,venue,str(address))
     if reason: return None,reason
     original=title
@@ -125,7 +136,20 @@ def folk_punk_alias(a, b):
                 {'folkpunk','folkpunknightwithlasttoleave'})
 
 
+
+def chalet_alias(a,b):
+    """Only the reviewed operator and tourism listings for this one activity:
+    4:45 check-in is not a second performance of the 5 PM Chalet dinner."""
+    if a.get('date')!=b.get('date') or a.get('region','').casefold()!='olympic valley' or b.get('region','').casefold()!='olympic valley': return False
+    def signature(e):
+        u=urllib.parse.urlsplit(e.get('url',''))
+        return (token(e.get('name')),e.get('time'),token(e.get('venue')),u.hostname,u.path.rstrip('/'))
+    return {signature(a),signature(b)}=={
+        ('chaletdinnersnowshoetouratalpine','16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows','www.visittruckeetahoe.com','/things-to-do/events/chalet-dinner-snowshoe-tour-at-alpine'),
+        ('chaletdinneratalpine','17:00','thechaletatalpine','www.palisadestahoe.com','/events-and-activities/activity-finder/chalet-dinner')}
+
 def matches(a, b):
+    if chalet_alias(a,b): return True
     if event_key(a)[1:3] != event_key(b)[1:3] or venue_identity(a) != venue_identity(b):
         return False
     if token(a['name']) == token(b['name']) or folk_punk_alias(a,b):
@@ -144,6 +168,9 @@ def blocked_performance(e, blocked):
     key = event_key(e)
     if key in blocked:
         return True
+    if e.get('region','').casefold()=='olympic valley':
+        pair={('chaletdinnersnowshoetouratalpine',e['date'],'16:45','lastchairbarbaselodgethenguidedwalktothechaletatalpinemeadows'),('chaletdinneratalpine',e['date'],'17:00','thechaletatalpine')}
+        if key in pair and pair & blocked: return True
     if (e['date'],e['time'],token(e['venue']))==('2026-12-29','18:00','leaddogbrewing') and token(e['name']) in {'folkpunk','folkpunknightwithlasttoleave'}:
         if any((n,d,t,v) in blocked for n in ('folkpunk','folkpunknightwithlasttoleave')
                for d,t,v in [key[1:]]):
@@ -191,6 +218,55 @@ def dedup(events):
             unique[key] = e
     return list(unique.values())
 
+
+
+def publication_rejection(row, now):
+    """Apply the same safety/preferences to *all* pipeline outputs, including
+    cached rows. Do not change the row's stable ID or client feedback keys."""
+    if not isinstance(row,dict) or not all(isinstance(row.get(k),str) and row[k].strip() for k in ('name','date','time','venue','region','url')):
+        return 'invalid row'
+    try:
+        dt=datetime.strptime(row['date']+' '+row['time'],'%Y-%m-%d %H:%M').replace(tzinfo=TZ)
+        if dt.strftime('%Y-%m-%d %H:%M')!=row['date']+' '+row['time']: return 'invalid row'
+    except ValueError: return 'invalid row'
+    if dt<=now or dt.date()>now.date()+timedelta(days=30): return 'outside window'
+    if row['region'].casefold() not in REGIONS or row['region'].casefold()=='tahoe': return 'missing or outside locality'
+    try:
+        u=urllib.parse.urlsplit(row['url'])
+        if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (None,443): return 'invalid URL'
+    except ValueError: return 'invalid URL'
+    if withdrawn_status(row) or 'rescheduled' in str(row.get('eventStatus','')).lower(): return 'status'
+    from weekly_sources import locality
+    _, where=locality(row.get('address',''))
+    if where=='outside locality': return 'missing or outside locality'
+    if dt.weekday()<5 and (dt.hour,dt.minute)<(17,30): return 'weekday hours'
+    if dt.hour==dt.minute==0 and not re.search(r'\b(?:starts?|begins?|showtime|start time)\s*(?:at|:)\s*(?:midnight|12:00\s*am)\b',clean(row.get('description')),re.I):
+        return 'unconfirmed midnight'
+    return rejection(row['name'],row['venue'],clean(row.get('address')))
+
+
+def repair_locality(row):
+    """Correct cached rows only from explicit structured address evidence or
+    a narrowly reviewed, city-scoped Hometown Post listing URL. Never infer a
+    city from a title alone; retain the original performance ID."""
+    from weekly_sources import locality, CITY_STATE
+    address=clean(row.get('address'))
+    city,_=locality(address)
+    if not city:
+        # normalize previously flattened structured city/state/ZIP without a
+        # comma. locality() accepts this form when it is the complete address.
+        for c,state in CITY_STATE.items():
+            if re.fullmatch(re.escape(c)+r'\s+(?:'+state+r')(?:\s+\d{5})?',address,re.I): city=c.title(); break
+    if city: row['region']=city
+    elif row.get('url'):
+        try: u=urllib.parse.urlsplit(row['url'])
+        except ValueError: return row
+        m=re.fullmatch(r'/(reno|sparks|truckee)/events/[^/]+/?',u.path)
+        if u.hostname=='hometownpost.events' and m and m[1]!='reno':
+            # The city-scoped Truckee event URL alone is not physical locality
+            # for arbitrary venues; only the exact downtown Truckee venue.
+            if token(row['venue'])=='downtowntruckeemultiplevenues' and m[1]=='truckee': row['region']='Truckee'
+    return row
 
 def scrub_event(row, now):
     required = ('name','date','time','venue','region','description','url')
