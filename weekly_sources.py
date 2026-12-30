@@ -24,7 +24,7 @@ CITY_STATE = {
 }
 ADDRESS_TAIL = re.compile(
     r'(?:^|,\s*)(?P<city>' + '|'.join(re.escape(c) for c in sorted(CITY_STATE,key=len,reverse=True)) +
-    r'),?\s+(?P<state>NV|CA|Nevada|California)(?:\s+\d{5}(?:-\d{4})?)?'
+    r'),?\s+(?P<state>NV|CA|Nevada|California)(?:,?\s+\d{5}(?:-\d{4})?)?'
     r'(?:,?\s+(?:USA|US|United States(?: of America)?))?\s*$', re.I)
 
 
