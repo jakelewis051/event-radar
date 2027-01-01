@@ -6,18 +6,6 @@
       "2027-01-23",
       "20:00",
       "thealpine"
-    ],
-    [
-      "newyearseveguidedsnowshoetour",
-      "2026-12-31",
-      "17:30",
-      "crosscountryskicenter"
-    ],
-    [
-      "tikitraderthursdays",
-      "2026-12-31",
-      "20:00",
-      "peleutu"
     ]
   ],
   "status": "complete",
@@ -770,56 +758,6 @@
     ]
   },
   "events": [
-    {
-      "name": "NYE Anarchy",
-      "date": "2026-12-31",
-      "time": "18:00",
-      "venue": "Black Rabbit Mead Company",
-      "region": "Reno",
-      "description": "NYE Anarchy at Black Rabbit Mead Co. in Reno, presented with Reno Punk Rock Flea Market, with Sparkle Pony, Treedom, and Gülb. Doors 6 PM, music 6:30 PM. All ages. $5 presale, $10 at the door.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Price: $5Details and tickets: www.instagram.com \\n",
-      "url": "https://renobrewerydistrict.com/event/nye-anarchy/",
-      "checked_at": "2026-12-30T08:54:51.884040-08:00"
-    },
-    {
-      "name": "New Year’s Eve at The Jesse",
-      "date": "2026-12-31",
-      "time": "18:00",
-      "venue": "The Jesse Hotel & Bar",
-      "region": "Reno",
-      "description": "New Year\\'s Eve at The Jesse in Reno. Dinner reservations are sold out, and the bar is open for walk-ins with live guitar and saxophone. Sax joins at 10 PM, and the bar stays open late.Hosted by The Jesse Hotel & Bar in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
-      "url": "https://renobrewerydistrict.com/event/new-years-eve-at-the-jesse/",
-      "checked_at": "2026-12-30T08:54:51.884040-08:00"
-    },
-    {
-      "name": "The Midnight Roll NYE Skate",
-      "date": "2026-12-31",
-      "time": "19:30",
-      "venue": "Roller Kingdom",
-      "region": "Reno",
-      "description": "All ages New Year\\'s Eve skate party at Roller Kingdom in Reno, 7:30 PM to 12:30 AM, with a balloon drop at midnight. $20 per person, skate or blade rental included.Hosted by Roller Kingdom in the Reno Brewery District.Price: $20 per personDetails and tickets: hometownpost.events \\n",
-      "url": "https://renobrewerydistrict.com/event/the-midnight-roll-nye-skate/",
-      "checked_at": "2026-12-30T08:54:51.884040-08:00"
-    },
-    {
-      "name": "New Year’s Eve Bash at Abby’s Highway 40",
-      "date": "2026-12-31",
-      "time": "20:00",
-      "venue": "Abby’s Highway 40",
-      "region": "Reno",
-      "description": "New Year\\'s Eve bash at Abby\\'s Highway 40 in Reno, with karaoke hosted by the John and Rylee Show starting at 8 PM, special cocktails, and a toast at midnight. 21 and over, no cover.Hosted by Abby\\'s Highway 40 in the Reno Brewery District.Price: FreeDetails and tickets: www.instagram.com \\n",
-      "url": "https://renobrewerydistrict.com/event/new-years-eve-bash-at-abbys-highway-40/",
-      "checked_at": "2026-12-30T08:54:51.884040-08:00"
-    },
-    {
-      "name": "Haus of Vertigo New Year’s Eve Drag Show",
-      "date": "2026-12-31",
-      "time": "21:00",
-      "venue": "Black Rabbit Mead Company",
-      "region": "Reno",
-      "description": "Haus of Vertigo leads a New Year\\'s Eve drag show at Black Rabbit Mead Co. in Reno, 9 PM to late. 21 and over. An all-night bundle with NYE Anarchy is $40 presale or $50 at the door.Hosted by Black Rabbit Mead Company in the Reno Brewery District.Details and tickets: www.instagram.com \\n",
-      "url": "https://renobrewerydistrict.com/event/haus-of-vertigo-new-years-eve-drag-show/",
-      "checked_at": "2026-12-30T08:54:51.884040-08:00"
-    },
     {
       "name": "Adult Paint & Sip | Moon Sliver",
       "date": "2027-01-01",
